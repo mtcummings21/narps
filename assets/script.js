@@ -2655,9 +2655,13 @@ function renderPremierLeague(containerId){
   // Club Usage follows the current league table order.
   const tableOrder = plStandingsAfter(s, Math.max(0, ...Object.keys(s.results || {}).map(Number))).map(r => r.club);
   const clubs = [...new Set([...tableOrder, ...s.players.flatMap(p => p.picks.map(pk => pk.team))])];
-  const usageRows = clubs.map(c => `<tr><td class="name-cell">${plClubLink(c, `${plLogo(c, 18)} ${c}`)}</td>${s.players.map(p => {
-    const n = p.picks.filter(pk => pk.team === c).length;
-    return `<td class="center${n >= 2 ? ' pl-maxed' : ''}">${plPickChip(p.name, n, { noLabel: true, title: `${p.name} has picked ${c} ${n} of 2 times` })}</td>`;
+  const usageName = c => { const sn = (typeof PL_TABLE_SHORT_NAME !== 'undefined' && PL_TABLE_SHORT_NAME[c]) || (typeof PL_SHORT_NAME !== 'undefined' && PL_SHORT_NAME[c]); return sn ? `<span class="pl-name-full">${c}</span><span class="pl-name-short">${sn}</span>` : c; };
+  const usageRows = clubs.map(c => `<tr><td class="name-cell">${plClubLink(c, `${plLogo(c, 18)} ${usageName(c)}`)}</td>${s.players.map(p => {
+    const used = p.picks.filter(pk => pk.team === c);
+    const n = used.length;
+    const decided = used.filter(pk => pk.result);
+    const pts = decided.reduce((t, pk) => t + PTS[pk.result], 0);
+    return `<td class="center${n >= 2 ? ' pl-maxed' : ''}">${plPickChip(p.name, n, { noLabel: true, title: `${p.name} has picked ${c} ${n} of 2 times` })}</td><td class="center pl-usage-pts">${decided.length ? pts : '—'}</td>`;
   }).join('')}</tr>`).join('');
 
   el.innerHTML = `
@@ -2678,7 +2682,7 @@ function renderPremierLeague(containerId){
     </div><div>
     <h3>Club Usage</h3>
     <div class="table-scroll"><table class="pl-usage">
-      <thead><tr><th>Club</th>${s.players.map(p => `<th>${p.name}</th>`).join('')}</tr></thead>
+      <thead><tr><th>Club</th>${s.players.map(p => `<th>${p.name}</th><th title="Points ${p.name} has earned picking this club">Pts</th>`).join('')}</tr></thead>
       <tbody>${usageRows}</tbody>
     </table></div></div></div>` : ''}`;
 }

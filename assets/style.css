@@ -2173,3 +2173,9 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
   .pl-prace-wrap--phone{ display:block; }
   .pl-prace-note{ display:inline; }
 }
+/* Club Usage: each player's dots are followed by their points with that club */
+.pl-usage td.pl-usage-pts{ font-family: var(--mono); font-size:0.8rem; color: var(--text-soft); }
+@media (max-width: 560px){
+  .pl-usage thead th, .pl-usage tbody td{ padding-left:6px; padding-right:6px; }
+  .pl-usage td.name-cell{ padding-right:8px; }
+}
