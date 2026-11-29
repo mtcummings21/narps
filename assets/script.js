@@ -2590,14 +2590,16 @@ function renderPremierLeague(containerId){
   const rows = s.players.map(p => {
     const done = p.picks.filter(pk => pk.result);
     const count = r => done.filter(pk => pk.result === r).length;
-    return { name: p.name, picks: p.picks.length, w: count('W'), d: count('D'), l: count('L'),
-             pts: done.reduce((t, pk) => t + PTS[pk.result], 0) };
+    const rec = v => { const g = done.filter(pk => pk.venue === v); return ['W','D','L'].map(r => g.filter(pk => pk.result === r).length).join('–'); };
+    const pts = done.reduce((t, pk) => t + PTS[pk.result], 0);
+    return { name: p.name, picks: p.picks.length, w: count('W'), d: count('D'), l: count('L'), pts,
+             ppp: done.length ? (pts / done.length).toFixed(2) : '—', home: rec('H'), away: rec('A') };
   }).sort((a,b) => b.pts - a.pts || b.w - a.w);
 
   let rank = 0;
   const standingsRows = rows.map((r, i) => {
     if(i === 0 || r.pts !== rows[i-1].pts) rank = i + 1;
-    return `<tr><td class="pos">${rank}</td><td class="name-cell"><a href="premier-league-player.html?player=${encodeURIComponent(r.name)}">${r.name}</a></td><td>${r.picks}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td><strong>${r.pts}</strong></td></tr>`;
+    return `<tr><td class="pos">${rank}</td><td class="name-cell"><a href="premier-league-player.html?player=${encodeURIComponent(r.name)}">${r.name}</a></td><td>${r.picks}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td><strong>${r.pts}</strong></td><td>${r.ppp}</td><td class="pl-rec">${r.home}</td><td class="pl-rec">${r.away}</td></tr>`;
   }).join('');
 
   const maxWeek = Math.max(0, ...s.players.flatMap(p => p.picks.map(pk => pk.week)));
@@ -2636,8 +2638,8 @@ function renderPremierLeague(containerId){
 
   el.innerHTML = `
     <h3>${s.season} Standings</h3>
-    <div class="table-scroll"><table>
-      <thead><tr><th>#</th><th>Player</th><th>Picks</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead>
+    <div class="table-scroll"><table class="pl-standings">
+      <thead><tr><th>#</th><th>Player</th><th>Picks</th><th>W</th><th>D</th><th>L</th><th>Pts</th><th title="Points per decided pick">PPP</th><th title="Record picking home teams (W–D–L)">Home</th><th title="Record picking away teams (W–D–L)">Away</th></tr></thead>
       <tbody>${standingsRows}</tbody>
     </table></div>
     ${renderPremierLeagueRace(s)}

@@ -2117,3 +2117,8 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
 .pl-weeks-won{ display:block; font-size:0.68rem; font-weight:500; opacity:0.75; text-transform:none; letter-spacing:0; }
 .pl-usage .pl-pips{ gap:4px; transform:none; }
 .pl-usage .pl-pip{ width:10px; height:10px; border-width:1.5px; }
+.pl-rec{ white-space:nowrap; }
+@media (max-width: 560px){
+  .pl-standings{ font-size:0.82rem; }
+  .pl-standings thead th, .pl-standings tbody td{ padding-left:5px; padding-right:5px; }
+}
