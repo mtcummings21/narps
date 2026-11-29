@@ -17071,7 +17071,8 @@ const PREMIER_LEAGUE = {
         ["Brentford", 4, 0, "Everton"]
       ],
       12: [
-        ["Nottingham Forest", 3, 2, "Chelsea"]
+        ["Nottingham Forest", 3, 2, "Chelsea"],
+        ["Leeds United", 3, 0, "Coventry City"]
       ]
     },
     players: [
@@ -17087,7 +17088,7 @@ const PREMIER_LEAGUE = {
         { week: 9, team: "Tottenham",         opponent: "Crystal Palace", venue: "H", score: "2–0", result: "W" },
         { week: 10, team: "Chelsea",          opponent: "Sunderland",     venue: "A", score: "0–1", result: "L" },
         { week: 11, team: "Aston Villa",      opponent: "Sunderland",     venue: "H", score: "0–0", result: "D" },
-        { week: 12, team: "Leeds United",     opponent: "Coventry City",  venue: "H", score: null, result: null }
+        { week: 12, team: "Leeds United",     opponent: "Coventry City",  venue: "H", score: "3–0", result: "W" }
       ]},
       { name: "BD", picks: [
         { week: 1, team: "Tottenham",         opponent: "Brentford",      venue: "A", score: "0–3", result: "L" },
