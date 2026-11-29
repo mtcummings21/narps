@@ -2107,3 +2107,10 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
     content:""; position:absolute; inset:-10px -6px;
   }
 }
+
+/* Premier Pick 2: weekly winner highlight and weeks-won count */
+.pl-week-win{ --pc: var(--blue); background: color-mix(in srgb, var(--pc) 9%, transparent); box-shadow: inset 3px 0 0 var(--pc); }
+.pl-week-win--BD{ --pc: var(--red); }
+.pl-weeks-won{ display:block; font-size:0.68rem; font-weight:500; opacity:0.75; text-transform:none; letter-spacing:0; }
+.pl-usage .pl-pips{ gap:4px; transform:none; }
+.pl-usage .pl-pip{ width:10px; height:10px; border-width:1.5px; }

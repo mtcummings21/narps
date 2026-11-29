@@ -2275,7 +2275,7 @@ function renderSuperBowlSquares(containerId){
 // Premier Pick 2 pick tally: initials plus two pips (filled = times picked).
 function plPickChip(name, n, opts = {}){
   const pips = [0, 1].map(i => `<span class="pl-pip${i < n ? ' pl-pip--on' : ''}"></span>`).join('');
-  return `<span class="pl-pick-chip${name ? ` pl-pick-chip--${name}` : ''}${opts.now ? ' pl-pick-chip--now' : ''}${opts.color ? ' pl-pick-chip--color' : ''}${n >= 2 ? ' pl-pick-chip--max' : ''}"${opts.title ? ` title="${opts.title}"` : ''}>${name ? name + ' ' : ''}<span class="pl-pips" aria-label="${n} of 2">${pips}</span></span>`;
+  return `<span class="pl-pick-chip${name ? ` pl-pick-chip--${name}` : ''}${opts.now ? ' pl-pick-chip--now' : ''}${opts.color ? ' pl-pick-chip--color' : ''}${n >= 2 ? ' pl-pick-chip--max' : ''}"${opts.title ? ` title="${opts.title}"` : ''}>${name && !opts.noLabel ? name + ' ' : ''}<span class="pl-pips" aria-label="${n} of 2">${pips}</span></span>`;
 }
 function plLogo(team, size = 20){
   const id = (typeof PL_LOGO_ID !== 'undefined') ? PL_LOGO_ID[team] : null;
@@ -2601,12 +2601,27 @@ function renderPremierLeague(containerId){
   }).join('');
 
   const maxWeek = Math.max(0, ...s.players.flatMap(p => p.picks.map(pk => pk.week)));
+  const plKickFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  // Week winner: the player whose pick earned the most points that week (ties: nobody).
+  const weekWinner = {}, weeksWon = {};
+  s.players.forEach(p => { weeksWon[p.name] = 0; });
+  for(let w = 1; w <= maxWeek; w++){
+    const scored = s.players.map(p => { const pk = p.picks.find(x => x.week === w); return { name: p.name, pts: pk && pk.result ? PTS[pk.result] : null }; });
+    if(scored.some(x => x.pts === null)) continue;
+    const top = Math.max(...scored.map(x => x.pts));
+    const leaders = scored.filter(x => x.pts === top);
+    if(leaders.length === 1){ weekWinner[w] = leaders[0].name; weeksWon[leaders[0].name]++; }
+  }
   const pickCell = (p, w) => {
     const pk = p.picks.find(x => x.week === w);
     if(!pk) return '<td class="muted">—</td>';
     const res = pk.result ? `<span class="pl-res pl-res--${pk.result}">${pk.result}</span>` : '<span class="pl-res">TBD</span>';
-    const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${pk.score ? ' · ' + pk.score : ''}</div>` : '';
-    return `<td>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${detail}</td>`;
+    // Pending picks show the kickoff time (viewer's local time) until a result is in.
+    const fx = !pk.result ? ((s.fixtures || {})[w] || []).find(f => f[1] === pk.team || f[2] === pk.team) : null;
+    const when = fx ? ' · ' + plKickFmt.format(new Date(fx[0])) : '';
+    const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${pk.score ? ' · ' + pk.score : when}</div>` : '';
+    const win = weekWinner[w] === p.name ? ` class="pl-week-win pl-week-win--${p.name}"` : '';
+    return `<td${win}>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${detail}</td>`;
   };
   const weekRows = Array.from({ length: maxWeek }, (_, i) => maxWeek - i)
     .map(w => `<tr><td class="pos">${w}</td>${s.players.map(p => pickCell(p, w)).join('')}</tr>`).join('');
@@ -2616,7 +2631,7 @@ function renderPremierLeague(containerId){
   const clubs = [...new Set([...tableOrder, ...s.players.flatMap(p => p.picks.map(pk => pk.team))])];
   const usageRows = clubs.map(c => `<tr><td class="name-cell">${plClubLink(c, `${plLogo(c, 18)} ${c}`)}</td>${s.players.map(p => {
     const n = p.picks.filter(pk => pk.team === c).length;
-    return `<td${n >= 2 ? ' class="pl-maxed"' : ''}>${n ? n + ' / 2' : '—'}</td>`;
+    return `<td class="center${n >= 2 ? ' pl-maxed' : ''}">${plPickChip(p.name, n, { noLabel: true, title: `${p.name} has picked ${c} ${n} of 2 times` })}</td>`;
   }).join('')}</tr>`).join('');
 
   el.innerHTML = `
@@ -2628,7 +2643,7 @@ function renderPremierLeague(containerId){
     ${renderPremierLeagueRace(s)}
     ${maxWeek ? `<h3>Weekly Picks</h3>
     <div class="table-scroll"><table>
-      <thead><tr><th>Wk</th>${s.players.map(p => `<th><a href="premier-league-player.html?player=${encodeURIComponent(p.name)}" style="color:inherit;">${p.name}</a></th>`).join('')}</tr></thead>
+      <thead><tr><th>Wk</th>${s.players.map(p => `<th><a href="premier-league-player.html?player=${encodeURIComponent(p.name)}" style="color:inherit;">${p.name}</a> <span class="pl-weeks-won">${weeksWon[p.name]} wk${weeksWon[p.name] === 1 ? '' : 's'} won</span></th>`).join('')}</tr></thead>
       <tbody>${weekRows}</tbody>
     </table></div>
     <h3>Club Usage</h3>
