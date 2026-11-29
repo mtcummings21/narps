@@ -16882,6 +16882,13 @@ const PL_SHORT_NAME = {
   "Nottingham Forest": "Nottingham", "Newcastle United": "Newcastle"
 };
 
+// Extra short names used only in the league table at phone width.
+const PL_TABLE_SHORT_NAME = {
+  "Crystal Palace": "Palace", "Coventry City": "Coventry",
+  "Ipswich Town": "Ipswich", "Leeds United": "Leeds",
+  "Bournemouth": "B'mouth", "Manchester United": "Man Utd", "Nottingham Forest": "Forest"
+};
+
 const PREMIER_LEAGUE = {
   "2026": {
     season: "2026–27",
