@@ -1661,7 +1661,10 @@ h1, h2, h3, .section-title, .hero h1, .memorial-name{ font-stretch: 78%; }
 .pl-table td.pos{ width:1%; text-align:right; padding-right:4px; }
 .pl-table td.name-cell{ padding-right:16px; }
 .pl-table td.name-cell .pl-logo{ vertical-align:-4px; }
-.pl-table th:nth-child(n+3), .pl-table td:nth-child(n+3){ min-width:42px; padding-left:11px; padding-right:11px; }
+.pl-table th:nth-child(n+3), .pl-table td:nth-child(n+3){ min-width:50px; padding-left:14px; padding-right:14px; }
+@media (max-width: 760px){
+  .pl-table th:nth-child(n+3), .pl-table td:nth-child(n+3){ min-width:42px; padding-left:11px; padding-right:11px; }
+}
 @media (max-width: 640px){
   .pl-table th:nth-child(n+3), .pl-table td:nth-child(n+3){ min-width:34px; padding-left:8px; padding-right:8px; }
 }
