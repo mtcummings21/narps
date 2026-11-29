@@ -2122,3 +2122,54 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
   .pl-standings{ font-size:0.82rem; }
   .pl-standings thead th, .pl-standings tbody td{ padding-left:5px; padding-right:5px; }
 }
+
+/* ---------- Premier Pick 2 layout ---------- */
+/* Subtitle sits directly under the page title */
+.section-head.pl-head{ flex-direction:column; align-items:flex-start; gap:6px; }
+/* Pick'em intro: full paragraph on desktop, one line + "How it works" on phones */
+.pl-rules-phone{ display:none; }
+.pl-rules-phone summary{ cursor:pointer; list-style:none; }
+.pl-rules-phone summary::-webkit-details-marker{ display:none; }
+.pl-rules-toggle{ font-weight:600; color: var(--navy); text-decoration:underline; white-space:nowrap; }
+.pl-rules-phone[open] .pl-rules-toggle{ display:none; }
+.pl-rules-phone p{ margin-top:8px; }
+@media (max-width: 560px){
+  .pl-rules-full{ display:none; }
+  .pl-rules-phone{ display:block; margin-bottom:8px; }
+}
+/* Pick'em page: let the content use the full width; keep the intro readable */
+.game-rules:has(#premier-league-container){ max-width:none; }
+.game-rules:has(#premier-league-container) > .muted, .game-rules:has(#premier-league-container) > details{ max-width:65ch; }
+.pl-duo > div{ min-width:0; }
+@media (min-width: 1100px){
+  .pl-duo{ display:grid; gap:40px; align-items:start; }
+  .pl-duo--top{ grid-template-columns: max-content minmax(340px, 1fr); }
+  .pl-duo--bottom{ grid-template-columns: minmax(0, 1fr) max-content; }
+}
+/* Club Usage only as wide as it needs to be */
+.pl-usage{ width:max-content; min-width:0; }
+.table-scroll:has(.pl-usage){ width:fit-content; max-width:100%; }
+.pl-usage td.name-cell{ padding-right:24px; }
+/* Weekly Picks: cards on phones, table elsewhere */
+.pl-week-cards{ display:none; }
+@media (max-width: 560px){
+  .pl-week-table{ display:none; }
+  .pl-week-cards{ display:grid; gap:10px; }
+}
+.pl-wc{ border:1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow:hidden; }
+.pl-wc-wk{ font-family: var(--mono); font-size:0.72rem; font-weight:700; color: var(--text-soft); padding:6px 12px; border-bottom:1px solid var(--line); }
+.pl-wc-line{ display:grid; grid-template-columns: 30px 1fr; gap:8px; align-items:start; padding:8px 12px; }
+.pl-wc-line + .pl-wc-line{ border-top:1px solid var(--line); }
+.pl-wc-name{ font-family: var(--mono); font-size:0.72rem; font-weight:700; color: var(--text-soft); padding-top:2px; }
+/* Player page: compact tables */
+.pl-compact{ width:max-content; min-width:0; }
+.table-scroll:has(.pl-compact){ width:fit-content; max-width:100%; }
+.pl-compact td.center, .pl-compact th.center{ text-align:center; }
+.pl-compact td.pos{ width:1%; }
+/* League Table points race: full chart on desktop, labelled top/bottom on phones */
+.pl-prace-wrap--phone, .pl-prace-note{ display:none; }
+@media (max-width: 560px){
+  .pl-prace-wrap--full{ display:none; }
+  .pl-prace-wrap--phone{ display:block; }
+  .pl-prace-note{ display:inline; }
+}
