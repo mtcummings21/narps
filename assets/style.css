@@ -2187,3 +2187,4 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
 .pl-sortable th[aria-sort="descending"] button::after{ content:"\25BC"; font-size:0.55rem; }
 /* Weekly Picks: opponent's league position going into the week */
 .pl-opp-pos{ opacity:0.8; }
+.pl-week-table td > .pl-opp-pos, .pl-wc-line .pl-opp-pos{ font-size:0.82em; color: var(--text-soft); }

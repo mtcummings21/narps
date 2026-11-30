@@ -2615,7 +2615,7 @@ function renderPremierLeague(containerId){
 
   const maxWeek = Math.max(0, ...s.players.flatMap(p => p.picks.map(pk => pk.week)));
   const plKickFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
-  // Opponent's league position going into that matchweek (no position before any results exist).
+  // League position going into that matchweek, for the picked club and its opponent (none before any results exist).
   const resultWeeks = Object.keys(s.results || {}).map(Number);
   const posCache = {};
   const ord = n => n + (['th','st','nd','rd'][(n % 100 - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th');
@@ -2644,7 +2644,7 @@ function renderPremierLeague(containerId){
     const when = fx ? ' · ' + plKickFmt.format(new Date(fx[0])) : '';
     const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${oppPos(pk.opponent, w)}${pk.score ? ' · ' + pk.score : when}</div>` : '';
     const win = weekWinner[w] === p.name ? ` class="pl-week-win pl-week-win--${p.name}"` : '';
-    return `<td${win}>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${detail}</td>`;
+    return `<td${win}>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${oppPos(pk.team, w)}${detail}</td>`;
   };
   const weekRows = Array.from({ length: maxWeek }, (_, i) => maxWeek - i)
     .map(w => `<tr><td class="pos">${w}</td>${s.players.map(p => pickCell(p, w)).join('')}</tr>`).join('');
@@ -2657,7 +2657,7 @@ function renderPremierLeague(containerId){
     const fx = !pk.result ? ((s.fixtures || {})[w] || []).find(f => f[1] === pk.team || f[2] === pk.team) : null;
     const when = fx ? ' · ' + plKickFmt.format(new Date(fx[0])) : '';
     const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${oppPos(pk.opponent, w)}${pk.score ? ' · ' + pk.score : when}</div>` : '';
-    return `<div class="pl-wc-line${win}"><span class="pl-wc-name">${p.name}</span><div>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${detail}</div></div>`;
+    return `<div class="pl-wc-line${win}"><span class="pl-wc-name">${p.name}</span><div>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${oppPos(pk.team, w)}${detail}</div></div>`;
   };
   const weekCards = Array.from({ length: maxWeek }, (_, i) => maxWeek - i)
     .map(w => `<div class="pl-wc"><div class="pl-wc-wk">Wk ${w}</div>${s.players.map(p => pickLine(p, w)).join('')}</div>`).join('');
