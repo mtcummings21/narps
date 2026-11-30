@@ -2615,6 +2615,16 @@ function renderPremierLeague(containerId){
 
   const maxWeek = Math.max(0, ...s.players.flatMap(p => p.picks.map(pk => pk.week)));
   const plKickFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  // Opponent's league position going into that matchweek (no position before any results exist).
+  const resultWeeks = Object.keys(s.results || {}).map(Number);
+  const posCache = {};
+  const ord = n => n + (['th','st','nd','rd'][(n % 100 - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th');
+  const oppPos = (club, w) => {
+    if(!resultWeeks.some(x => x < w)) return '';
+    if(!posCache[w]) posCache[w] = plStandingsAfter(s, w - 1).map(r => r.club);
+    const i = posCache[w].indexOf(club);
+    return i < 0 ? '' : ` <span class="pl-opp-pos">(${ord(i + 1)})</span>`;
+  };
   // Week winner: the player whose pick earned the most points that week (ties: nobody).
   const weekWinner = {}, weeksWon = {};
   s.players.forEach(p => { weeksWon[p.name] = 0; });
@@ -2632,7 +2642,7 @@ function renderPremierLeague(containerId){
     // Pending picks show the kickoff time (viewer's local time) until a result is in.
     const fx = !pk.result ? ((s.fixtures || {})[w] || []).find(f => f[1] === pk.team || f[2] === pk.team) : null;
     const when = fx ? ' · ' + plKickFmt.format(new Date(fx[0])) : '';
-    const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${pk.score ? ' · ' + pk.score : when}</div>` : '';
+    const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${oppPos(pk.opponent, w)}${pk.score ? ' · ' + pk.score : when}</div>` : '';
     const win = weekWinner[w] === p.name ? ` class="pl-week-win pl-week-win--${p.name}"` : '';
     return `<td${win}>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${detail}</td>`;
   };
@@ -2646,7 +2656,7 @@ function renderPremierLeague(containerId){
     const res = pk.result ? `<span class="pl-res pl-res--${pk.result}">${pk.result}</span>` : '<span class="pl-res">TBD</span>';
     const fx = !pk.result ? ((s.fixtures || {})[w] || []).find(f => f[1] === pk.team || f[2] === pk.team) : null;
     const when = fx ? ' · ' + plKickFmt.format(new Date(fx[0])) : '';
-    const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${pk.score ? ' · ' + pk.score : when}</div>` : '';
+    const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${oppPos(pk.opponent, w)}${pk.score ? ' · ' + pk.score : when}</div>` : '';
     return `<div class="pl-wc-line${win}"><span class="pl-wc-name">${p.name}</span><div>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${detail}</div></div>`;
   };
   const weekCards = Array.from({ length: maxWeek }, (_, i) => maxWeek - i)
@@ -2656,7 +2666,11 @@ function renderPremierLeague(containerId){
   const tableOrder = plStandingsAfter(s, Math.max(0, ...Object.keys(s.results || {}).map(Number))).map(r => r.club);
   const clubs = [...new Set([...tableOrder, ...s.players.flatMap(p => p.picks.map(pk => pk.team))])];
   const usageName = c => { const sn = (typeof PL_TABLE_SHORT_NAME !== 'undefined' && PL_TABLE_SHORT_NAME[c]) || (typeof PL_SHORT_NAME !== 'undefined' && PL_SHORT_NAME[c]); return sn ? `<span class="pl-name-full">${c}</span><span class="pl-name-short">${sn}</span>` : c; };
-  const usageRows = clubs.map(c => `<tr><td class="name-cell">${plClubLink(c, `${plLogo(c, 18)} ${usageName(c)}`)}</td>${s.players.map(p => {
+  const usageData = c => s.players.map(p => {
+    const used = p.picks.filter(pk => pk.team === c), decided = used.filter(pk => pk.result);
+    return `data-n-${p.name.toLowerCase()}="${used.length}" data-pts-${p.name.toLowerCase()}="${decided.length ? decided.reduce((t, pk) => t + PTS[pk.result], 0) : -1}"`;
+  }).join(' ');
+  const usageRows = clubs.map((c, i) => `<tr data-club="${c}" data-order="${i}" ${usageData(c)}><td class="name-cell">${plClubLink(c, `${plLogo(c, 18)} ${usageName(c)}`)}</td>${s.players.map(p => {
     const used = p.picks.filter(pk => pk.team === c);
     const n = used.length;
     const decided = used.filter(pk => pk.result);
@@ -2681,10 +2695,37 @@ function renderPremierLeague(containerId){
     </table></div>
     </div><div>
     <h3>Club Usage</h3>
-    <div class="table-scroll"><table class="pl-usage">
-      <thead><tr><th>Club</th>${s.players.map(p => `<th>${p.name}</th><th title="Points ${p.name} has earned picking this club">Pts</th>`).join('')}</tr></thead>
+    <p class="muted pl-sort-hint">Tap a column to sort.</p>
+    <div class="table-scroll"><table class="pl-usage pl-sortable">
+      <thead><tr><th data-sort="club" aria-sort="none"><button type="button">Club</button></th>${s.players.map(p => `<th class="center" data-sort="n-${p.name.toLowerCase()}" aria-sort="none"><button type="button" title="Times ${p.name} has picked this club">${p.name}</button></th><th class="center" data-sort="pts-${p.name.toLowerCase()}" aria-sort="none"><button type="button" title="Points ${p.name} has earned picking this club">Pts</button></th>`).join('')}</tr></thead>
       <tbody>${usageRows}</tbody>
     </table></div></div></div>` : ''}`;
+  plSortableUsage(el.querySelector('.pl-sortable'));
+}
+
+// Club Usage sorting: Club sorts A–Z first; number columns sort high-to-low first.
+// Clicking the same column again reverses it. Ties keep league-table order; "—" rows stay last.
+function plSortableUsage(table){
+  if(!table) return;
+  const tbody = table.querySelector('tbody');
+  const ths = [...table.querySelectorAll('th[data-sort]')];
+  let current = null, dir = 1;
+  ths.forEach(th => th.querySelector('button').addEventListener('click', () => {
+    const key = th.dataset.sort;
+    dir = current === key ? -dir : (key === 'club' ? 1 : -1);
+    current = key;
+    const rows = [...tbody.rows];
+    const ordOf = r => +r.dataset.order;
+    rows.sort((a, b) => {
+      if(key === 'club') return a.dataset.club.localeCompare(b.dataset.club) * dir;
+      const x = +a.dataset[camel(key)], y = +b.dataset[camel(key)];
+      if((x < 0) !== (y < 0)) return x < 0 ? 1 : -1; // clubs with no points yet stay at the bottom
+      return ((x - y) * dir) || (ordOf(a) - ordOf(b));
+    });
+    rows.forEach(r => tbody.appendChild(r));
+    ths.forEach(h => h.setAttribute('aria-sort', h === th ? (dir === 1 ? 'ascending' : 'descending') : 'none'));
+  }));
+  function camel(k){ return k.replace(/-([a-z])/gi, (_, c) => c.toUpperCase()); }
 }
 
 function renderPremierLeaguePlayer(containerId){
