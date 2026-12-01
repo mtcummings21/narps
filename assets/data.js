@@ -14096,14 +14096,14 @@ const PAID_STATUS = {
 // Homepage "Top Headlines" widget — general NFL news, unrelated to league
 // history. Update this list periodically to keep it current.
 const NFL_HEADLINES = [
-  { title: "Dak Prescott's 35.9, the best game by any player this week, and Chuba Hubbard's 26.0 give Tyler Cummings' Lincoln Legends a 109.8-66.2 rout of Zach Sizemore's Deplorables, Lincoln's first back-to-back wins of the season", url: "season.html?year=2026&week=11#schedule" },
-  { title: "Emmett Johnson (22.3) and Ladd McConkey (18.2) push Sonny Wright's Gangstas past Joe Prino 98.5-87.5 for a fifth straight win, and George's Gangstas take sole possession of 1st at 8-3", url: "season.html?year=2026&week=11#schedule" },
-  { title: "Patrick Mahomes (24.8) and Travis Kelce (22.4) lead Z Hickman's Free Agents to a week-high 112.2, worth $25, and end Travis West's four-game winning streak as Business as Usual manage just 69.4", url: "season.html?year=2026&week=11#schedule" },
-  { title: "Cam Ward (22.1), DJ Moore (19.1) and George Kittle (16.9) lift Aaron Burns' Fantasy Football Team past Luke Rapp's ACLiens 104.0-77.7, and Rapp drops a fourth straight", url: "season.html?year=2026&week=11#schedule" },
-  { title: "Ashton Jeanty's 25.4 gets Tyler Clay's Money Badgers past Seth Thacker's Kareem Pie 81.8-77.0, the closest game of the week, ending Kareem Pie's three-game winning streak", url: "season.html?year=2026&week=11#schedule" },
-  { title: "Javonte Williams (22.6), C.J. Stroud (20.3) and Breece Hall (17.5) carry Joe Garton's Route 2 Ravers past Walid Salameh's Stallions 101.4-81.0, Salameh's fifth straight loss", url: "season.html?year=2026&week=11#schedule" },
-  { title: "The Deplorables' 66.2 is their lowest score of the season, and they fall to 2nd behind the Gangstas; Fantasy Football Team holds the 6th seed by 8.1 points over the Ravers with three weeks left", url: "season.html?year=2026" },
-  { title: "Bench mob: Joe Prino sits Brock Purdy's 22.2 and starts Jayden Daniels (16.9) despite Jonah Coleman's 32.9; Luke Rapp starts J.K. Dobbins (0.0) with Justice Hill's 15.6 on the bench; Walid Salameh benches Mike Evans (19.9)", url: "season.html?year=2026&week=11#schedule" }
+  { title: "Chuba Hubbard's 42.0, D'Andre Swift (25.7) and Dak Prescott (25.5) carry Tyler Cummings' Lincoln Legends past Walid Salameh's Stallions 119.8-101.1 for a third straight win, and Salameh drops a sixth straight", url: "season.html?year=2026&week=12#schedule" },
+  { title: "Javonte Williams (31.8), Jonathan Taylor (31.4) and Bucky Irving (28.7) power Joe Garton's Route 2 Ravers to a season-high 124.0, the week's top score and worth $25, in a 124.0-84.0 win over Tyler Clay's Money Badgers", url: "season.html?year=2026&week=12#schedule" },
+  { title: "DeVonta Smith's 37.5 and Blake Corum's 27.5 lift Sonny Wright's Gangstas past Z Hickman's Free Agents 118.7-103.7 for a sixth straight win, and at 9-3 George's Gangstas have clinched a playoff spot", url: "season.html?year=2026&week=12#schedule" },
+  { title: "Caleb Williams (25.3) and Jaxon Smith-Njigba (23.3) get Luke Rapp's ACLiens past Zach Sizemore's Deplorables 110.5-106.2, ending Rapp's four-game skid despite Jahmyr Gibbs' 45.7, the best game by any player this season", url: "season.html?year=2026&week=12#schedule" },
+  { title: "Aaron Burns' Fantasy Football Team edge Joe Prino 82.8-80.9 in the closest game of the week behind James Cook III's 19.0, and Prino's Powerhouse drop a third straight", url: "season.html?year=2026&week=12#schedule" },
+  { title: "Bijan Robinson's 25.3 gets Seth Thacker's Kareem Pie past Travis West's Business as Usual 92.7-89.9, wasting Rhamondre Stevenson's 40.0 for West", url: "season.html?year=2026&week=12#schedule" },
+  { title: "Kareem Pie climb to 2nd at 8-4 as the Deplorables and Prino fall into a three-way 7-5 tie with Fantasy Football Team; the Ravers take the 6th seed by just 2.8 points over Free Agents with two weeks left", url: "season.html?year=2026" },
+  { title: "Bench mob: Joe Prino loses by 1.9 with Marvin Harrison Jr. (14.3), Adonai Mitchell (14.0) and Makai Lemon (13.6) on his bench; Aaron Burns sits Cam Ward's 24.3 for Jordan Love (8.5); Seth Thacker benches Jalen Coker (25.2)", url: "season.html?year=2026&week=12#schedule" }
 ];
 
 const SURVIVOR = {
