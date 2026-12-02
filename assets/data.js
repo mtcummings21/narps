@@ -17111,7 +17111,8 @@ const PREMIER_LEAGUE = {
         { week: 9, team: "Aston Villa",       opponent: "Fulham",         venue: "H", score: "1–1", result: "D" },
         { week: 10, team: "Liverpool",        opponent: "Crystal Palace", venue: "A", score: "3–1", result: "W" },
         { week: 11, team: "Bournemouth",      opponent: "Nottingham Forest", venue: "H", score: "2–0", result: "W" },
-        { week: 12, team: "Tottenham",        opponent: "Sunderland",     venue: "A", score: "2–0", result: "W" }
+        { week: 12, team: "Tottenham",        opponent: "Sunderland",     venue: "A", score: "2–0", result: "W" },
+        { week: 13, team: "Everton",          opponent: "Aston Villa",    venue: "A", score: null, result: null }
       ]}
     ]
   }
