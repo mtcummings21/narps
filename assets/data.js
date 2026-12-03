@@ -16908,7 +16908,7 @@ const PREMIER_LEAGUE = {
       10: [["2026-11-06T20:00Z", "Everton", "Coventry City"], ["2026-11-07T12:30Z", "Leeds United", "Tottenham"], ["2026-11-07T15:00Z", "Arsenal", "Hull City"], ["2026-11-07T15:00Z", "Fulham", "Newcastle United"], ["2026-11-07T17:30Z", "Nottingham Forest", "Manchester City"], ["2026-11-08T14:00Z", "Brighton", "Brentford"], ["2026-11-08T14:00Z", "Crystal Palace", "Liverpool"], ["2026-11-08T14:00Z", "Ipswich Town", "Bournemouth"], ["2026-11-08T14:00Z", "Sunderland", "Chelsea"], ["2026-11-08T16:30Z", "Manchester United", "Aston Villa"]],
       11: [["2026-11-21T12:30Z", "Manchester City", "Fulham"], ["2026-11-21T15:00Z", "Bournemouth", "Nottingham Forest"], ["2026-11-21T15:00Z", "Aston Villa", "Sunderland"], ["2026-11-21T15:00Z", "Chelsea", "Leeds United"], ["2026-11-21T15:00Z", "Coventry City", "Crystal Palace"], ["2026-11-21T15:00Z", "Tottenham", "Ipswich Town"], ["2026-11-21T17:30Z", "Newcastle United", "Arsenal"], ["2026-11-22T14:00Z", "Hull City", "Brighton"], ["2026-11-22T16:30Z", "Liverpool", "Manchester United"], ["2026-11-23T20:00Z", "Brentford", "Everton"]],
       12: [["2026-11-27T20:00Z", "Nottingham Forest", "Chelsea"], ["2026-11-28T15:00Z", "Leeds United", "Coventry City"], ["2026-11-28T15:00Z", "Manchester United", "Brentford"], ["2026-11-28T17:30Z", "Ipswich Town", "Aston Villa"], ["2026-11-29T12:00Z", "Everton", "Liverpool"], ["2026-11-29T14:05Z", "Brighton", "Newcastle United"], ["2026-11-29T14:05Z", "Crystal Palace", "Hull City"], ["2026-11-29T14:05Z", "Fulham", "Bournemouth"], ["2026-11-29T14:05Z", "Sunderland", "Tottenham"], ["2026-11-29T16:30Z", "Arsenal", "Manchester City"]],
-      13: [["2026-12-02T20:00Z", "Bournemouth", "Brighton"], ["2026-12-02T20:00Z", "Aston Villa", "Everton"], ["2026-12-02T20:00Z", "Brentford", "Arsenal"], ["2026-12-02T20:00Z", "Chelsea", "Crystal Palace"], ["2026-12-02T20:00Z", "Coventry City", "Ipswich Town"], ["2026-12-02T20:00Z", "Hull City", "Nottingham Forest"], ["2026-12-02T20:00Z", "Liverpool", "Sunderland"], ["2026-12-02T20:00Z", "Manchester City", "Leeds United"], ["2026-12-02T20:00Z", "Newcastle United", "Manchester United"], ["2026-12-02T20:00Z", "Tottenham", "Fulham"]],
+      13: [["2026-12-02T20:15Z", "Bournemouth", "Brighton"], ["2026-12-02T20:15Z", "Aston Villa", "Everton"], ["2026-12-02T20:15Z", "Brentford", "Arsenal"], ["2026-12-02T19:30Z", "Chelsea", "Crystal Palace"], ["2026-12-01T20:00Z", "Coventry City", "Ipswich Town"], ["2026-12-02T19:30Z", "Hull City", "Nottingham Forest"], ["2026-12-02T19:30Z", "Liverpool", "Sunderland"], ["2026-12-02T19:30Z", "Manchester City", "Leeds United"], ["2026-12-02T20:15Z", "Newcastle United", "Manchester United"], ["2026-12-03T20:00Z", "Tottenham", "Fulham"]],
       14: [["2026-12-05T15:00Z", "Bournemouth", "Hull City"], ["2026-12-05T15:00Z", "Aston Villa", "Crystal Palace"], ["2026-12-05T15:00Z", "Brentford", "Manchester City"], ["2026-12-05T15:00Z", "Chelsea", "Liverpool"], ["2026-12-05T15:00Z", "Everton", "Fulham"], ["2026-12-05T15:00Z", "Leeds United", "Ipswich Town"], ["2026-12-05T15:00Z", "Manchester United", "Coventry City"], ["2026-12-05T15:00Z", "Newcastle United", "Sunderland"], ["2026-12-05T15:00Z", "Nottingham Forest", "Brighton"], ["2026-12-05T15:00Z", "Tottenham", "Arsenal"]],
       15: [["2026-12-12T15:00Z", "Arsenal", "Bournemouth"], ["2026-12-12T15:00Z", "Brighton", "Everton"], ["2026-12-12T15:00Z", "Coventry City", "Aston Villa"], ["2026-12-12T15:00Z", "Crystal Palace", "Manchester United"], ["2026-12-12T15:00Z", "Fulham", "Brentford"], ["2026-12-12T15:00Z", "Hull City", "Tottenham"], ["2026-12-12T15:00Z", "Ipswich Town", "Newcastle United"], ["2026-12-12T15:00Z", "Liverpool", "Leeds United"], ["2026-12-12T15:00Z", "Manchester City", "Chelsea"], ["2026-12-12T15:00Z", "Sunderland", "Nottingham Forest"]],
       16: [["2026-12-19T15:00Z", "Bournemouth", "Coventry City"], ["2026-12-19T15:00Z", "Arsenal", "Manchester United"], ["2026-12-19T15:00Z", "Brentford", "Newcastle United"], ["2026-12-19T15:00Z", "Brighton", "Ipswich Town"], ["2026-12-19T15:00Z", "Chelsea", "Aston Villa"], ["2026-12-19T15:00Z", "Leeds United", "Fulham"], ["2026-12-19T15:00Z", "Liverpool", "Tottenham"], ["2026-12-19T15:00Z", "Manchester City", "Hull City"], ["2026-12-19T15:00Z", "Nottingham Forest", "Everton"], ["2026-12-19T15:00Z", "Sunderland", "Crystal Palace"]],
@@ -17081,6 +17081,17 @@ const PREMIER_LEAGUE = {
         ["Fulham", 1, 2, "Bournemouth"],
         ["Sunderland", 0, 2, "Tottenham"],
         ["Arsenal", 2, 2, "Manchester City"]
+      ],
+      13: [
+        ["Coventry City", 2, 0, "Ipswich Town"],
+        ["Chelsea", 2, 1, "Crystal Palace"],
+        ["Hull City", 1, 1, "Nottingham Forest"],
+        ["Liverpool", 2, 1, "Sunderland"],
+        ["Manchester City", 2, 0, "Leeds United"],
+        ["Bournemouth", 0, 0, "Brighton"],
+        ["Aston Villa", 2, 1, "Everton"],
+        ["Brentford", 1, 1, "Arsenal"],
+        ["Newcastle United", 2, 1, "Manchester United"]
       ]
     },
     players: [
@@ -17097,7 +17108,7 @@ const PREMIER_LEAGUE = {
         { week: 10, team: "Chelsea",          opponent: "Sunderland",     venue: "A", score: "0–1", result: "L" },
         { week: 11, team: "Aston Villa",      opponent: "Sunderland",     venue: "H", score: "0–0", result: "D" },
         { week: 12, team: "Leeds United",     opponent: "Coventry City",  venue: "H", score: "3–0", result: "W" },
-        { week: 13, team: "Newcastle United", opponent: "Manchester United", venue: "H", score: null, result: null }
+        { week: 13, team: "Newcastle United", opponent: "Manchester United", venue: "H", score: "2–1", result: "W" }
       ]},
       { name: "BD", picks: [
         { week: 1, team: "Tottenham",         opponent: "Brentford",      venue: "A", score: "0–3", result: "L" },
@@ -17112,7 +17123,7 @@ const PREMIER_LEAGUE = {
         { week: 10, team: "Liverpool",        opponent: "Crystal Palace", venue: "A", score: "3–1", result: "W" },
         { week: 11, team: "Bournemouth",      opponent: "Nottingham Forest", venue: "H", score: "2–0", result: "W" },
         { week: 12, team: "Tottenham",        opponent: "Sunderland",     venue: "A", score: "2–0", result: "W" },
-        { week: 13, team: "Everton",          opponent: "Aston Villa",    venue: "A", score: null, result: null }
+        { week: 13, team: "Everton",          opponent: "Aston Villa",    venue: "A", score: "1–2", result: "L" }
       ]}
     ]
   }
