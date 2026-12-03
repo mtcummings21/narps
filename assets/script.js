@@ -1202,16 +1202,22 @@ function renderSeasonDetail(containerId){
 
   // One standings-table row. stats is a standingStatsThrough() result; final = whole-season view
   // (adds end-of-season payouts once the season is decided).
-  const standingsRowObj = (t, i, move, stats, final) => {
+  // Teams that have clinched a playoff spot (PLAYOFF_CLINCHED in data.js) get an asterisk once the
+  // standings being shown are from the clinching week or later. throughWk = week number shown.
+  const clinchedThisYear = (typeof PLAYOFF_CLINCHED !== 'undefined' && PLAYOFF_CLINCHED[year]) || {};
+  const standingsRowObj = (t, i, move, stats, final, throughWk) => {
     const pts = stats.seasonPts[lastNameOf(t.owner)] || { pf: 0, pa: 0 };
     const highs = stats.weeklyHighs[lastNameOf(t.owner)] || 0;
     const mr = stats.medianRecord[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
     const ap = stats.allPlayRecord[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
     const teamKey = keyByLastName[lastNameOf(t.owner)];
-    const teamLink = teamKey ? `<a href="team.html?team=${encodeURIComponent(teamKey)}" class="owner-link">${t.team}</a>` : t.team;
+    const clinchWk = teamKey && clinchedThisYear[teamKey];
+    const clinched = !!clinchWk && wkNo(clinchWk) <= throughWk;
+    const teamLink = (teamKey ? `<a href="team.html?team=${encodeURIComponent(teamKey)}" class="owner-link">${t.team}</a>` : t.team) + (clinched ? '*' : '');
     return {
       rank: i + 1,
       move,
+      clinched,
       teamName: t.team,
       teamLink,
       wins: t.w, losses: t.l, ties: t.t,
@@ -1231,7 +1237,7 @@ function renderSeasonDetail(containerId){
       const h = weeklyRanks.rankHistory[t.owner] || [];
       if(h.length >= 2) move = h[h.length - 2] - h[h.length - 1];
     }
-    return standingsRowObj(t, i, move, fullStats, true);
+    return standingsRowObj(t, i, move, fullStats, true, Infinity);
   });
 
   // Weekly standings: pick a week to see the table as it stood after it. The latest week shows the
@@ -1261,7 +1267,7 @@ function renderSeasonDetail(containerId){
       const r = stats.record[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
       const g = r.w + r.l + r.t;
       const row = { team: t.team, owner: t.owner, w: r.w, l: r.l, t: r.t, pct: g ? (r.w + 0.5 * r.t) / g : 0 };
-      return standingsRowObj(row, i, t.owner in prevRank ? prevRank[t.owner] - i : null, stats, false);
+      return standingsRowObj(row, i, t.owner in prevRank ? prevRank[t.owner] - i : null, stats, false, wkNo(wk));
     });
   };
   const standingsHeading = seasonStarted ? ((s.champion && s.champion.owner === 'TBD') ? 'Current Regular Season Standings' : 'Final Regular Season Standings') : 'Standings';
@@ -1496,8 +1502,10 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
   let sortKey = 'rank';
   let sortDir = 'asc';
 
+  const showMove = data.some(r => r.move !== null && r.move !== undefined);
   const columns = [
     { key: 'rank', label: '#', align: '' },
+    ...(showMove ? [{ key: 'move', label: 'Chg', align: 'center', title: 'Change in rank from last week' }] : []),
     { key: 'teamName', label: 'Team', align: '' },
     { key: 'wins', label: 'Record', align: 'center' },
     { key: 'pct', label: 'Pct', align: 'center' },
@@ -1511,7 +1519,7 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
 
   function sortData(){
     data.sort((a,b) => {
-      const av = a[sortKey], bv = b[sortKey];
+      const av = a[sortKey] ?? 0, bv = b[sortKey] ?? 0;
       if(typeof av === 'string') return sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
       return sortDir === 'asc' ? av - bv : bv - av;
     });
@@ -1519,12 +1527,12 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
 
   function cellValue(row, key){
     switch(key){
-      case 'rank': {
-        if(row.move === null || row.move === undefined) return row.rank;
-        const mv = row.move > 0 ? `<span class="rank-move up" title="Up ${row.move} from last week">&#9650;${row.move}</span>`
+      case 'rank': return row.rank;
+      case 'move': {
+        if(row.move === null || row.move === undefined) return '';
+        return row.move > 0 ? `<span class="rank-move up" title="Up ${row.move} from last week">&#9650;${row.move}</span>`
           : row.move < 0 ? `<span class="rank-move down" title="Down ${-row.move} from last week">&#9660;${-row.move}</span>`
           : `<span class="rank-move same" title="No change from last week">&ndash;</span>`;
-        return `<span class="rank-with-move">${row.rank}${mv}</span>`;
       }
       case 'teamName': return row.teamLink;
       case 'wins': return row.recordStr;
@@ -1543,12 +1551,12 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
     sortData();
     el.innerHTML = `<div class="table-scroll"><table>
       <thead><tr>
-        ${columns.map(c => `<th data-key="${c.key}" class="${c.align} sortable-th">${c.label}</th>`).join('')}
+        ${columns.map(c => `<th data-key="${c.key}" class="${c.align} sortable-th"${c.title ? ` title="${c.title}"` : ''}>${c.label}</th>`).join('')}
       </tr></thead>
       <tbody>${data.map(row => `<tr>
         ${columns.map(c => `<td class="${c.key === 'teamName' ? 'name-cell' : 'pos ' + c.align}">${cellValue(row, c.key)}</td>`).join('')}
       </tr>`).join('')}</tbody>
-    </table></div>`;
+    </table></div>${data.some(r => r.clinched) ? `<p class="muted" style="font-size:0.85rem; margin:10px 0 0;">* Clinched a playoff spot.</p>` : ''}`;
 
     el.querySelectorAll('thead th').forEach(th => {
       const key = th.dataset.key;

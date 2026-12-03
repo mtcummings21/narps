@@ -14041,6 +14041,12 @@ const NFL_WEEK1_THURSDAY = { "2026": "2026-09-10" };
 
 // Seasons whose Schedule section has a team picker (one team's games, every week).
 // Add a year here to turn it on for that season.
+// Teams that have clinched a playoff spot, by season: team key -> the week they clinched.
+// The season page's standings mark them with an asterisk from that week on.
+const PLAYOFF_CLINCHED = {
+  "2026": { "Wright": "Week 12" }
+};
+
 const TEAM_SCHEDULE_YEARS = ["2026"];
 
 // In-progress scores for the current fantasy week, shown only on the homepage scoreboard
