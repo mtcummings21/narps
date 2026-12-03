@@ -982,6 +982,13 @@ const NEWSLETTERS = [
     "year": 2026,
     "title": "Happy Thanksgiving",
     "url": "newsletter-vol9-no9.html"
+  },
+  {
+    "vol": 9,
+    "no": 10,
+    "year": 2026,
+    "title": "Playoff Scenarios",
+    "url": "newsletter-vol9-no10.html"
   }
 ];
 
