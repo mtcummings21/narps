@@ -987,7 +987,7 @@ const NEWSLETTERS = [
     "vol": 9,
     "no": 10,
     "year": 2026,
-    "title": "Playoff Scenarios",
+    "title": "League Scoring and Playoff Scenarios",
     "url": "newsletter-vol9-no10.html"
   }
 ];
