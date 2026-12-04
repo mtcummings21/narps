@@ -2805,7 +2805,7 @@ function renderPremierLeague(containerId){
       <div class="pl-uc-players">${s.players.map(p => {
         const used = p.picks.filter(pk => pk.team === c), decided = used.filter(pk => pk.result);
         const pts = decided.reduce((t, pk) => t + PTS[pk.result], 0);
-        return `<span class="pl-uc-p"><span class="pl-uc-who">${p.name}</span>${plPickChip(p.name, used.length, { noLabel: true, title: `${p.name} has picked ${c} ${used.length} of 2 times` })}<span class="pl-uc-pts">${decided.length ? `${pts} pt${pts === 1 ? '' : 's'}` : '—'}</span></span>`;
+        return `<span class="pl-uc-p"><span class="pl-uc-who">${p.name}</span>${plPickChip(p.name, used.length, { noLabel: true, title: `${p.name} has picked ${c} ${used.length} of 2 times` })}<span class="pl-uc-pts">${decided.length ? pts : '—'}</span><span class="pl-uc-unit">${decided.length ? `pt${pts === 1 ? '' : 's'}` : ''}</span></span>`;
       }).join('')}</div>
     </div>`).join('');
 

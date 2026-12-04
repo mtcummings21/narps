@@ -2354,7 +2354,8 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
 .pl-uc > .pl-club-link:hover .pl-uc-name{ text-decoration: underline; }
 .pl-uc-name{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pl-uc-players{ display: grid; gap: 4px; }
-.pl-uc-p{ display: grid; grid-template-columns: 28px auto 1fr; align-items: center; gap: 8px; font-size: 0.78rem; }
+.pl-uc-p{ display: grid; grid-template-columns: 28px auto 1fr 2.1em; align-items: center; column-gap: 8px; font-size: 0.78rem; }
+.pl-uc-unit{ color: var(--text-soft); margin-left: -4px; }
 .pl-uc-who{ font-weight: 700; color: var(--text-soft); }
 .pl-uc-pts{ text-align: right; font-variant-numeric: tabular-nums; color: var(--text-soft); }
 .pl-uc .pl-pips{ gap: 4px; transform: none; }
