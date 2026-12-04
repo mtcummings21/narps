@@ -111,7 +111,7 @@ function buildSiteNav(){
   const nl = (typeof NEWSLETTERS !== 'undefined' ? NEWSLETTERS : []).slice().sort((a,b) => (b.vol - a.vol) || (b.no - a.no))[0];
   const sbName = y => SUPER_BOWL_SQUARES[y].name || `Super Bowl ${y}`;
   return [
-    { label: 'Fantasy Football', id: 'ff-dropdown', game: 'ff', mega: true, columns: [
+    { label: 'Fantasy Football', id: 'ff-dropdown', game: 'ff', home: Y && `season.html?year=${Y}`, mega: true, columns: [
       Y && { title: `${Y} Season`, items: [
         { label: 'Standings & Schedule', href: `season.html?year=${Y}` },
         wk && { label: `Week ${wk} Scores`, href: `season.html?year=${Y}&week=${wk}#schedule` },
@@ -131,23 +131,23 @@ function buildSiteNav(){
       { title: 'This Season', items: [{ label: `${sv[0]} Survivor`, href: `survivor.html?year=${sv[0]}` }] },
       sv.length > 1 && { title: 'Past Seasons', grid: true, items: sv.slice(1).map(y => ({ label: y, href: `survivor.html?year=${y}` })) },
     ]},
-    sb.length && { label: 'Super Bowl Squares', id: 'squares-dropdown', game: 'squares', columns: [
+    sb.length && { label: 'Super Bowl Squares', id: 'squares-dropdown', game: 'squares', home: 'super-bowl-squares.html', columns: [
       { title: 'Latest', items: [{ label: sbName(sb[0]), href: `super-bowl-squares.html?year=${sb[0]}` }] },
       sb.length > 1 && { title: 'Past Super Bowls', grid: true, more: { label: 'All', href: 'super-bowl-squares.html' },
         items: sb.slice(1).map(y => ({ label: sbName(y).replace(/^Super Bowl /, ''), note: SUPER_BOWL_SQUARES[y].noContest ? 'no contest' : '', href: `super-bowl-squares.html?year=${y}` })) },
     ]},
-    { label: 'Premier Pick 2', id: 'pl-dropdown', game: 'pl', columns: [
+    { label: 'Premier Pick 2', id: 'pl-dropdown', game: 'pl', home: 'premier-league.html', columns: [
       { items: [
         { label: "Pick'em", href: 'premier-league.html' },
         { label: 'Schedule', href: 'premier-league-schedule.html' },
         { label: 'Table', href: 'premier-league-table.html' },
       ]},
     ]},
-    mm.length && { label: 'March Madness', id: 'mm-dropdown', game: 'mm', columns: [
+    mm.length && { label: 'March Madness', id: 'mm-dropdown', game: 'mm', home: 'march-madness.html', columns: [
       { items: mm.map(y => ({ label: `${y} Tournament`, href: `march-madness.html?year=${y}` })) },
       { items: [{ label: 'All Tournaments', href: 'march-madness.html', all: true }] },
     ]},
-    { label: 'Couch Chronicles', id: 'cc-dropdown', game: 'cc', alignRight: true, columns: [
+    { label: 'Couch Chronicles', id: 'cc-dropdown', game: 'cc', home: 'newsletters.html', alignRight: true, columns: [
       { items: [
         nl && { label: `Latest: Vol. ${nl.vol}, No. ${nl.no}`, href: nl.url },
         { label: 'All Issues', href: 'newsletters.html' },
