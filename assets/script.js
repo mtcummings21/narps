@@ -2471,7 +2471,7 @@ function renderPremierLeagueRace(s){
     </div>`;
   }
 
-  const wide = { W: 640, H: 310, padL: 40, padR: 90, padT: 24, padB: 46, xLabelDy: 34, yTitleX: 12, labelGap: 26, dotR: 5, short: false, minW: 520 };
+  const wide = { W: 1000, H: 280, padL: 40, padR: 90, padT: 20, padB: 40, xLabelDy: 28, yTitleX: 12, labelGap: 26, dotR: 5, short: false, minW: 640 };
   const narrow = { W: 360, H: 270, padL: 32, padR: 72, padT: 16, padB: 38, xLabelDy: 18, yTitleX: 9, labelGap: 12, dotR: 4, short: true, minW: 0 };
   return `<h3>Points Race</h3>
     <div class="race-wide">${draw(wide)}</div><div class="race-narrow">${draw(narrow)}</div>`;
@@ -2703,6 +2703,7 @@ function renderPremierLeague(containerId){
   const s = PREMIER_LEAGUE[year];
   if(!s){ el.innerHTML = ''; return; }
   const PTS = { W: 3, D: 1, L: 0 };
+  const plColor = name => RACE_CHART_COLORS[Math.max(0, s.players.findIndex(p => p.name === name)) % RACE_CHART_COLORS.length];
 
   const rows = s.players.map(p => {
     const done = p.picks.filter(pk => pk.result);
@@ -2713,11 +2714,6 @@ function renderPremierLeague(containerId){
              ppp: done.length ? (pts / done.length).toFixed(2) : '—', home: rec('H'), away: rec('A') };
   }).sort((a,b) => b.pts - a.pts || b.w - a.w);
 
-  let rank = 0;
-  const standingsRows = rows.map((r, i) => {
-    if(i === 0 || r.pts !== rows[i-1].pts) rank = i + 1;
-    return `<tr><td class="pos">${rank}</td><td class="name-cell"><a href="premier-league-player.html?player=${encodeURIComponent(r.name)}">${r.name}</a></td><td>${r.picks}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td><strong>${r.pts}</strong></td><td>${r.ppp}</td><td class="pl-rec">${r.home}</td><td class="pl-rec">${r.away}</td></tr>`;
-  }).join('');
 
   const maxWeek = Math.max(0, ...s.players.flatMap(p => p.picks.map(pk => pk.week)));
   const plKickFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
@@ -2749,9 +2745,29 @@ function renderPremierLeague(containerId){
     const fx = !pk.result ? ((s.fixtures || {})[w] || []).find(f => f[1] === pk.team || f[2] === pk.team) : null;
     const when = fx ? ' · ' + plKickFmt.format(new Date(fx[0])) : '';
     const detail = pk.opponent ? `<div class="pl-detail">${pk.venue === 'A' ? 'at' : 'vs'} ${pk.opponent}${oppPos(pk.opponent, w)}${pk.score ? ' · ' + pk.score : when}</div>` : '';
-    const win = weekWinner[w] === p.name ? ` class="pl-week-win pl-week-win--${p.name}"` : '';
-    return `<td${win}>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${oppPos(pk.team, w)}${detail}</td>`;
+    const won = weekWinner[w] === p.name;
+    const pts = pk.result ? `<span class="pl-pick-pts${won ? ' pl-pick-pts--win' : ''}"${won ? ` style="--pc:${plColor(p.name)}" title="Won the week"` : ''}>${PTS[pk.result] ? '+' + PTS[pk.result] : 0}</span>` : '';
+    return `<td><div class="pl-pick"><div>${res} ${plClubLink(pk.team, `${plLogo(pk.team, 18)} ${pk.team}`)}${oppPos(pk.team, w)}${detail}</div>${pts}</div></td>`;
   };
+  // Scoreboard: one card per player, leader first.
+  const top = rows.length ? rows[0].pts : 0;
+  const status = (r, i) => {
+    const tiedTop = rows.filter(x => x.pts === top).length > 1;
+    if(r.pts === top) return tiedTop ? 'Tied for 1st' : (rows.length > 1 ? `Leads by ${top - rows[1].pts}` : '1st');
+    return `${top - r.pts} back`;
+  };
+  const scoreboard = rows.map((r, i) => `<a class="pl-sb-card${r.pts === top && rows.length > 1 && rows[1].pts < top ? ' pl-sb-card--lead' : ''}" href="premier-league-player.html?player=${encodeURIComponent(r.name)}" style="--pc:${plColor(r.name)}">
+      <div class="pl-sb-top"><span class="pl-sb-name">${r.name}</span><span class="pl-sb-status">${status(r, i)}</span></div>
+      <div class="pl-sb-pts">${r.pts}<span> pts</span></div>
+      <dl class="pl-sb-stats">
+        <div><dt>W–D–L</dt><dd>${r.w}–${r.d}–${r.l}</dd></div>
+        <div><dt title="Points per decided pick">Per pick</dt><dd>${r.ppp}</dd></div>
+        <div><dt title="Record picking home teams (W–D–L)">Home</dt><dd>${r.home}</dd></div>
+        <div><dt title="Record picking away teams (W–D–L)">Away</dt><dd>${r.away}</dd></div>
+        <div><dt>Weeks won</dt><dd>${weeksWon[r.name] || 0}</dd></div>
+      </dl>
+    </a>`).join('');
+
   const weekRows = Array.from({ length: maxWeek }, (_, i) => maxWeek - i)
     .map(w => `<tr><td class="pos">${w}</td>${s.players.map(p => pickCell(p, w)).join('')}</tr>`).join('');
   // Phone layout: one card per week with both picks stacked.
@@ -2784,29 +2800,62 @@ function renderPremierLeague(containerId){
     return `<td class="center${n >= 2 ? ' pl-maxed' : ''}">${plPickChip(p.name, n, { noLabel: true, title: `${p.name} has picked ${c} ${n} of 2 times` })}</td><td class="center pl-usage-pts">${decided.length ? pts : '—'}</td>`;
   }).join('')}</tr>`).join('');
 
+  const usageCards = clubs.map((c, i) => `<div class="pl-uc" data-club="${c}" data-order="${i}" ${usageData(c)}>
+      ${plClubLink(c, `${plLogo(c, 20)}<span class="pl-uc-name">${c}</span>`)}
+      <div class="pl-uc-players">${s.players.map(p => {
+        const used = p.picks.filter(pk => pk.team === c), decided = used.filter(pk => pk.result);
+        const pts = decided.reduce((t, pk) => t + PTS[pk.result], 0);
+        return `<span class="pl-uc-p"><span class="pl-uc-who">${p.name}</span>${plPickChip(p.name, used.length, { noLabel: true, title: `${p.name} has picked ${c} ${used.length} of 2 times` })}<span class="pl-uc-pts">${decided.length ? `${pts} pt${pts === 1 ? '' : 's'}` : '—'}</span></span>`;
+      }).join('')}</div>
+    </div>`).join('');
+
   el.innerHTML = `
-    <div class="pl-duo pl-duo--top"><div>
     <h3>${s.season} Standings</h3>
-    <div class="table-scroll"><table class="pl-standings">
-      <thead><tr><th>#</th><th>Player</th><th>Picks</th><th>W</th><th>D</th><th>L</th><th>Pts</th><th title="Points per decided pick">PPP</th><th title="Record picking home teams (W–D–L)">Home</th><th title="Record picking away teams (W–D–L)">Away</th></tr></thead>
-      <tbody>${standingsRows}</tbody>
-    </table></div>
-    </div><div>${renderPremierLeagueRace(s)}</div></div>
-    ${maxWeek ? `<div class="pl-duo pl-duo--bottom"><div>
+    <div class="pl-scoreboard">${scoreboard}</div>
+    <div class="pl-race-block">${renderPremierLeagueRace(s)}</div>
+    ${maxWeek ? `<div class="pl-picks-block">
     <h3>Weekly Picks</h3>
     <div class="pl-week-cards">${weekCards}</div>
     <div class="table-scroll pl-week-table"><table>
       <thead><tr><th>Wk</th>${s.players.map(p => `<th><a href="premier-league-player.html?player=${encodeURIComponent(p.name)}" style="color:inherit;">${p.name}</a> <span class="pl-weeks-won">${weeksWon[p.name]} wk${weeksWon[p.name] === 1 ? '' : 's'} won</span></th>`).join('')}</tr></thead>
       <tbody>${weekRows}</tbody>
     </table></div>
-    </div><div>
-    <h3>Club Usage</h3>
+    </div>
+    <div class="pl-usage-block">
+    <div class="pl-usage-head"><h3>Club Usage</h3>
+      <label class="pl-usage-sort-label">Sort by <select class="pl-usage-sort">
+        <option value="order">League table</option><option value="club">Club A–Z</option>
+        ${s.players.map(p => `<option value="n-${p.name.toLowerCase()}">Most picked by ${p.name}</option><option value="pts-${p.name.toLowerCase()}">Most points for ${p.name}</option>`).join('')}
+      </select></label>
+    </div>
+    <div class="pl-usage-grid">${usageCards}</div>
+    <div class="pl-usage-phone">
     <p class="muted pl-sort-hint">Tap a column to sort.</p>
     <div class="table-scroll"><table class="pl-usage pl-sortable">
       <thead><tr><th data-sort="club" aria-sort="none"><button type="button">Club</button></th>${s.players.map(p => `<th class="center" data-sort="n-${p.name.toLowerCase()}" aria-sort="none"><button type="button" title="Times ${p.name} has picked this club">${p.name}</button></th><th class="center" data-sort="pts-${p.name.toLowerCase()}" aria-sort="none"><button type="button" title="Points ${p.name} has earned picking this club">Pts</button></th>`).join('')}</tr></thead>
       <tbody>${usageRows}</tbody>
     </table></div></div></div>` : ''}`;
   plSortableUsage(el.querySelector('.pl-sortable'));
+  plSortableUsageGrid(el.querySelector('.pl-usage-sort'), el.querySelector('.pl-usage-grid'));
+}
+
+// Club Usage grid (desktop): the Sort menu reorders the club cards. Number sorts go high-to-low;
+// ties keep league-table order and clubs with no points yet go last.
+function plSortableUsageGrid(select, grid){
+  if(!select || !grid) return;
+  const camel = k => k.replace(/-([a-z])/gi, (_, c) => c.toUpperCase());
+  select.addEventListener('change', () => {
+    const key = select.value;
+    const cards = [...grid.children];
+    cards.sort((a, b) => {
+      if(key === 'order') return a.dataset.order - b.dataset.order;
+      if(key === 'club') return a.dataset.club.localeCompare(b.dataset.club);
+      const x = +a.dataset[camel(key)], y = +b.dataset[camel(key)];
+      if((x < 0) !== (y < 0)) return x < 0 ? 1 : -1;
+      return (y - x) || (a.dataset.order - b.dataset.order);
+    });
+    cards.forEach(c => grid.appendChild(c));
+  });
 }
 
 // Club Usage sorting: Club sorts A–Z first; number columns sort high-to-low first.

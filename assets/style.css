@@ -2295,3 +2295,72 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
   .site-header > .wrap .nav-toggle{ order: 3; }
 }
 @media (max-width: 420px){ .site-header > .wrap .brand small{ display: none; } }
+
+/* =====================================================================================
+   Premier Pick 2, cleaned-up layout: page tabs beside the title, scoreboard cards,
+   full-width points race and weekly picks, Club Usage as a grid of club cards.
+   ===================================================================================== */
+/* Title on the left, Pick'em / Schedule / League Table as underlined tabs on the right */
+@media (min-width: 721px){
+  .wrap:has(> .pl-tabs){ display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  .wrap:has(> .pl-tabs) > *{ grid-column: 1 / -1; }
+  .wrap:has(> .pl-tabs) > .pl-head{ grid-column: 1; grid-row: 1; }
+  .wrap:has(> .pl-tabs) > .pl-tabs{ grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 22px; }
+  .pl-tabs{ gap: 0; border-bottom: 1px solid var(--line); }
+  .pl-tabs a{ border: none; border-radius: 0; background: none; padding: 8px 14px; box-shadow: inset 0 -3px 0 transparent; }
+  .pl-tabs a:hover{ color: var(--navy); box-shadow: inset 0 -3px 0 var(--line); }
+  .pl-tabs a[aria-current="page"]{ background: none; color: var(--navy); border: none; box-shadow: inset 0 -3px 0 #D62839; }
+}
+/* Rules: one line with "How it works" at every width */
+.pl-rules-full{ display: none; }
+.pl-rules-phone{ display: block; margin-bottom: 8px; }
+
+/* Scoreboard */
+.pl-scoreboard{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 36px; }
+.pl-sb-card{
+  display: block; text-decoration: none; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--pc, var(--blue));
+  border-radius: var(--radius); padding: 16px 20px 18px;
+}
+.pl-sb-card:hover{ border-color: var(--pc); }
+.pl-sb-top{ display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.pl-sb-name{ font-family: var(--display); font-weight: 800; font-size: 1.15rem; color: var(--navy); }
+.pl-sb-status{ font-size: 0.78rem; font-weight: 600; color: var(--text-soft); }
+.pl-sb-card--lead .pl-sb-status{ color: var(--pc); }
+.pl-sb-pts{ font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1.1; color: var(--navy); margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
+.pl-sb-pts span{ font-size: 1rem; font-weight: 600; color: var(--text-soft); }
+.pl-sb-stats{ display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 8px 14px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.pl-sb-stats dt{ font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-soft); }
+.pl-sb-stats dd{ margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px){ .pl-sb-stats{ grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: normal; } }
+
+.pl-race-block{ margin-bottom: 36px; }
+
+/* Weekly Picks (desktop table): no tints or side bars; points earned on the right,
+   the week's winner shown by a filled points badge in their colour */
+.pl-week-table td.pl-week-win{ background: none; box-shadow: none; }
+.pl-pick{ display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.pl-pick-pts{ flex: none; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.82rem; color: var(--text-soft); min-width: 30px; text-align: center; padding: 2px 6px; border-radius: 999px; }
+.pl-pick-pts--win{ background: var(--pc); color: #FFFFFF; }
+.pl-picks-block{ margin-bottom: 36px; }
+
+/* Club Usage: grid of club cards on desktop; the sortable table stays on phones */
+.pl-usage-head{ display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pl-usage-sort-label{ font-size: 0.82rem; font-weight: 600; color: var(--text-soft); display: flex; align-items: center; gap: 8px; }
+.pl-usage-sort{ font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 10px; }
+.pl-usage-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.pl-uc{ background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.pl-uc > .pl-club-link{ display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; color: var(--text); text-decoration: none; margin-bottom: 8px; }
+.pl-uc > .pl-club-link:hover .pl-uc-name{ text-decoration: underline; }
+.pl-uc-name{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-uc-players{ display: grid; gap: 4px; }
+.pl-uc-p{ display: grid; grid-template-columns: 28px auto 1fr; align-items: center; gap: 8px; font-size: 0.78rem; }
+.pl-uc-who{ font-weight: 700; color: var(--text-soft); }
+.pl-uc-pts{ text-align: right; font-variant-numeric: tabular-nums; color: var(--text-soft); }
+.pl-uc .pl-pips{ gap: 4px; transform: none; }
+.pl-uc .pl-pip{ width: 10px; height: 10px; border-width: 1.5px; }
+.pl-usage-phone{ display: none; }
+@media (max-width: 560px){
+  .pl-usage-grid, .pl-usage-sort-label{ display: none; }
+  .pl-usage-phone{ display: block; }
+}
