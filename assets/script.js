@@ -83,6 +83,7 @@ function initThemeToggle(){
 // the header and fills it from SITE_NAV: one tab per game, each with a dropdown. Year lists
 // (seasons, Survivor years, Super Bowls, tournaments), the team list and the latest newsletter
 // all come from data.js, so a new season or issue shows up here without touching this list.
+// A tab with `home` opens its menu on the first click and goes to that page on the second.
 const CURRENT_SEASON_YEAR = (typeof SEASONS !== 'undefined') ? Object.keys(SEASONS).sort((a,b) => b - a)[0] : null;
 const yearsDesc = obj => (obj ? Object.keys(obj).sort((a,b) => b - a) : []);
 
@@ -126,7 +127,7 @@ function buildSiteNav(){
       { title: 'Teams', wide: true, more: { label: 'All teams', href: 'teams.html' },
         items: activeTeams().map(t => ({ label: t.team, sub: t.owner, href: `team.html?team=${encodeURIComponent(t.key)}` })) },
     ]},
-    sv.length && { label: 'Survivor', id: 'survivor-dropdown', game: 'survivor', columns: [
+    sv.length && { label: 'Survivor', id: 'survivor-dropdown', game: 'survivor', home: 'survivor.html', columns: [
       { title: 'This Season', items: [{ label: `${sv[0]} Survivor`, href: `survivor.html?year=${sv[0]}` }] },
       sv.length > 1 && { title: 'Past Seasons', grid: true, items: sv.slice(1).map(y => ({ label: y, href: `survivor.html?year=${y}` })) },
     ]},
@@ -221,7 +222,7 @@ function renderSiteNav(){
       ${c.title ? `<div class="nav-col-head"><span>${c.title}</span>${c.more ? `<a href="${c.more.href}">${c.more.label}</a>` : ''}</div>` : ''}
       <div class="nav-col-links${c.grid || c.wide ? ' nav-col-links--grid' : ''}">${c.items.map(link).join('')}</div>
     </div>`;
-  nav.innerHTML = SITE_NAV.map(tab => `<div class="nav-dropdown${tab.mega ? ' nav-dropdown--mega' : ''}${tab.alignRight ? ' nav-dropdown--right' : ''}${tab.game === game ? ' nav-dropdown--current' : ''}" id="${tab.id}">
+  nav.innerHTML = SITE_NAV.map(tab => `<div class="nav-dropdown${tab.mega ? ' nav-dropdown--mega' : ''}${tab.alignRight ? ' nav-dropdown--right' : ''}${tab.game === game ? ' nav-dropdown--current' : ''}" id="${tab.id}"${tab.home ? ` data-home="${tab.home}"` : ''}>
       <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">${tab.label} <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
       <div class="nav-dropdown-menu">${tab.columns.map(column).join('')}</div>
     </div>`).join('');
@@ -248,6 +249,8 @@ function initNavDropdowns(){
     toggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = dd.classList.contains('open');
+      // A tab with a home page (data-home): first click opens its menu, a second click goes there.
+      if(isOpen && dd.dataset.home){ window.location.href = dd.dataset.home; return; }
       dropdowns.forEach(other => {
         other.classList.remove('open');
         const t = other.querySelector('.nav-dropdown-toggle');
