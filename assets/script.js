@@ -64,7 +64,7 @@ function initThemeToggle(){
   const stored = getStoredTheme();
   if(stored === 'light' || stored === 'dark') applyTheme(stored);
 
-  const navWrap = document.querySelector('.site-header .wrap');
+  const navWrap = document.querySelector('.site-header > .wrap');
   if(!navWrap || document.querySelector('.theme-toggle')) return;
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -79,57 +79,152 @@ function initThemeToggle(){
 }
 
 // ---------- Site nav (one definition for every page) ----------
-// Each page has an empty <nav id="site-nav">; this fills it. To add or rename a page,
-// edit SITE_NAV only. The current-season link follows the latest year in SEASONS.
+// Each page has an empty <nav id="site-nav">; renderSiteNav() moves it into a navy bar under
+// the header and fills it from SITE_NAV: one tab per game, each with a dropdown. Year lists
+// (seasons, Survivor years, Super Bowls, tournaments), the team list and the latest newsletter
+// all come from data.js, so a new season or issue shows up here without touching this list.
 const CURRENT_SEASON_YEAR = (typeof SEASONS !== 'undefined') ? Object.keys(SEASONS).sort((a,b) => b - a)[0] : null;
-const SITE_NAV = [
+const yearsDesc = obj => (obj ? Object.keys(obj).sort((a,b) => b - a) : []);
+
+// The fantasy week the scoreboard strip shows (latest scored week, or next week once it starts).
+function currentFantasyWeek(){
+  const s = CURRENT_SEASON_YEAR && SEASONS[CURRENT_SEASON_YEAR];
+  if(!s || !s.schedule) return null;
+  const num = w => parseInt(w.slice(5), 10);
+  const weeks = Object.keys(s.schedule).filter(w => /^Week \d+$/.test(w)).sort((a,b) => num(a) - num(b));
+  const scored = weeks.filter(w => s.schedule[w].some(g => g.awayScore || g.homeScore));
+  const last = scored[scored.length - 1];
+  const next = weeks.find(w => !scored.includes(w) && (!last || num(w) > num(last)));
+  const wk1 = (typeof NFL_WEEK1_THURSDAY !== 'undefined') && NFL_WEEK1_THURSDAY[CURRENT_SEASON_YEAR];
+  const flipAt = w => wk1 ? new Date(wk1 + 'T10:00:00Z').getTime() + (num(w) - 1) * 7 * 864e5 : Infinity;
+  const w = (next && Date.now() >= flipAt(next)) ? next : last;
+  return w ? num(w) : null;
+}
+
+function buildSiteNav(){
+  const Y = CURRENT_SEASON_YEAR;
+  const wk = currentFantasyWeek();
+  const sv = yearsDesc(typeof SURVIVOR !== 'undefined' ? SURVIVOR : null);
+  const sb = yearsDesc(typeof SUPER_BOWL_SQUARES !== 'undefined' ? SUPER_BOWL_SQUARES : null);
+  const mm = yearsDesc(typeof MARCH_MADNESS !== 'undefined' ? MARCH_MADNESS : null);
+  const nl = (typeof NEWSLETTERS !== 'undefined' ? NEWSLETTERS : []).slice().sort((a,b) => (b.vol - a.vol) || (b.no - a.no))[0];
+  const sbName = y => SUPER_BOWL_SQUARES[y].name || `Super Bowl ${y}`;
+  return [
+    { label: 'Fantasy Football', id: 'ff-dropdown', game: 'ff', mega: true, columns: [
+      Y && { title: `${Y} Season`, items: [
+        { label: 'Standings & Schedule', href: `season.html?year=${Y}` },
+        wk && { label: `Week ${wk} Scores`, href: `season.html?year=${Y}&week=${wk}#schedule` },
+        { label: 'Rules & Settings', href: 'rules.html' },
+      ]},
+      { title: 'League History', items: [
+        { label: 'Champions', href: 'champions.html' },
+        { label: 'All-Time Standings', href: 'standings.html' },
+        { label: 'Seasons', href: 'seasons.html' },
+        { label: 'Draft History', href: 'draft.html' },
+        { label: 'Players', href: 'player.html' },
+      ]},
+      { title: 'Teams', wide: true, more: { label: 'All teams', href: 'teams.html' },
+        items: activeTeams().map(t => ({ label: t.team, sub: t.owner, href: `team.html?team=${encodeURIComponent(t.key)}` })) },
+    ]},
+    sv.length && { label: 'Survivor', id: 'survivor-dropdown', game: 'survivor', columns: [
+      { title: 'This Season', items: [{ label: `${sv[0]} Survivor`, href: `survivor.html?year=${sv[0]}` }] },
+      sv.length > 1 && { title: 'Past Seasons', grid: true, items: sv.slice(1).map(y => ({ label: y, href: `survivor.html?year=${y}` })) },
+    ]},
+    sb.length && { label: 'Super Bowl Squares', id: 'squares-dropdown', game: 'squares', columns: [
+      { title: 'Latest', items: [{ label: sbName(sb[0]), href: `super-bowl-squares.html?year=${sb[0]}` }] },
+      sb.length > 1 && { title: 'Past Super Bowls', grid: true, more: { label: 'All', href: 'super-bowl-squares.html' },
+        items: sb.slice(1).map(y => ({ label: sbName(y).replace(/^Super Bowl /, ''), note: SUPER_BOWL_SQUARES[y].noContest ? 'no contest' : '', href: `super-bowl-squares.html?year=${y}` })) },
+    ]},
+    { label: 'Premier Pick 2', id: 'pl-dropdown', game: 'pl', columns: [
+      { items: [
+        { label: "Pick'em", href: 'premier-league.html' },
+        { label: 'Schedule', href: 'premier-league-schedule.html' },
+        { label: 'Table', href: 'premier-league-table.html' },
+      ]},
+    ]},
+    mm.length && { label: 'March Madness', id: 'mm-dropdown', game: 'mm', columns: [
+      { items: mm.map(y => ({ label: `${y} Tournament`, href: `march-madness.html?year=${y}` })) },
+      { items: [{ label: 'All Tournaments', href: 'march-madness.html', all: true }] },
+    ]},
+    { label: 'Couch Chronicles', id: 'cc-dropdown', game: 'cc', alignRight: true, columns: [
+      { items: [
+        nl && { label: `Latest: Vol. ${nl.vol}, No. ${nl.no}`, href: nl.url },
+        { label: 'All Issues', href: 'newsletters.html' },
+      ]},
+    ]},
+  ].filter(Boolean).map(tab => ({ ...tab, columns: tab.columns.filter(Boolean).map(c => ({ ...c, items: c.items.filter(Boolean) })) }));
+}
+const SITE_NAV = buildSiteNav();
+
+// Pages listed in site search (the menu above also links to individual years and teams,
+// which search indexes on its own).
+const SITE_PAGES = [
   { label: 'Home', href: 'index.html' },
   CURRENT_SEASON_YEAR && { label: `${CURRENT_SEASON_YEAR} Season`, href: `season.html?year=${CURRENT_SEASON_YEAR}` },
-  { label: 'League History', id: 'history-dropdown', items: [
-    { label: 'Champions', href: 'champions.html' },
-    { label: 'All-Time Standings', href: 'standings.html' },
-    { label: 'Seasons', href: 'seasons.html' },
-    { label: 'Draft History', href: 'draft.html' },
-    { label: 'Players', href: 'player.html' },
-    { label: 'Rules', href: 'rules.html' },
-  ]},
+  { label: 'Champions', href: 'champions.html' },
+  { label: 'All-Time Standings', href: 'standings.html' },
+  { label: 'Seasons', href: 'seasons.html' },
+  { label: 'Draft History', href: 'draft.html' },
+  { label: 'Players', href: 'player.html' },
+  { label: 'Rules', href: 'rules.html' },
   { label: 'Teams', href: 'teams.html' },
   { label: 'Couch Chronicles', href: 'newsletters.html' },
-  { label: 'Other Games', id: 'games-dropdown', items: [
-    { label: 'NFL Survivor', href: 'survivor.html' },
-    { label: 'Premier Pick 2', href: 'premier-league.html' },
-    { label: 'Super Bowl Squares', href: 'super-bowl-squares.html' },
-    { label: 'March Madness', href: 'march-madness.html' },
-  ]},
+  { label: 'NFL Survivor', href: 'survivor.html' },
+  { label: 'Super Bowl Squares', href: 'super-bowl-squares.html' },
+  { label: 'Premier Pick 2', href: 'premier-league.html' },
+  { label: 'Premier League Schedule', href: 'premier-league-schedule.html' },
+  { label: 'Premier League Table', href: 'premier-league-table.html' },
+  { label: 'March Madness', href: 'march-madness.html' },
 ].filter(Boolean);
 
-// Which nav link the current page belongs under.
-function currentNavHref(){
+// Which game tab the current page belongs to (Home belongs to none).
+function currentNavGame(){
   let page = window.location.pathname.split('/').pop() || 'index.html';
   if(!page.includes('.')) page += '.html';
-  if(page === 'season.html'){
-    const y = new URLSearchParams(window.location.search).get('year');
-    return (!y || y === CURRENT_SEASON_YEAR) ? `season.html?year=${CURRENT_SEASON_YEAR}` : 'seasons.html';
-  }
-  if(page === 'team.html') return 'teams.html';
-  if(page === 'volume.html' || page.startsWith('newsletter-')) return 'newsletters.html';
-  if(page.startsWith('premier-league')) return 'premier-league.html';
-  return page;
+  if(page === 'index.html') return null;
+  if(page.startsWith('survivor')) return 'survivor';
+  if(page.startsWith('super-bowl-squares')) return 'squares';
+  if(page.startsWith('premier-league')) return 'pl';
+  if(page.startsWith('march-madness')) return 'mm';
+  if(page === 'newsletters.html' || page === 'volume.html' || page.startsWith('newsletter-')) return 'cc';
+  return 'ff';
+}
+// The link for exactly this page (same file, and same query when the link has one).
+function isCurrentNavLink(href){
+  let page = window.location.pathname.split('/').pop() || 'index.html';
+  if(!page.includes('.')) page += '.html';
+  const [file, query] = href.split('#')[0].split('?');
+  if(file !== page) return false;
+  if(!query) return !window.location.search || file === 'premier-league.html';
+  const want = new URLSearchParams(query), have = new URLSearchParams(window.location.search);
+  return [...want].every(([k, v]) => have.get(k) === v) && !(want.has('year') && !want.has('week') && have.has('week'));
 }
 
 function renderSiteNav(){
   const nav = document.getElementById('site-nav');
   if(!nav) return;
-  const active = currentNavHref();
-  const link = item => `<a href="${item.href}"${item.href === active ? ' aria-current="page"' : ''}>${item.label}</a>`;
-  nav.innerHTML = SITE_NAV.map(item => {
-    if(!item.items) return link(item);
-    const isCurrent = item.items.some(i => i.href === active);
-    return `<div class="nav-dropdown${isCurrent ? ' nav-dropdown--current' : ''}" id="${item.id}">
-        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">${item.label} <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
-        <div class="nav-dropdown-menu">${item.items.map(link).join('')}</div>
-      </div>`;
-  }).join('');
+  // Move the nav out of the logo row into its own navy bar.
+  const header = nav.closest('.site-header');
+  if(header && !header.querySelector('.game-bar')){
+    const bar = document.createElement('div');
+    bar.className = 'game-bar';
+    bar.innerHTML = '<div class="wrap"></div>';
+    header.appendChild(bar);
+    bar.firstChild.appendChild(nav);
+  }
+  const game = currentNavGame();
+  const link = i => {
+    const ext = /^https?:/.test(i.href);
+    return `<a href="${i.href}"${isCurrentNavLink(i.href) ? ' aria-current="page"' : ''}${i.all ? ' class="nav-all"' : ''}${ext ? ' target="_blank" rel="noopener"' : ''}>${i.label}${i.note ? ` <small class="nav-note">${i.note}</small>` : ''}${i.sub ? `<small class="nav-sub">${i.sub}</small>` : ''}</a>`;
+  };
+  const column = c => `<div class="nav-col${c.wide ? ' nav-col--wide' : ''}">
+      ${c.title ? `<div class="nav-col-head"><span>${c.title}</span>${c.more ? `<a href="${c.more.href}">${c.more.label}</a>` : ''}</div>` : ''}
+      <div class="nav-col-links${c.grid || c.wide ? ' nav-col-links--grid' : ''}">${c.items.map(link).join('')}</div>
+    </div>`;
+  nav.innerHTML = SITE_NAV.map(tab => `<div class="nav-dropdown${tab.mega ? ' nav-dropdown--mega' : ''}${tab.alignRight ? ' nav-dropdown--right' : ''}${tab.game === game ? ' nav-dropdown--current' : ''}" id="${tab.id}">
+      <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">${tab.label} <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+      <div class="nav-dropdown-menu">${tab.columns.map(column).join('')}</div>
+    </div>`).join('');
 }
 renderSiteNav();
 
@@ -4003,7 +4098,7 @@ function renderPLScoreStrip(containerId){
 
 // =====================================================================================
 // Site-wide search, "My Team" highlighting and pinned table columns.
-// All three are data-driven: they read TEAMS / SEASONS / NEWSLETTERS / SITE_NAV and the
+// All three are data-driven: they read TEAMS / SEASONS / NEWSLETTERS / SITE_PAGES and the
 // rendered page, so adding a week, season, owner or page needs no changes here.
 // =====================================================================================
 
@@ -4048,9 +4143,10 @@ function myTeamNames(key){
 }
 
 function renderMyTeamNav(){
-  const nav = document.getElementById('site-nav');
+  // The star sits in the logo row with search and the theme toggle (initSiteSearch groups them).
+  const row = document.querySelector('.site-header > .wrap');
   const teams = activeTeams();
-  if(!nav || !teams.length) return;
+  if(!row || !teams.length) return;
   let dd = document.getElementById('myteam-dropdown');
   if(!dd){
     dd = document.createElement('div');
@@ -4058,7 +4154,7 @@ function renderMyTeamNav(){
     dd.id = 'myteam-dropdown';
     dd.innerHTML = `<button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true"><span class="myteam-name"><span class="myteam-star" aria-hidden="true"></span><span class="myteam-label"></span></span> <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
       <div class="nav-dropdown-menu"></div>`;
-    nav.appendChild(dd);
+    (row.querySelector('.header-tools') || row).appendChild(dd);
     dd.querySelector('.nav-dropdown-menu').addEventListener('click', e => {
       const btn = e.target.closest('button[data-myteam]');
       if(!btn) return;
@@ -4198,7 +4294,7 @@ function buildSearchIndex(){
     });
   }
   if(typeof CHAMPIONS !== 'undefined') CHAMPIONS.forEach(c => add(`${c.year} Champion`, `${c.owner} · ${c.team}`, `season.html?year=${c.year}#playoffs`, 'Champion', 2));
-  SITE_NAV.forEach(item => (item.items || [item]).forEach(p => add(p.label, '', p.href, 'Page', 1)));
+  SITE_PAGES.forEach(p => add(p.label, '', p.href, 'Page', 1));
   add('All-Time Records', '', 'standings.html#records', 'Page', 1);
   add('Head-to-Head Records', '', 'standings.html#head-to-head', 'Page', 1);
   if(typeof NEWSLETTERS !== 'undefined') NEWSLETTERS.slice().reverse().forEach(nl => {
@@ -4259,7 +4355,7 @@ function runSiteSearch(index, query, limit){
 }
 
 function initSiteSearch(){
-  const wrap = document.querySelector('.site-header .wrap');
+  const wrap = document.querySelector('.site-header > .wrap');
   if(!wrap || document.querySelector('.header-tools')) return;
   // Search and the theme toggle share one group so the header keeps its three-part layout.
   const tools = document.createElement('div');
@@ -4269,6 +4365,8 @@ function initSiteSearch(){
   openBtn.className = 'search-open';
   openBtn.setAttribute('aria-label', 'Search the site');
   openBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
+  const myTeam = document.getElementById('myteam-dropdown');
+  if(myTeam) tools.appendChild(myTeam);
   tools.appendChild(openBtn);
   const theme = wrap.querySelector('.theme-toggle');
   wrap.appendChild(tools);

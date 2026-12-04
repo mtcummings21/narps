@@ -1823,7 +1823,7 @@ tbody td{ padding: 7px 12px; }
 }
 .season-jump a:hover, .season-jump a:focus-visible{ color: var(--navy); border-color: var(--navy); }
 #season-detail-container h2[id],
-.section-title[id]{ scroll-margin-top: 96px; }
+.section-title[id]{ scroll-margin-top: 144px; }
 
 /* Team page: player names in stat cards at a size that fits */
 .award-card .headline-stat--name{ font-size: 1.35rem; line-height: 1.2; }
@@ -2188,3 +2188,110 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
 /* Weekly Picks: opponent's league position going into the week */
 .pl-opp-pos{ opacity:0.8; }
 .pl-week-table td > .pl-opp-pos, .pl-wc-line .pl-opp-pos{ font-size:0.82em; color: var(--text-soft); }
+
+/* =====================================================================================
+   Game bar: one tab per game in a navy bar under the logo row (ESPN-style).
+   renderSiteNav() moves #site-nav into .game-bar and fills it from SITE_NAV.
+   ===================================================================================== */
+.game-bar{ background: var(--ink); position: relative; z-index: 19; }
+.game-bar .wrap{ position: relative; display: block; padding-top: 0; padding-bottom: 0; }
+.game-bar .wrap::before{ content:""; position:absolute; left:-58px; top:0; width:60px; height:100%; background:#D62839; transform: skewX(-20deg); }
+.game-bar .nav{ gap: 0; flex-wrap: nowrap; }
+.game-bar .nav-dropdown-toggle{
+  color: #FFFFFF; height: 48px; padding: 0 16px; border-radius: 0;
+  font-weight: 700; font-size: 0.88rem; gap: 6px; white-space: nowrap;
+}
+.game-bar .nav-dropdown-toggle:hover, .game-bar .nav-dropdown-toggle:focus-visible,
+.game-bar .nav-dropdown.open .nav-dropdown-toggle{ color: #FFFFFF; background: #16345E; }
+.game-bar .nav-dropdown--current .nav-dropdown-toggle{ color: #FFFFFF; background: none; box-shadow: inset 0 -3px 0 #D62839; }
+.game-bar .nav-dropdown--current.open .nav-dropdown-toggle{ background: #16345E; }
+.game-bar .nav-caret{ font-size: 0.6rem; opacity: 0.8; }
+
+.game-bar .nav-dropdown-menu{
+  margin-top: 0; min-width: 220px; padding: 14px; gap: 0;
+  border-radius: 0; border: 1px solid var(--line); border-top: 3px solid #D62839;
+  box-shadow: 0 12px 28px rgba(11,36,71,0.18);
+}
+.game-bar .nav-dropdown--right .nav-dropdown-menu{ left: auto; right: 0; }
+.game-bar .nav-dropdown-menu a{ color: var(--text); font-size: 0.88rem; padding: 7px 10px; border-radius: var(--radius-sm); box-shadow: none; }
+.game-bar .nav-dropdown-menu a:hover, .game-bar .nav-dropdown-menu a:focus-visible{ color: var(--navy); background: var(--bg); }
+.game-bar .nav-dropdown-menu a[aria-current="page"]{ color: var(--navy); background: var(--bg); box-shadow: inset 3px 0 0 #D62839; }
+.game-bar .nav-dropdown-menu a.nav-all{ color: var(--blue); border-top: 1px solid var(--line); border-radius: 0; margin-top: 6px; padding-top: 10px; }
+.nav-sub{ display: block; font-size: 0.72rem; font-weight: 500; color: var(--text-soft); }
+.nav-note{ font-size: 0.7rem; font-weight: 500; color: var(--text-soft); white-space: nowrap; }
+.game-bar .nav-dropdown-menu:has(.nav-col-links--grid){ min-width: 270px; }
+.nav-col + .nav-col{ margin-top: 10px; }
+.nav-col-head{
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-family: var(--display); font-weight: 800; font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-soft); padding: 0 10px 8px; margin-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+.game-bar .nav-col-head a{ padding: 0; font-family: var(--body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--blue); background: none; }
+.game-bar .nav-col-head a:hover{ text-decoration: underline; background: none; }
+.nav-col-links{ display: flex; flex-direction: column; }
+.nav-col-links--grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+
+/* Fantasy Football: a wide menu across the bar with three columns */
+.game-bar .nav-dropdown--mega{ position: static; }
+.game-bar .nav-dropdown--mega .nav-dropdown-menu{ left: 24px; right: 24px; padding: 22px 24px; }
+.game-bar .nav-dropdown--mega.open .nav-dropdown-menu{ display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 28px; }
+.game-bar .nav-dropdown--mega .nav-col + .nav-col{ margin-top: 0; }
+.game-bar .nav-dropdown--mega .nav-col--wide a{ padding-top: 5px; padding-bottom: 5px; }
+
+/* Logo row: the tools group sits at the right; the menu button sits next to it on phones */
+.site-header > .wrap .header-tools{ margin-left: auto; }
+
+/* Narrow laptops/tablets: tighter tabs so the bar stays on one line */
+@media (min-width: 721px) and (max-width: 1000px){
+  .game-bar .wrap{ padding-left: 12px; padding-right: 12px; }
+  .game-bar .nav-dropdown-toggle{ padding: 0 9px; font-size: 0.8rem; }
+  .game-bar .nav-dropdown--mega .nav-dropdown-menu{ left: 12px; right: 12px; }
+}
+@media (min-width: 721px) and (max-width: 860px){
+  .game-bar .nav-dropdown-toggle{ padding: 0 7px; font-size: 0.76rem; gap: 4px; }
+}
+
+/* Phones: the Menu button opens the bar as a stacked list; each game expands in place */
+@media (max-width: 720px){
+  .game-bar .wrap{ padding: 0; }
+  .game-bar .wrap::before{ display: none; }
+  .game-bar .nav{ padding-top: 0; gap: 0; }
+  .game-bar .nav.open{ max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; }
+  .game-bar .nav-dropdown{ width: 100%; }
+  .game-bar .nav-dropdown + .nav-dropdown{ border-top: 1px solid #16345E; }
+  .game-bar .nav-dropdown-toggle{ width: 100%; height: 52px; padding: 0 20px; font-size: 1rem; justify-content: space-between; }
+  .game-bar .nav-dropdown--current .nav-dropdown-toggle{ box-shadow: inset 4px 0 0 #D62839; }
+  .game-bar .nav-dropdown-menu, .game-bar .nav-dropdown--mega .nav-dropdown-menu{
+    position: static; margin: 0; padding: 4px 20px 14px 20px; border: none; box-shadow: none; background: var(--ink);
+  }
+  .game-bar .nav-dropdown--mega.open .nav-dropdown-menu{ display: flex; flex-direction: column; gap: 0; }
+  .game-bar .nav-dropdown--mega .nav-col + .nav-col{ margin-top: 10px; }
+  .game-bar .nav-dropdown-menu a{ color: #EAF0FF; font-size: 0.95rem; min-height: 44px; display: flex; flex-direction: column; justify-content: center; padding: 4px 16px; }
+  .game-bar .nav-dropdown-menu a:hover, .game-bar .nav-dropdown-menu a:focus-visible{ color: #FFFFFF; background: #16345E; }
+  .game-bar .nav-dropdown-menu a[aria-current="page"]{ color: #FFFFFF; background: #16345E; }
+  .game-bar .nav-dropdown-menu a.nav-all{ color: #9CC0FF; border-top-color: #16345E; }
+  .game-bar .nav-col-head{ color: #9AA7BD; border-bottom-color: #16345E; padding-left: 16px; padding-top: 6px; }
+  .game-bar .nav-col-head a{ color: #9CC0FF; min-height: 0; }
+  .game-bar .nav-sub, .game-bar .nav-note{ color: #9AA7BD; }
+  .game-bar .nav-dropdown--mega .nav-col--wide a{ padding-top: 4px; padding-bottom: 4px; }
+}
+
+/* My Team: a star button in the logo row at every width (it used to sit at the end of the nav) */
+.header-tools #myteam-dropdown .myteam-label, .header-tools #myteam-dropdown .nav-caret{ display: none; }
+.header-tools #myteam-dropdown .myteam-star{ margin-right: 0; font-size: 1.05rem; line-height: 1; }
+.header-tools #myteam-dropdown .nav-dropdown-toggle{
+  width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--panel);
+}
+.header-tools #myteam-dropdown .nav-dropdown-toggle:hover{ background: var(--bg); }
+.header-tools #myteam-dropdown .nav-dropdown-menu{
+  position: absolute; left: auto; right: 0; top: 100%; margin: 6px 0 0; padding: 6px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(11,36,71,0.18);
+  width: 260px; max-width: calc(100vw - 32px);
+}
+@media (max-width: 720px){
+  .site-header > .wrap{ flex-wrap: nowrap; }
+  .site-header > .wrap .header-tools{ order: 2; }
+  .site-header > .wrap .nav-toggle{ order: 3; }
+}
+@media (max-width: 420px){ .site-header > .wrap .brand small{ display: none; } }
