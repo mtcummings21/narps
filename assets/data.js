@@ -17104,7 +17104,8 @@ const PREMIER_LEAGUE = {
         ["Bournemouth", 0, 0, "Brighton"],
         ["Aston Villa", 2, 1, "Everton"],
         ["Brentford", 1, 1, "Arsenal"],
-        ["Newcastle United", 2, 1, "Manchester United"]
+        ["Newcastle United", 2, 1, "Manchester United"],
+        ["Tottenham", 1, 1, "Fulham"]
       ]
     },
     players: [
