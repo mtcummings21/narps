@@ -2810,9 +2810,9 @@ function renderPremierLeague(containerId){
     </div>`).join('');
 
   el.innerHTML = `
+    <div class="pl-race-block">${renderPremierLeagueRace(s)}</div>
     <h3>${s.season} Standings</h3>
     <div class="pl-scoreboard">${scoreboard}</div>
-    <div class="pl-race-block">${renderPremierLeagueRace(s)}</div>
     ${maxWeek ? `<div class="pl-picks-block">
     <h3>Weekly Picks</h3>
     <div class="pl-week-cards">${weekCards}</div>
