@@ -17106,6 +17106,18 @@ const PREMIER_LEAGUE = {
         ["Brentford", 1, 1, "Arsenal"],
         ["Newcastle United", 2, 1, "Manchester United"],
         ["Tottenham", 1, 1, "Fulham"]
+      ],
+      14: [
+        ["Chelsea", 3, 0, "Liverpool"],
+        ["Aston Villa", 3, 3, "Crystal Palace"],
+        ["Bournemouth", 0, 2, "Hull City"],
+        ["Leeds United", 2, 1, "Ipswich Town"],
+        ["Manchester United", 3, 1, "Coventry City"],
+        ["Nottingham Forest", 0, 0, "Brighton"],
+        ["Brentford", 1, 1, "Manchester City"],
+        ["Newcastle United", 0, 1, "Sunderland"],
+        ["Everton", 2, 2, "Fulham"],
+        ["Tottenham", 1, 1, "Arsenal"]
       ]
     },
     players: [
@@ -17123,7 +17135,7 @@ const PREMIER_LEAGUE = {
         { week: 11, team: "Aston Villa",      opponent: "Sunderland",     venue: "H", score: "0–0", result: "D" },
         { week: 12, team: "Leeds United",     opponent: "Coventry City",  venue: "H", score: "3–0", result: "W" },
         { week: 13, team: "Newcastle United", opponent: "Manchester United", venue: "H", score: "2–1", result: "W" },
-        { week: 14, team: "Coventry City",    opponent: "Manchester United", venue: "A" }
+        { week: 14, team: "Coventry City",    opponent: "Manchester United", venue: "A", score: "1–3", result: "L" }
       ]},
       { name: "BD", picks: [
         { week: 1, team: "Tottenham",         opponent: "Brentford",      venue: "A", score: "0–3", result: "L" },
@@ -17139,7 +17151,7 @@ const PREMIER_LEAGUE = {
         { week: 11, team: "Bournemouth",      opponent: "Nottingham Forest", venue: "H", score: "2–0", result: "W" },
         { week: 12, team: "Tottenham",        opponent: "Sunderland",     venue: "A", score: "2–0", result: "W" },
         { week: 13, team: "Everton",          opponent: "Aston Villa",    venue: "A", score: "1–2", result: "L" },
-        { week: 14, team: "Newcastle United", opponent: "Sunderland",     venue: "H" }
+        { week: 14, team: "Newcastle United", opponent: "Sunderland",     venue: "H", score: "0–1", result: "L" }
       ]}
     ]
   }
