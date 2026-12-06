@@ -2365,3 +2365,8 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
   .pl-usage-grid, .pl-usage-sort-label{ display: none; }
   .pl-usage-phone{ display: block; }
 }
+
+/* Points Race legend under the chart */
+.pl-race-legend{ display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; font-size: 0.85rem; font-weight: 700; color: var(--text); }
+.pl-race-key{ display: inline-flex; align-items: center; gap: 7px; }
+.pl-race-swatch{ width: 10px; height: 10px; border-radius: 2px; }

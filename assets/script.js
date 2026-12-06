@@ -2439,11 +2439,6 @@ function renderPremierLeagueRace(s){
   const spotSeen = {};
   const dotR = z.dotR;
 
-  const labelX = padL + innerW + z.labelGap;
-  const labels = series.map(x => ({ x, y: yAt(x.pts[x.pts.length - 1].total) })).sort((a,b) => a.y - b.y);
-  labels.forEach((l, i) => { l.ly = i === 0 ? l.y : Math.max(l.y, labels[i-1].ly + 20); });
-  const labelY = new Map(labels.map(l => [l.x, l.ly]));
-
   const lines = series.map(x => {
     const poly = x.pts.map(pt => `${xAt(pt.week)},${yAt(pt.total)}`).join(' ');
     const marks = x.pts.map(pt => {
@@ -2455,12 +2450,9 @@ function renderPremierLeagueRace(s){
       const tip = `${x.name}, Wk ${pt.week}: ${pt.pick.team} (${pt.pick.result}${pt.pick.score ? ' ' + pt.pick.score : ''}) · ${pt.total} pts`;
       return `<g><title>${tip}</title><circle cx="${cx + dx}" cy="${cy}" r="${dotR}" fill="${x.color}" /></g>`;
     }).join('');
-    const last = x.pts[x.pts.length - 1];
     return `<g class="race-team">
       <polyline points="${poly}" fill="none" stroke="${x.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
       ${marks}
-      <rect x="${labelX}" y="${labelY.get(x) - 5}" width="10" height="10" rx="2" fill="${x.color}" />
-      <text x="${labelX + 15}" y="${labelY.get(x) + 4}" font-size="12" font-family="var(--body)" font-weight="700" fill="var(--text)">${x.name} · ${last.total}</text>
     </g>`;
   }).join('');
 
@@ -2471,10 +2463,15 @@ function renderPremierLeagueRace(s){
     </div>`;
   }
 
-  const wide = { W: 1000, H: 280, padL: 40, padR: 90, padT: 20, padB: 40, xLabelDy: 28, yTitleX: 12, labelGap: 26, dotR: 5, short: false, minW: 640 };
-  const narrow = { W: 360, H: 270, padL: 32, padR: 72, padT: 16, padB: 38, xLabelDy: 18, yTitleX: 9, labelGap: 12, dotR: 4, short: true, minW: 0 };
+  // The legend sits under the chart (not inside it), so the plot uses the full width.
+  const wide = { W: 1000, H: 280, padL: 40, padR: 24, padT: 20, padB: 40, xLabelDy: 28, yTitleX: 12, dotR: 5, short: false, minW: 640 };
+  const narrow = { W: 360, H: 270, padL: 32, padR: 14, padT: 16, padB: 38, xLabelDy: 18, yTitleX: 9, dotR: 4, short: true, minW: 0 };
+  const legend = series.map(x => ({ x, total: x.pts[x.pts.length - 1].total }))
+    .sort((a, b) => b.total - a.total)
+    .map(({ x, total }) => `<span class="pl-race-key"><span class="pl-race-swatch" style="background:${x.color}"></span>${x.name} · ${total}</span>`).join('');
   return `<h3>Points Race</h3>
-    <div class="race-wide">${draw(wide)}</div><div class="race-narrow">${draw(narrow)}</div>`;
+    <div class="race-wide">${draw(wide)}</div><div class="race-narrow">${draw(narrow)}</div>
+    <div class="pl-race-legend">${legend}</div>`;
 }
 
 // League standings after a given matchweek, computed from PREMIER_LEAGUE[year].results.
