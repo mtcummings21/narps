@@ -1740,15 +1740,6 @@ tbody td{ padding: 7px 12px; }
 .rules-h{ font-family: var(--display); font-size:1.45rem; color: var(--navy); margin: 28px 0 14px; }
 .cr-src{ font-size:0.74rem; color: var(--text-soft); text-decoration:none; font-variant-numeric: tabular-nums; }
 .cr-src:hover{ color: var(--navy); text-decoration:underline; }
-.cr-srcs{ display:flex; gap:10px; }
-.eo-card{ background: var(--panel); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:20px 24px; margin-bottom:16px; box-shadow: var(--shadow); max-width:75ch; }
-.eo-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color: var(--text-soft); }
-.eo-num{ font-weight:700; color: var(--red); }
-.eo-title{ font-family: var(--display); font-size:1.2rem; color: var(--navy); margin:6px 0 10px; }
-.eo-card p{ margin:0 0 12px; }
-.eo-steps{ margin:0 0 12px; padding-left:1.4em; }
-.eo-steps li{ margin-bottom:8px; }
-.eo-sign{ font-style:italic; color: var(--text-soft); margin-bottom:0 !important; }
 
 .vt-filters{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
 .vt-chip{ font: inherit; font-size:0.8rem; font-weight:600; padding:5px 11px; border-radius:999px; border:1px solid var(--line); background: var(--panel); color: var(--text); cursor:pointer; }
