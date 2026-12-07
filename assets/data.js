@@ -15991,7 +15991,7 @@ const CURRENT_RULES = [
   { group: "Season & Playoffs", items: [
     { label: "Regular season", value: "14 weeks", vote: "2021-1" },
     { label: "Playoff teams", value: "6" },
-    { label: "Seeding", value: "1–5 by record, 6th by points", vote: "2022-2" },
+    { label: "Seeding", value: "1–5 by record, 6th by points", vote: "2022-2", eo: "2026-01" },
     { label: "Byes", value: "Seeds 1 and 2" },
     { label: "Matchups", value: "One week per round", vote: "2015-1" },
     { label: "Reseeding", value: "Top seed plays lowest seed left", vote: "2024-6" }
@@ -16007,6 +16007,25 @@ const CURRENT_RULES = [
     { label: "Limit", value: "None", vote: "2020-2" },
     { label: "Trade deadline", value: "Wed. after Week 10", vote: "2023-2" }
   ]}
+];
+
+// Commissioner's executive orders. Shown on rules.html between Current Rules and Vote History.
+// A CURRENT_RULES item with eo: "<id>" links to the order.
+const EXECUTIVE_ORDERS = [
+  {
+    id: "2026-01",
+    title: "Tiebreakers for the No. 6 Seed and Places 7–12",
+    issued: "December 7, 2026",
+    intro: "The No. 6 playoff seed goes to the team with the most points scored among all teams outside the top five by record, and places 7–12 are ranked by points scored. This order sets how a tie in points scored is broken for the No. 6 seed and for any of places 7–12.",
+    steps: [
+      { label: "Winning percentage", text: "The team with the better regular-season winning percentage wins the tiebreaker." },
+      { label: "Head-to-head record", text: "If teams are still tied, the team with the better head-to-head record wins the tiebreaker. With three or more teams tied, this is each team's combined record in games against the other tied teams." },
+      { label: "Highest weekly score", text: "If teams are still tied, the team with the highest single-week score of the regular season wins the tiebreaker." },
+      { label: "Next-highest weekly score", text: "If teams are still tied, compare each team's second-highest weekly score, then third-highest, and so on, until the tie is broken. If every weekly score matches, the Commish breaks the tie with a coin flip." }
+    ],
+    effect: "This order takes effect immediately and applies to the 2026 season and every season after, unless changed by league vote.",
+    signed: "The Commish"
+  }
 ];
 
 const RULES_HISTORY = [

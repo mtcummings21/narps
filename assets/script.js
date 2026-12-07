@@ -3952,7 +3952,11 @@ function renderRulesHistory(containerId){
       { label: 'Playoff berth', value: `${money(pay.playoffBerth)} each` }
     ]});
   }
-  const src = it => it.vote ? `<a class="cr-src" href="#vote-${it.vote}" data-vote="${it.vote}" title="See the ${it.vote.split('-')[0]} vote">${it.vote.split('-')[0]}</a>` : '';
+  const src = it => {
+    const v = it.vote ? `<a class="cr-src" href="#vote-${it.vote}" data-vote="${it.vote}" title="See the ${it.vote.split('-')[0]} vote">${it.vote.split('-')[0]}</a>` : '';
+    const e = it.eo ? `<a class="cr-src" href="#eo-${it.eo}" title="See Executive Order ${it.eo}">EO ${it.eo}</a>` : '';
+    return v && e ? `<span class="cr-srcs">${v}${e}</span>` : (v || e);
+  };
   let currentHtml = '';
   if(groups.length){
     currentHtml = `
@@ -4007,7 +4011,20 @@ function renderRulesHistory(containerId){
   const recentYears = years.slice(0, RECENT_YEARS).map(y => y.year);
   const olderCount = all.filter(v => !recentYears.includes(v.year)).length;
   let expanded = false;
-  el.innerHTML = currentHtml + `
+  // ----- Executive orders -----
+  const orders = typeof EXECUTIVE_ORDERS !== 'undefined' ? EXECUTIVE_ORDERS.slice().reverse() : [];
+  const eoHtml = orders.length ? `
+    <h3 class="rules-h" style="margin-top:44px;">Executive Orders</h3>
+    ${orders.map(o => `<article class="eo-card" id="eo-${o.id}">
+      <div class="eo-head"><span class="eo-num">Executive Order ${o.id}</span><span class="eo-date">Issued ${o.issued}</span></div>
+      <h4 class="eo-title">${o.title}</h4>
+      <p>${o.intro}</p>
+      <ol class="eo-steps">${o.steps.map(st => `<li><strong>${st.label}.</strong> ${st.text}</li>`).join('')}</ol>
+      ${o.effect ? `<p>${o.effect}</p>` : ''}
+      ${o.signed ? `<p class="eo-sign">By order of ${o.signed}</p>` : ''}
+    </article>`).join('')}` : '';
+
+  el.innerHTML = currentHtml + eoHtml + `
     <h3 class="rules-h" style="margin-top:44px;">Vote History</h3>
     ${chips}
     <div class="vt-list">${rows}</div>
