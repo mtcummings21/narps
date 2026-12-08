@@ -1300,22 +1300,27 @@ function renderSeasonDetail(containerId){
 
   // One standings-table row. stats is a standingStatsThrough() result; final = whole-season view
   // (adds end-of-season payouts once the season is decided).
-  // Teams that have clinched a playoff spot (PLAYOFF_CLINCHED in data.js) get an asterisk once the
-  // standings being shown are from the clinching week or later. throughWk = week number shown.
+  // Playoff status marks (PLAYOFF_TOP_SEED / PLAYOFF_CLINCHED / PLAYOFF_ELIMINATED in data.js) show once
+  // the standings being shown are from that week or later. throughWk = week number shown.
   const clinchedThisYear = (typeof PLAYOFF_CLINCHED !== 'undefined' && PLAYOFF_CLINCHED[year]) || {};
+  const topSeedThisYear = (typeof PLAYOFF_TOP_SEED !== 'undefined' && PLAYOFF_TOP_SEED[year]) || {};
+  const eliminatedThisYear = (typeof PLAYOFF_ELIMINATED !== 'undefined' && PLAYOFF_ELIMINATED[year]) || {};
   const standingsRowObj = (t, i, move, stats, final, throughWk) => {
     const pts = stats.seasonPts[lastNameOf(t.owner)] || { pf: 0, pa: 0 };
     const highs = stats.weeklyHighs[lastNameOf(t.owner)] || 0;
     const mr = stats.medianRecord[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
     const ap = stats.allPlayRecord[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
     const teamKey = keyByLastName[lastNameOf(t.owner)];
-    const clinchWk = teamKey && clinchedThisYear[teamKey];
-    const clinched = !!clinchWk && wkNo(clinchWk) <= throughWk;
-    const teamLink = (teamKey ? `<a href="team.html?team=${encodeURIComponent(teamKey)}" class="owner-link">${t.team}</a>` : t.team) + (clinched ? '*' : '');
+    const markFrom = (map) => { const w = teamKey && map[teamKey]; return !!w && wkNo(w) <= throughWk; };
+    const topSeed = markFrom(topSeedThisYear);
+    const clinched = !topSeed && markFrom(clinchedThisYear);
+    const eliminated = markFrom(eliminatedThisYear);
+    const mark = topSeed ? 'z' : clinched ? 'x' : eliminated ? 'e' : '';
+    const teamLink = (teamKey ? `<a href="team.html?team=${encodeURIComponent(teamKey)}" class="owner-link">${t.team}</a>` : t.team) + (mark ? ` <span class="standings-mark standings-mark-${mark}">${mark}</span>` : '');
     return {
       rank: i + 1,
       move,
-      clinched,
+      clinched, topSeed, eliminated,
       teamName: t.team,
       teamLink,
       wins: t.w, losses: t.l, ties: t.t,
@@ -1654,7 +1659,7 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
       <tbody>${data.map(row => `<tr>
         ${columns.map(c => `<td class="${c.key === 'teamName' ? 'name-cell' : 'pos ' + c.align}">${cellValue(row, c.key)}</td>`).join('')}
       </tr>`).join('')}</tbody>
-    </table></div>${data.some(r => r.clinched) ? `<p class="muted" style="font-size:0.85rem; margin:10px 0 0;">* Clinched a playoff spot.</p>` : ''}`;
+    </table></div>${(() => { const keys = [['topSeed','z','Clinched the No. 1 seed'],['clinched','x','Clinched a playoff spot'],['eliminated','e','Eliminated']].filter(([k]) => data.some(r => r[k])); return keys.length ? `<p class="muted" style="font-size:0.85rem; margin:10px 0 0;">${keys.map(([, m, label]) => `<span class="standings-mark standings-mark-${m}">${m}</span> ${label}`).join(' &nbsp;·&nbsp; ')}</p>` : ''; })()}`;
 
     el.querySelectorAll('thead th').forEach(th => {
       const key = th.dataset.key;

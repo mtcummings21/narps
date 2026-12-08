@@ -14041,10 +14041,17 @@ const NFL_WEEK1_THURSDAY = { "2026": "2026-09-10" };
 
 // Seasons whose Schedule section has a team picker (one team's games, every week).
 // Add a year here to turn it on for that season.
-// Teams that have clinched a playoff spot, by season: team key -> the week they clinched.
-// The season page's standings mark them with an asterisk from that week on.
+// Playoff status marks for the season page's standings, by season: team key -> the week it happened.
+// Each mark shows from that week on: z = clinched the No. 1 seed, x = clinched a playoff spot,
+// e = eliminated. A z replaces the team's x.
 const PLAYOFF_CLINCHED = {
-  "2026": { "Wright": "Week 12" }
+  "2026": { "Wright": "Week 12", "Sizemore": "Week 13", "Prino": "Week 13" }
+};
+const PLAYOFF_TOP_SEED = {
+  "2026": { "Wright": "Week 13" }
+};
+const PLAYOFF_ELIMINATED = {
+  "2026": { "West": "Week 13", "Salameh": "Week 13", "Rapp": "Week 13", "Clay": "Week 13" }
 };
 
 const TEAM_SCHEDULE_YEARS = ["2026"];
