@@ -994,7 +994,7 @@ const NEWSLETTERS = [
     "vol": 9,
     "no": 11,
     "year": 2026,
-    "title": "Week 13 Edition",
+    "title": "Tainted Transactions and One Last Push",
     "url": "newsletter-vol9-no11.html"
   }
 ];
