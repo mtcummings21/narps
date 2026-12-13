@@ -17137,7 +17137,10 @@ const PREMIER_LEAGUE = {
         ["Fulham", 0, 2, "Brentford"],
         ["Ipswich Town", 0, 3, "Newcastle United"],
         ["Liverpool", 0, 0, "Leeds United"],
-        ["Manchester City", 3, 3, "Chelsea"]
+        ["Manchester City", 3, 3, "Chelsea"],
+        ["Arsenal", 4, 1, "Bournemouth"],
+        ["Brighton", 2, 1, "Everton"],
+        ["Sunderland", 2, 2, "Nottingham Forest"]
       ]
     },
     players: [
@@ -17173,7 +17176,7 @@ const PREMIER_LEAGUE = {
         { week: 12, team: "Tottenham",        opponent: "Sunderland",     venue: "A", score: "2–0", result: "W" },
         { week: 13, team: "Everton",          opponent: "Aston Villa",    venue: "A", score: "1–2", result: "L" },
         { week: 14, team: "Newcastle United", opponent: "Sunderland",     venue: "H", score: "0–1", result: "L" },
-        { week: 15, team: "Brighton",          opponent: "Everton",        venue: "H" }
+        { week: 15, team: "Brighton",          opponent: "Everton",        venue: "H", score: "2–1", result: "W" }
       ]}
     ]
   }
