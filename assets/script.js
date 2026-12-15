@@ -649,13 +649,16 @@ function renderSeasonsList(containerId){
 }
 
 function matchupRow(g){
-  const awayWin = g.awayScore > g.homeScore;
+  // A game not yet played (0-0) bolds neither team.
+  const played = g.awayScore || g.homeScore;
+  const awayWin = played && g.awayScore > g.homeScore;
+  const homeWin = played && !awayWin;
   return `<tr>
     <td class="${awayWin ? 'name-cell' : ''}" style="${awayWin ? 'font-weight:700;' : ''}">${g.away}</td>
     <td class="pos">${g.awayScore}</td>
     <td class="pos">–</td>
     <td class="pos">${g.homeScore}</td>
-    <td class="${!awayWin ? 'name-cell' : ''}" style="${!awayWin ? 'font-weight:700;' : ''}">${g.home}</td>
+    <td class="${homeWin ? 'name-cell' : ''}" style="${homeWin ? 'font-weight:700;' : ''}">${g.home}</td>
   </tr>`;
 }
 
@@ -1382,7 +1385,7 @@ function renderSeasonDetail(containerId){
   const playoffRounds = ['round1','round2','round3','thirdPlace'].map(rk => {
     const r = (s.playoffs || {})[rk];
     if(!r) return '';
-    const byes = r.byes ? `<p class="muted" style="font-size:0.85rem;">Bye: ${r.byes.map(b=>`${b.team} (${b.pts} pts)`).join(', ')}</p>` : '';
+    const byes = r.byes ? `<p class="muted" style="font-size:0.85rem;">Bye: ${r.byes.map(b=>b.pts ? `${b.team} (${b.pts} pts)` : b.team).join(', ')}</p>` : '';
     const body = r.games.some(g => g.boxscore)
       ? r.games.map(g => g.boxscore ? matchupCard(g) : `<div class="table-scroll"><table><tbody>${matchupRow(g)}</tbody></table></div>`).join('')
       : `<div class="table-scroll"><table>
