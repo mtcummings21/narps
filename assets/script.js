@@ -1288,9 +1288,14 @@ function renderSeasonDetail(containerId){
   const showPayouts = !!payRules;
   const seasonDone = !!(s.champion && s.champion.owner && s.champion.owner !== 'TBD');
   const endOfSeasonPay = {};
-  if(payRules && seasonDone){
+  // The playoff-berth payout counts as soon as the playoff field is set (Round 1 is in data.js).
+  const playoffsSet = !!(s.playoffs && s.playoffs.round1);
+  if(payRules && (seasonDone || playoffsSet)){
     const add = (owner, amt) => { if(owner && amt){ const k = lastNameOf(owner); endOfSeasonPay[k] = (endOfSeasonPay[k] || 0) + amt; } };
     (s.standings || []).slice(0, payRules.playoffTeams || 0).forEach(r => add(r.owner, payRules.playoffBerth || 0));
+  }
+  if(payRules && seasonDone){
+    const add = (owner, amt) => { if(owner && amt){ const k = lastNameOf(owner); endOfSeasonPay[k] = (endOfSeasonPay[k] || 0) + amt; } };
     [s.champion, s.second, s.third].forEach((p, i) => add(p && p.owner, (payRules.place || [])[i] || 0));
     const topKey = Object.keys(seasonPts).sort((a, b) => seasonPts[b].pf - seasonPts[a].pf)[0];
     if(topKey && payRules.seasonTopScorer) endOfSeasonPay[topKey] = (endOfSeasonPay[topKey] || 0) + payRules.seasonTopScorer;
