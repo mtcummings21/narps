@@ -1493,6 +1493,19 @@ function renderSeasonDetail(containerId){
   <p class="muted" style="font-size:0.85rem; margin-bottom:12px;">How far each team is ahead of the season's lowest scorer after every week.</p>
   ${pointsRaceSvg}` : '';
 
+  // Regular season awards (SEASON_AWARDS in data.js): MVP plus the top-scoring starter at each position.
+  const awardsList = (typeof SEASON_AWARDS !== 'undefined' && SEASON_AWARDS[year]) || [];
+  const awardsSection = awardsList.length ? `<h2 class="section-title" id="awards" style="margin-top:40px;">Regular Season Awards</h2>
+  <p class="muted" style="font-size:0.85rem; margin-bottom:12px;">Position awards go to the top-scoring starter (points scored in a starting lineup, regular season only).</p>
+  <div class="award-grid season-awards" style="margin-bottom:32px;">${awardsList.map(a => `<div class="award-card${a.award === 'MVP' ? ' award-card--mvp' : ''}">
+    <div class="medal">${a.award}</div>
+    <div class="headline-stat headline-stat--name">${playerLink(a.player)}</div>
+    <p><strong>${a.pts.toFixed(1)} pts</strong> in ${a.starts} starts (${(a.pts / a.starts).toFixed(1)} per start)</p>
+    <p>${a.pos}, ${a.team} (${a.owner})</p>
+    ${a.note ? `<p style="margin-top:8px;">${a.note}</p>` : ''}
+    <div class="rank-line">Drafted: ${a.draft}</div>
+  </div>`).join('')}</div>` : '';
+
   const topStarters = hasResults ? computeTopStartersByPosition(s) : null;
   const hasTopStarters = topStarters && Object.values(topStarters).some(v => v);
   const topStartersSection = hasTopStarters ? `<h2 class="section-title" id="top-starters" style="margin-top:40px;">Top Scoring Starters</h2>
@@ -1512,6 +1525,7 @@ function renderSeasonDetail(containerId){
   const jumpLinks = seasonStarted ? [
     ['standings', 'Standings', true],
     ['highlights', 'Highlights', !!highlightsSection],
+    ['awards', 'Awards', !!awardsSection],
     ['top-starters', 'Top Starters', !!topStartersSection],
     ['standings-race', 'Standings Race', !!raceChartSection],
     ['points-race', 'Points Race', !!pointsRaceSection],
@@ -1528,6 +1542,7 @@ function renderSeasonDetail(containerId){
     <div id="season-standings-mount"></div>
     <p class="muted" style="font-size:0.85rem; margin:12px 0 0;"><strong>Median Record:</strong> record against each week's league median score. <strong>All-Play Record:</strong> record if you played every team every week.</p>
     ${highlightsSection}
+    ${awardsSection}
     ${topStartersSection}
     ${raceChartSection}
     ${pointsRaceSection}

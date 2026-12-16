@@ -14136,6 +14136,20 @@ const TEAM_SHORT_NAMES = {
   "ACLiens": "ACLiens"
 };
 
+// Regular season awards shown on the season page (season.html?year=YYYY), in card order.
+// pts = points scored while in a starting lineup, regular season only (box scores).
+// The MVP is the commissioner's pick; the position awards go to the top-scoring starter.
+const SEASON_AWARDS = {
+  "2026": [
+    { award: "MVP", player: "Jahmyr Gibbs", pos: "RB", team: "The Deplorables", owner: "Zach Sizemore", pts: 325.4, starts: 12, draft: "Round 1, Pick 1",
+      note: "League-high 27.1 pts per start and 224 pts over a replacement-level RB. Outscored the winning margin in 5 of the Deplorables' 9 wins." },
+    { award: "Top QB", player: "Josh Allen", pos: "QB", team: "The Deplorables", owner: "Zach Sizemore", pts: 293.8, starts: 13, draft: "Round 3, Pick 1" },
+    { award: "Top RB", player: "Jahmyr Gibbs", pos: "RB", team: "The Deplorables", owner: "Zach Sizemore", pts: 325.4, starts: 12, draft: "Round 1, Pick 1" },
+    { award: "Top WR", player: "Jaxon Smith-Njigba", pos: "WR", team: "ACLiens", owner: "Luke Rapp", pts: 289.6, starts: 13, draft: "Round 1, Pick 7" },
+    { award: "Top TE", player: "Trey McBride", pos: "TE", team: "Money Badgers", owner: "Tyler Clay", pts: 170.4, starts: 13, draft: "Round 3, Pick 6" }
+  ]
+};
+
 // Season payouts shown in the standings table. weeklyHigh is paid during the season;
 // the rest is paid once the season has a champion. place = 1st/2nd/3rd prize money.
 // 2025: Burns and Sizemore split the 1st and 2nd prizes ($1,450) 800/650 before the title game.
