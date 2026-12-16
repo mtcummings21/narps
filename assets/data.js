@@ -17193,7 +17193,8 @@ const PREMIER_LEAGUE = {
         { week: 12, team: "Leeds United",     opponent: "Coventry City",  venue: "H", score: "3–0", result: "W" },
         { week: 13, team: "Newcastle United", opponent: "Manchester United", venue: "H", score: "2–1", result: "W" },
         { week: 14, team: "Coventry City",    opponent: "Manchester United", venue: "A", score: "1–3", result: "L" },
-        { week: 15, team: "Brentford",        opponent: "Fulham",         venue: "A", score: "2–0", result: "W" }
+        { week: 15, team: "Brentford",        opponent: "Fulham",         venue: "A", score: "2–0", result: "W" },
+        { week: 16, team: "Brighton",         opponent: "Ipswich Town",   venue: "H" }
       ]},
       { name: "BD", picks: [
         { week: 1, team: "Tottenham",         opponent: "Brentford",      venue: "A", score: "0–3", result: "L" },
