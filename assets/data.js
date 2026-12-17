@@ -1001,7 +1001,7 @@ const NEWSLETTERS = [
     "vol": 9,
     "no": 12,
     "year": 2026,
-    "title": "Playoffs – First Round",
+    "title": "Ravers and Piemakers Fall Out, Legends Slide In, and the Playoffs Begin",
     "url": "newsletter-vol9-no12.html"
   }
 ];
