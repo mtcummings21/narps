@@ -996,6 +996,13 @@ const NEWSLETTERS = [
     "year": 2026,
     "title": "Tainted Transactions and One Last Push",
     "url": "newsletter-vol9-no11.html"
+  },
+  {
+    "vol": 9,
+    "no": 12,
+    "year": 2026,
+    "title": "Playoffs – First Round",
+    "url": "newsletter-vol9-no12.html"
   }
 ];
 
