@@ -84,6 +84,14 @@
     .nl-award .nl-award-weeks .nl-wk-sep{ display:none; }
     .nl-award .nl-award-hm .nl-hm-line{ font-size:min(0.93rem, 3.6vw); }
   }
+  .nl-mvp-note{ font-size:0.85rem; color:var(--text-soft); }
+  .nl-mvp-votes{ margin:6px 0 4px; }
+  .nl-mvp-row{ margin:0 0 12px; }
+  .nl-mvp-name{ font-size:0.95rem; font-weight:600; color:var(--navy); }
+  .nl-mvp-bar{ display:flex; align-items:center; gap:8px; margin:4px 0 2px; }
+  .nl-mvp-bar span{ display:block; height:12px; min-width:4px; background:var(--blue); border-radius:3px; }
+  .nl-mvp-bar b{ font-family:var(--mono); font-size:0.85rem; color:var(--navy); }
+  .nl-mvp-stat{ font-family:var(--mono); font-size:0.78rem; color:var(--text-soft); }
 </style>
 </head>
 <body>
@@ -156,6 +164,34 @@
       <p class="nl-award-stats">170.4 points, 13 starts, 13.1 points per start, Drafted Round 3</p>
       <p class="nl-award-weeks"><strong>Top 3 Scoring Weeks:</strong> <span class="nl-wk-list"><span class="nl-wk">22.1 (Week 7)</span><span class="nl-wk-sep">, </span><span class="nl-wk">20.0 (Week 1)</span><span class="nl-wk-sep">, and </span><span class="nl-wk">17.1 (Week 5)</span></span></p>
       <p class="nl-award-hm"><strong>Honorable Mention</strong><span class="nl-hm-line">Isaiah Likely (167.8 points, 13 starts)</span></p>
+    </div>
+    <div class="nl-card nl-award nl-mvp">
+      <h3>Most Valuable Player</h3>
+      <p class="nl-award-player">Jahmyr Gibbs <span class="nl-comp-owner">(<a href="team.html?team=Sizemore" class="owner-link">The Deplorables</a>)</span></p>
+      <p class="nl-award-stats">325.4 points, 12 starts, 27.1 points per start, Drafted Round 1</p>
+      <p><strong>MVP Voting</strong> <span class="nl-mvp-note">(50 votes)</span></p>
+      <div class="nl-mvp-votes">
+        <div class="nl-mvp-row">
+          <div class="nl-mvp-name">Jahmyr Gibbs <span class="nl-comp-owner">(<a href="team.html?team=Sizemore" class="owner-link">The Deplorables</a>)</span></div>
+          <div class="nl-mvp-bar"><span style="width:62%"></span><b>31</b></div>
+          <div class="nl-mvp-stat">RB · 325.4 pts · 27.1 per start · Rd 1</div>
+        </div>
+        <div class="nl-mvp-row">
+          <div class="nl-mvp-name">Jaxon Smith-Njigba <span class="nl-comp-owner">(<a href="team.html?team=Rapp" class="owner-link">ACLiens</a>)</span></div>
+          <div class="nl-mvp-bar"><span style="width:30%"></span><b>15</b></div>
+          <div class="nl-mvp-stat">WR · 289.6 pts · 22.3 per start · Rd 1</div>
+        </div>
+        <div class="nl-mvp-row">
+          <div class="nl-mvp-name">Chuba Hubbard <span class="nl-comp-owner">(<a href="team.html?team=Cummings" class="owner-link">Lincoln Legends</a>)</span></div>
+          <div class="nl-mvp-bar"><span style="width:6%"></span><b>3</b></div>
+          <div class="nl-mvp-stat">RB · 260.8 pts · 21.7 per start · Rd 8</div>
+        </div>
+        <div class="nl-mvp-row">
+          <div class="nl-mvp-name">Josh Allen <span class="nl-comp-owner">(<a href="team.html?team=Sizemore" class="owner-link">The Deplorables</a>)</span></div>
+          <div class="nl-mvp-bar"><span style="width:2%"></span><b>1</b></div>
+          <div class="nl-mvp-stat">QB · 293.8 pts · 22.6 per start · Rd 3</div>
+        </div>
+      </div>
     </div>
   </div>
 
