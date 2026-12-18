@@ -3299,19 +3299,67 @@ function renderPlayerPage(containerId){
     if(titleEl) titleEl.textContent = 'Players';
     const back = document.getElementById('player-back'); if(back && !want) back.hidden = true;
     if(subEl) subEl.textContent = 'Every NFL player started in a NARPS box score (2017 onward) or drafted (2011 onward)';
-    const leaders = all.filter(o => o.starts.length).sort((a, b) => sum(b.starts) - sum(a.starts)).slice(0, 50);
+    // Leaders table with a position filter (one at a time) and year toggles (include/exclude each season).
+    const POS_ORDER = ['QB', 'RB', 'WR', 'TE', 'K', 'D/ST'];
+    const starters = all.filter(o => o.starts.length);
+    const positions = [...new Set(starters.map(o => o.pos).filter(Boolean))]
+      .sort((a, b) => (POS_ORDER.indexOf(a) + 1 || 99) - (POS_ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b));
+    const years = [...new Set(starters.flatMap(o => o.starts.map(x => String(x.year))))].sort();
+    const qs = new URLSearchParams(window.location.search);
+    let pos = positions.includes(qs.get('pos')) ? qs.get('pos') : '';
+    const qYears = (qs.get('years') || '').split(',').filter(y => years.includes(y));
+    const on = new Set(qYears.length ? qYears : years);
+    const posChips = `<div class="vt-filters player-pos-filter" role="group" aria-label="Filter by position">
+      <button type="button" class="vt-chip" data-pos="">All positions</button>
+      ${positions.map(p => `<button type="button" class="vt-chip" data-pos="${p}">${p}</button>`).join('')}
+    </div>`;
+    const yearChips = `<div class="vt-filters player-year-filter" role="group" aria-label="Seasons included">
+      ${years.map(y => `<button type="button" class="vt-chip" data-year="${y}">${y}</button>`).join('')}
+      <button type="button" class="vt-chip player-year-reset" data-years="all">All years</button>
+    </div>`;
     el.innerHTML = `${want ? `<p class="muted">No NARPS starts or draft picks found for “${want.replace(/</g, '&lt;')}”.</p>` : ''}
       ${search}
-      <h3 class="rules-h" style="margin-top:28px;">Most Points Started, 2017 Onward</h3>
+      <h3 class="rules-h" style="margin-top:28px;" id="player-leaders-h">Most Points Started</h3>
+      <p class="muted player-filter-label">Position</p>${posChips}
+      <p class="muted player-filter-label">Seasons <span>(tap a year to include or exclude it)</span></p>${yearChips}
       <div class="table-scroll"><table>
         <thead><tr><th>#</th><th>Player</th><th>Pos</th><th class="num">Starts</th><th class="num">Points</th><th class="num">Avg</th><th>Started For</th></tr></thead>
-        <tbody>${leaders.map((o, i) => {
-          const owners = [...new Set(o.starts.map(x => x.ownerKey))];
-          return `<tr><td class="pos">${i + 1}</td><td class="name-cell">${playerLink(o.name)}</td><td>${o.pos}</td>
-            <td class="num">${o.starts.length}</td><td class="num">${f1(sum(o.starts))}</td><td class="num">${f1(sum(o.starts) / o.starts.length)}</td>
-            <td>${owners.length === 1 ? ownerLink(owners[0]) : `${owners.length} owners`}</td></tr>`;
-        }).join('')}</tbody>
+        <tbody id="player-leaders"></tbody>
       </table></div>`;
+    const yearsLabel = () => {
+      const list = years.filter(y => on.has(y));
+      if(list.length === years.length) return `${years[0]} Onward`;
+      if(!list.length) return 'No Seasons Selected';
+      const runs = [];
+      list.forEach(y => { const r = runs[runs.length - 1]; if(r && years.indexOf(y) === years.indexOf(r[1]) + 1) r[1] = y; else runs.push([y, y]); });
+      return runs.map(([a, b]) => a === b ? a : `${a}–${b}`).join(', ');
+    };
+    const draw = () => {
+      el.querySelectorAll('[data-pos]').forEach(b => b.classList.toggle('active', b.dataset.pos === pos));
+      el.querySelectorAll('[data-year]').forEach(b => { b.classList.toggle('active', on.has(b.dataset.year)); b.setAttribute('aria-pressed', on.has(b.dataset.year)); });
+      el.querySelector('.player-year-reset').hidden = on.size === years.length;
+      el.querySelector('#player-leaders-h').textContent = `Most Points Started${pos ? ` (${pos})` : ''}, ${yearsLabel()}`;
+      const leaders = starters.filter(o => !pos || o.pos === pos)
+        .map(o => ({ o, list: o.starts.filter(x => on.has(String(x.year))) }))
+        .filter(r => r.list.length)
+        .sort((a, b) => sum(b.list) - sum(a.list)).slice(0, 50);
+      el.querySelector('#player-leaders').innerHTML = leaders.length ? leaders.map(({ o, list }, i) => {
+        const owners = [...new Set(list.map(x => x.ownerKey))];
+        return `<tr><td class="pos">${i + 1}</td><td class="name-cell">${playerLink(o.name)}</td><td>${o.pos}</td>
+          <td class="num">${list.length}</td><td class="num">${f1(sum(list))}</td><td class="num">${f1(sum(list) / list.length)}</td>
+          <td>${owners.length === 1 ? ownerLink(owners[0]) : `${owners.length} owners`}</td></tr>`;
+      }).join('') : `<tr><td colspan="7" class="muted">No starts match these filters.</td></tr>`;
+      const u = new URL(window.location.href);
+      if(pos) u.searchParams.set('pos', pos); else u.searchParams.delete('pos');
+      if(on.size === years.length) u.searchParams.delete('years'); else u.searchParams.set('years', years.filter(y => on.has(y)).join(','));
+      history.replaceState(null, '', u);
+    };
+    el.querySelectorAll('[data-pos]').forEach(b => b.addEventListener('click', () => { pos = b.dataset.pos; draw(); }));
+    el.querySelectorAll('[data-year]').forEach(b => b.addEventListener('click', () => {
+      const y = b.dataset.year; on.has(y) ? on.delete(y) : on.add(y); draw();
+    }));
+    el.querySelector('.player-year-reset').addEventListener('click', () => { years.forEach(y => on.add(y)); draw(); });
+    draw();
     wireSearch();
     return;
   }
