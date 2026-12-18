@@ -4212,6 +4212,11 @@ function renderPlayoffStrip(el, year, s, po){
       return `<a class="ss-game" href="${link}">${h > a ? row(g.home, h.toFixed(1), true) + row(g.away, a.toFixed(1), false) : row(g.away, a.toFixed(1), a > h) + row(g.home, h.toFixed(1), false)}</a>`;
     }
     const pts = t => live ? Number(live[t] || 0).toFixed(1) : '';
+    const done = live && ((typeof LIVE_FINAL !== 'undefined' && LIVE_FINAL[year] && LIVE_FINAL[year][po.week]) || []);
+    if(done && (done.includes(g.away) || done.includes(g.home))){
+      const a = live[g.away] || 0, h = live[g.home] || 0;
+      return `<a class="ss-game" href="${link}">${h > a ? row(g.home, pts(g.home), true) + row(g.away, pts(g.away), false) : row(g.away, pts(g.away), a > h) + row(g.home, pts(g.home), false)}</a>`;
+    }
     return `<a class="ss-game" href="${link}">${row(g.away, pts(g.away), false)}${row(g.home, pts(g.home), false)}</a>`;
   }).join('') + (s.playoffs[po.key].byes || []).map(b => `<a class="ss-game" href="${link}">${row(b.team, 'Bye', false)}</a>`).join('');
   el.innerHTML = `<div class="wrap ss-wrap">
