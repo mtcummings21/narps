@@ -3317,13 +3317,21 @@ function renderPlayerPage(containerId){
       ${years.map(y => `<button type="button" class="vt-chip" data-year="${y}">${y}</button>`).join('')}
       <button type="button" class="vt-chip player-year-reset" data-years="all">All years</button>
     </div>`;
+    const AVG_MIN = 8;
+    const SORT_COLS = [
+      { key: 'name', label: 'Player' }, { key: 'pos', label: 'Pos' },
+      { key: 'starts', label: 'Starts', num: true }, { key: 'pts', label: 'Points', num: true },
+      { key: 'avg', label: 'Avg', num: true }, { key: 'owner', label: 'Started For' }];
+    let sortKey = SORT_COLS.some(c => c.key === qs.get('sort')) ? qs.get('sort') : 'pts';
+    let sortDir = qs.get('dir') === 'asc' ? 1 : qs.get('dir') === 'desc' ? -1 : (SORT_COLS.find(c => c.key === sortKey).num ? -1 : 1);
     el.innerHTML = `${want ? `<p class="muted">No NARPS starts or draft picks found for “${want.replace(/</g, '&lt;')}”.</p>` : ''}
       ${search}
       <h3 class="rules-h" style="margin-top:28px;" id="player-leaders-h">Most Points Started</h3>
       <p class="muted player-filter-label">Position</p>${posChips}
       <p class="muted player-filter-label">Seasons <span>(tap a year to include or exclude it)</span></p>${yearChips}
-      <div class="table-scroll"><table>
-        <thead><tr><th>#</th><th>Player</th><th>Pos</th><th class="num">Starts</th><th class="num">Points</th><th class="num">Avg</th><th>Started For</th></tr></thead>
+      <p class="muted pl-sort-hint">Tap a column to sort. Starts, Points and Avg pick the top 50 by that stat; Avg counts players with at least ${AVG_MIN} starts in the selected seasons.</p>
+      <div class="table-scroll"><table class="pl-sortable player-leaders-table">
+        <thead><tr><th>#</th>${SORT_COLS.map(c => `<th${c.num ? ' class="num"' : ''} data-sort="${c.key}" aria-sort="none"><button type="button">${c.label}</button></th>`).join('')}</tr></thead>
         <tbody id="player-leaders"></tbody>
       </table></div>`;
     const yearsLabel = () => {
@@ -3338,13 +3346,21 @@ function renderPlayerPage(containerId){
       el.querySelectorAll('[data-pos]').forEach(b => b.classList.toggle('active', b.dataset.pos === pos));
       el.querySelectorAll('[data-year]').forEach(b => { b.classList.toggle('active', on.has(b.dataset.year)); b.setAttribute('aria-pressed', on.has(b.dataset.year)); });
       el.querySelector('.player-year-reset').hidden = on.size === years.length;
-      el.querySelector('#player-leaders-h').textContent = `Most Points Started${pos ? ` (${pos})` : ''}, ${yearsLabel()}`;
-      const leaders = starters.filter(o => !pos || o.pos === pos)
-        .map(o => ({ o, list: o.starts.filter(x => on.has(String(x.year))) }))
-        .filter(r => r.list.length)
-        .sort((a, b) => sum(b.list) - sum(a.list)).slice(0, 50);
-      el.querySelector('#player-leaders').innerHTML = leaders.length ? leaders.map(({ o, list }, i) => {
-        const owners = [...new Set(list.map(x => x.ownerKey))];
+      const col = SORT_COLS.find(c => c.key === sortKey);
+      const stat = col.num ? sortKey : 'pts';
+      const statName = { starts: 'Most Starts', pts: 'Most Points Started', avg: 'Best Average Per Start' }[stat];
+      el.querySelector('#player-leaders-h').textContent = `${statName}${pos ? ` (${pos})` : ''}, ${yearsLabel()}`;
+      el.querySelectorAll('.player-leaders-table th[data-sort]').forEach(h => h.setAttribute('aria-sort', h.dataset.sort === sortKey ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'));
+      const rows = starters.filter(o => !pos || o.pos === pos)
+        .map(o => { const list = o.starts.filter(x => on.has(String(x.year))), owners = [...new Set(list.map(x => x.ownerKey))];
+          return { o, list, owners, name: o.name, pos: o.pos, starts: list.length, pts: sum(list), avg: list.length ? sum(list) / list.length : 0,
+            owner: owners.length === 1 ? (ownerOf[owners[0]] ? ownerOf[owners[0]].owner : '') : `~${String(owners.length).padStart(2, '0')}` }; })
+        .filter(r => r.starts && (stat !== 'avg' || r.starts >= AVG_MIN));
+      // The 50 shown are the leaders in the sorted stat (points for text columns); then order them by the column.
+      const top = rows.sort((a, b) => b[stat] - a[stat] || b.pts - a.pts).slice(0, 50);
+      const cmp = (a, b) => (col.num ? a[sortKey] - b[sortKey] : String(a[sortKey]).localeCompare(String(b[sortKey]))) * sortDir || b.pts - a.pts;
+      const leaders = top.slice().sort(cmp);
+      el.querySelector('#player-leaders').innerHTML = leaders.length ? leaders.map(({ o, list, owners }, i) => {
         return `<tr><td class="pos">${i + 1}</td><td class="name-cell">${playerLink(o.name)}</td><td>${o.pos}</td>
           <td class="num">${list.length}</td><td class="num">${f1(sum(list))}</td><td class="num">${f1(sum(list) / list.length)}</td>
           <td>${owners.length === 1 ? ownerLink(owners[0]) : `${owners.length} owners`}</td></tr>`;
@@ -3352,8 +3368,15 @@ function renderPlayerPage(containerId){
       const u = new URL(window.location.href);
       if(pos) u.searchParams.set('pos', pos); else u.searchParams.delete('pos');
       if(on.size === years.length) u.searchParams.delete('years'); else u.searchParams.set('years', years.filter(y => on.has(y)).join(','));
+      if(sortKey === 'pts' && sortDir === -1){ u.searchParams.delete('sort'); u.searchParams.delete('dir'); }
+      else { u.searchParams.set('sort', sortKey); u.searchParams.set('dir', sortDir === 1 ? 'asc' : 'desc'); }
       history.replaceState(null, '', u);
     };
+    el.querySelectorAll('.player-leaders-table th[data-sort] button').forEach(btn => btn.addEventListener('click', () => {
+      const k = btn.parentElement.dataset.sort;
+      if(k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = SORT_COLS.find(c => c.key === k).num ? -1 : 1; }
+      draw();
+    }));
     el.querySelectorAll('[data-pos]').forEach(b => b.addEventListener('click', () => { pos = b.dataset.pos; draw(); }));
     el.querySelectorAll('[data-year]').forEach(b => b.addEventListener('click', () => {
       const y = b.dataset.year; on.has(y) ? on.delete(y) : on.add(y); draw();
