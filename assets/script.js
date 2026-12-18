@@ -3258,6 +3258,35 @@ function buildPlayerIndex(){
   return idx;
 }
 
+// Click-to-sort for a static table: each header becomes a button. A cell sorts by its data-v
+// attribute when it has one, otherwise by its number (commas stripped) or text. Numbers sort
+// high-to-low first, text A-Z first; a second tap flips the order.
+function makeTableSortable(table){
+  if(!table || !table.tBodies[0]) return;
+  table.classList.add('pl-sortable');
+  const ths = [...table.tHead.rows[0].cells];
+  const val = (row, i) => {
+    const c = row.cells[i]; if(!c) return '';
+    if(c.dataset.v !== undefined) return isNaN(+c.dataset.v) ? c.dataset.v : +c.dataset.v;
+    const t = c.textContent.trim(), n = parseFloat(t.replace(/,/g, ''));
+    return /^-?[\d,.]+/.test(t) && !isNaN(n) ? n : t;
+  };
+  let cur = -1, dir = 1;
+  ths.forEach((th, i) => {
+    th.setAttribute('aria-sort', 'none');
+    th.innerHTML = `<button type="button">${th.innerHTML}</button>`;
+    th.querySelector('button').addEventListener('click', () => {
+      const body = table.tBodies[0], rows = [...body.rows];
+      const numeric = rows.every(r => typeof val(r, i) === 'number');
+      dir = cur === i ? -dir : (numeric ? -1 : 1); cur = i;
+      rows.sort((a, b) => { const x = val(a, i), y = val(b, i);
+        return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
+      rows.forEach(r => body.appendChild(r));
+      ths.forEach(h => h.setAttribute('aria-sort', h === th ? (dir === 1 ? 'ascending' : 'descending') : 'none'));
+    });
+  });
+}
+
 function renderPlayerPage(containerId){
   const el = document.getElementById(containerId);
   if(!el) return;
@@ -3408,23 +3437,23 @@ function renderPlayerPage(containerId){
   const seasonRows = Object.keys(byYear).sort((a, b) => b - a).map(y => {
     const list = byYear[y], owners = [...new Set(list.map(x => x.ownerKey))], b = list.slice().sort((a, c) => c.pts - a.pts)[0];
     return `<tr><td class="pos"><a class="year-link" href="season.html?year=${y}">${y}</a></td><td>${owners.map(ownerLink).join(', ')}</td>
-      <td class="num">${list.length}</td><td class="num">${f1(sum(list))}</td><td class="num">${f1(sum(list) / list.length)}</td><td>${f1(b.pts)} <span class="muted">${b.week}</span></td></tr>`;
+      <td class="num">${list.length}</td><td class="num">${f1(sum(list))}</td><td class="num">${f1(sum(list) / list.length)}</td><td data-v="${b.pts}">${f1(b.pts)} <span class="muted">${b.week}</span></td></tr>`;
   }).join('');
 
   const byOwner = {};
   pl.starts.forEach(x => { (byOwner[x.ownerKey] = byOwner[x.ownerKey] || []).push(x); });
   const ownerRows = Object.entries(byOwner).sort((a, b) => sum(b[1]) - sum(a[1])).map(([k, list]) => {
     const w = list.filter(x => x.teamScore > x.oppScore).length, l = list.filter(x => x.teamScore < x.oppScore).length;
-    return `<tr><td class="name-cell">${ownerLink(k)}</td><td class="num">${list.length}</td><td class="num">${f1(sum(list))}</td><td>${w}-${l}</td></tr>`;
+    return `<tr><td class="name-cell">${ownerLink(k)}</td><td class="num">${list.length}</td><td class="num">${f1(sum(list))}</td><td data-v="${(w + l ? w / (w + l) : 0) + w / 1000}">${w}-${l}</td></tr>`;
   }).join('');
 
   const topGames = pl.starts.slice().sort((a, b) => b.pts - a.pts).slice(0, 10).map(x => `<tr>
-    <td class="num">${f1(x.pts)}</td><td><a class="year-link" href="${gameLink(x)}">${x.year} ${x.week}</a></td>
+    <td class="num">${f1(x.pts)}</td><td data-v="${x.year * 100 + (x.playoff ? 50 : 0) + (+weekNum(x.week) || 0)}"><a class="year-link" href="${gameLink(x)}">${x.year} ${x.week}</a></td>
     <td>${ownerLink(x.ownerKey)}</td>
-    <td><span class="h2h-res h2h-${x.teamScore > x.oppScore ? 'w' : x.teamScore < x.oppScore ? 'l' : 't'}">${x.teamScore > x.oppScore ? 'W' : x.teamScore < x.oppScore ? 'L' : 'T'}</span> ${f1(x.teamScore)}–${f1(x.oppScore)} vs ${x.opp}</td></tr>`).join('');
+    <td data-v="${x.teamScore - x.oppScore}"><span class="h2h-res h2h-${x.teamScore > x.oppScore ? 'w' : x.teamScore < x.oppScore ? 'l' : 't'}">${x.teamScore > x.oppScore ? 'W' : x.teamScore < x.oppScore ? 'L' : 'T'}</span> ${f1(x.teamScore)}–${f1(x.oppScore)} vs ${x.opp}</td></tr>`).join('');
 
   const draftRows = pl.drafts.slice().sort((a, b) => b.year - a.year).map(d => `<tr>
-    <td class="pos"><a class="year-link" href="draft.html?year=${d.year}">${d.year}</a></td><td>Rd ${d.round}, Pk ${d.pick} <span class="muted">(No. ${d.overall})</span></td>
+    <td class="pos"><a class="year-link" href="draft.html?year=${d.year}">${d.year}</a></td><td data-v="${d.overall}">Rd ${d.round}, Pk ${d.pick} <span class="muted">(No. ${d.overall})</span></td>
     <td>${ownerLink(d.ownerKey)}</td><td>${d.team}</td><td>${d.nfl || ''}</td></tr>`).join('');
 
   const section = (title, note, head, rows) => rows ? `<h2 class="section-title" style="margin-top:40px;">${title}</h2>
@@ -3436,6 +3465,7 @@ function renderPlayerPage(containerId){
     ${section('By Owner', 'Record is the owner\'s result in the weeks they started him.', '<th>Owner</th><th class="num">Starts</th><th class="num">Points</th><th>Record</th>', ownerRows)}
     ${section('Top Games', '', '<th class="num">Pts</th><th>Week</th><th>Started For</th><th>Result</th>', topGames)}
     ${section('Draft History', '', '<th>Year</th><th>Pick</th><th>Owner</th><th>Fantasy Team</th><th>NFL</th>', draftRows)}`;
+  el.querySelectorAll('.table-scroll table').forEach(makeTableSortable);
   wireSearch();
 }
 
