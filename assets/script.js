@@ -102,9 +102,31 @@ function currentFantasyWeek(){
   return w ? num(w) : null;
 }
 
+// Once every regular-season week has scores and the season's playoffs are set up, the playoff
+// round in play: the latest round whose NFL week has started (round N is regular weeks + N),
+// falling back to round 1. Returns null before then. Round 3 shows with the third-place game.
+function currentPlayoffRound(year){
+  const s = year && SEASONS[year];
+  if(!s || !s.playoffs || !s.schedule) return null;
+  const weeks = Object.keys(s.schedule).filter(w => /^Week \d+$/.test(w));
+  if(!weeks.length || weeks.some(w => !s.schedule[w].some(g => g.awayScore || g.homeScore))) return null;
+  const keys = ['round1','round2','round3'].filter(k => s.playoffs[k] && (s.playoffs[k].games || []).length);
+  if(!keys.length) return null;
+  const wk1 = (typeof NFL_WEEK1_THURSDAY !== 'undefined') && NFL_WEEK1_THURSDAY[year];
+  const startOf = n => wk1 ? new Date(wk1 + 'T10:00:00Z').getTime() + (n - 1) * 7 * 864e5 : 0;
+  let i = 0;
+  keys.forEach((k, j) => { if(Date.now() >= startOf(weeks.length + parseInt(k.slice(5), 10))) i = j; });
+  const key = keys[i];
+  const weekNum = weeks.length + parseInt(key.slice(5), 10);
+  const games = (s.playoffs[key].games || []).concat(key === 'round3' && s.playoffs.thirdPlace ? (s.playoffs.thirdPlace.games || []) : []);
+  const name = key === 'round3' ? 'Championship' : `Playoffs Round ${key.slice(5)}`;
+  return { key, name, week: `Week ${weekNum}`, games, scored: games.every(g => g.awayScore || g.homeScore) };
+}
+
 function buildSiteNav(){
   const Y = CURRENT_SEASON_YEAR;
   const wk = currentFantasyWeek();
+  const po = currentPlayoffRound(Y);
   const sv = yearsDesc(typeof SURVIVOR !== 'undefined' ? SURVIVOR : null);
   const sb = yearsDesc(typeof SUPER_BOWL_SQUARES !== 'undefined' ? SUPER_BOWL_SQUARES : null);
   const mm = yearsDesc(typeof MARCH_MADNESS !== 'undefined' ? MARCH_MADNESS : null);
@@ -114,7 +136,8 @@ function buildSiteNav(){
     { label: 'Fantasy Football', id: 'ff-dropdown', game: 'ff', home: Y && `season.html?year=${Y}`, mega: true, columns: [
       Y && { title: `${Y} Season`, items: [
         { label: 'Standings & Schedule', href: `season.html?year=${Y}` },
-        wk && { label: `Week ${wk} Scores`, href: `season.html?year=${Y}&week=${wk}#schedule` },
+        po ? { label: 'Playoffs', href: `season.html?year=${Y}#playoffs` }
+           : wk && { label: `Week ${wk} Scores`, href: `season.html?year=${Y}&week=${wk}#schedule` },
         { label: 'Rules & Settings', href: 'rules.html' },
       ]},
       { title: 'League History', items: [
@@ -1381,7 +1404,8 @@ function renderSeasonDetail(containerId){
       return standingsRowObj(row, i, t.owner in prevRank ? prevRank[t.owner] - i : null, stats, false, wkNo(wk));
     });
   };
-  const standingsHeading = seasonStarted ? ((s.champion && s.champion.owner === 'TBD') ? 'Current Regular Season Standings' : 'Final Regular Season Standings') : 'Standings';
+  const regSeasonDone = Object.keys(s.schedule || {}).filter(w => /^Week \d+$/.test(w)).every(w => s.schedule[w].some(g => g.awayScore || g.homeScore));
+  const standingsHeading = seasonStarted ? ((s.champion && s.champion.owner === 'TBD' && !regSeasonDone) ? 'Current Regular Season Standings' : 'Final Regular Season Standings') : 'Standings';
   const standingsWeekPicker = standWeeks.length >= 2 ? `<div class="standings-wk-picker" role="tablist" aria-label="Show standings after a week">
       <span class="standings-wk-label">After week</span>
       ${standWeeks.map(wk => `<button type="button" role="tab" class="standings-wk-btn${wk === latestStandWeek ? ' active' : ''}" data-swk="${wk}" aria-selected="${wk === latestStandWeek}">${wk.replace('Week ', '')}</button>`).join('')}
@@ -4172,6 +4196,35 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+// Playoff version of the strip: the current round's games with seeds (the standings order is
+// the seeding), live scores from LIVE_SCORES under that round's week ("Week 15") when listed,
+// then finals once the round's scores are in SEASONS[year].playoffs.
+function renderPlayoffStrip(el, year, s, po){
+  const link = `season.html?year=${year}#playoffs`;
+  const seed = {};
+  (s.standings || []).forEach((r, i) => { seed[r.team] = i + 1; });
+  const sd = team => seed[team] ? `<span class="ss-rank">${seed[team]}</span>` : '';
+  const live = !po.scored && (typeof LIVE_SCORES !== 'undefined' && LIVE_SCORES[year] && LIVE_SCORES[year][po.week]) || null;
+  const row = (team, pts, won) => `<span class="ss-team${won ? ' won' : ''}"><span class="ss-name">${sd(team)}${team}</span><span class="ss-pts">${pts}</span></span>`;
+  const games = po.games.map(g => {
+    if(po.scored){
+      const a = g.awayScore, h = g.homeScore;
+      return `<a class="ss-game" href="${link}">${h > a ? row(g.home, h.toFixed(1), true) + row(g.away, a.toFixed(1), false) : row(g.away, a.toFixed(1), a > h) + row(g.home, h.toFixed(1), false)}</a>`;
+    }
+    const pts = t => live ? Number(live[t] || 0).toFixed(1) : '';
+    const done = live && ((typeof LIVE_FINAL !== 'undefined' && LIVE_FINAL[year] && LIVE_FINAL[year][po.week]) || []);
+    if(done && (done.includes(g.away) || done.includes(g.home))){
+      const a = live[g.away] || 0, h = live[g.home] || 0;
+      return `<a class="ss-game" href="${link}">${h > a ? row(g.home, pts(g.home), true) + row(g.away, pts(g.away), false) : row(g.away, pts(g.away), a > h) + row(g.home, pts(g.home), false)}</a>`;
+    }
+    return `<a class="ss-game" href="${link}">${row(g.away, pts(g.away), false)}${row(g.home, pts(g.home), false)}</a>`;
+  }).join('') + (s.playoffs[po.key].byes || []).map(b => `<a class="ss-game" href="${link}">${row(b.team, 'Bye', false)}</a>`).join('');
+  el.innerHTML = `<div class="wrap ss-wrap">
+    <a class="ss-label" href="${link}">${po.name}<span>${po.scored ? 'Final' : live ? 'In progress' : po.week}</span></a>
+    <div class="ss-games">${games}</div>
+  </div>`;
+}
+
 // ---------- Homepage scoreboard strip (latest completed week) ----------
 function renderScoreStrip(containerId){
   const el = document.getElementById(containerId);
@@ -4188,6 +4241,8 @@ function renderScoreStrip(containerId){
   const flipAt = w => wk1 ? new Date(wk1 + 'T10:00:00Z').getTime() + (num(w) - 1) * 7 * 864e5 : Infinity;
   const showUpcoming = nextWk && Date.now() >= flipAt(nextWk);
   if(!lastScored && !showUpcoming){ el.remove(); return; }
+  const po = currentPlayoffRound(year);
+  if(po){ renderPlayoffStrip(el, year, s, po); return; }
   const stripWeek = showUpcoming ? nextWk : lastScored;
   const link = `season.html?year=${year}&week=${num(stripWeek)}#schedule`;
   const rank = {};

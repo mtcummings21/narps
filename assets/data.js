@@ -153,7 +153,7 @@ const TEAMS = [
     "gameAvgPF": 100.35,
     "gameAvgPA": 98.03,
     "diff": 2.32,
-    "topScoringSeasons": null,
+    "topScoringSeasons": 1,
     "mostDrafted": {
       "count": 4,
       "entries": [
@@ -211,7 +211,7 @@ const TEAMS = [
     "gameAvgPF": 98.54,
     "gameAvgPA": 97.07,
     "diff": 1.47,
-    "topScoringSeasons": 1,
+    "topScoringSeasons": 0,
     "mostDrafted": {
       "count": 4,
       "entries": [
@@ -303,7 +303,7 @@ const TEAMS = [
     "gameAvgPF": 95.17,
     "gameAvgPA": 99.58,
     "diff": -4.41,
-    "topScoringSeasons": null,
+    "topScoringSeasons": 0,
     "mostDrafted": {
       "count": 4,
       "entries": [
@@ -332,7 +332,7 @@ const TEAMS = [
     "gameAvgPF": 95.08,
     "gameAvgPA": 99.98,
     "diff": -4.9,
-    "topScoringSeasons": null,
+    "topScoringSeasons": 1,
     "mostDrafted": {
       "count": 3,
       "entries": [
@@ -362,7 +362,7 @@ const TEAMS = [
     "gameAvgPF": 93.9,
     "gameAvgPA": 100.71,
     "diff": -6.8,
-    "topScoringSeasons": null,
+    "topScoringSeasons": 0,
     "mostDrafted": {
       "count": 7,
       "entries": [
@@ -391,7 +391,7 @@ const TEAMS = [
     "gameAvgPF": 92.01,
     "gameAvgPA": 97.96,
     "diff": -5.96,
-    "topScoringSeasons": null,
+    "topScoringSeasons": 0,
     "mostDrafted": {
       "count": 1,
       "entries": [
