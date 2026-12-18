@@ -2376,3 +2376,9 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
 .standings-mark-z{background:var(--red);color:#fff;}
 .standings-mark-x{background:var(--blue);color:#fff;}
 .standings-mark-e{background:var(--line);color:var(--navy);opacity:.75;}
+
+/* Players page leaderboard filters */
+.player-filter-label{ font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin:0 0 6px; }
+.player-filter-label span{ text-transform:none; letter-spacing:0; font-weight:400; }
+.player-year-filter .vt-chip:not(.active){ color: var(--text-soft); text-decoration: line-through; }
+.player-year-filter .vt-chip.player-year-reset{ text-decoration:none; color: var(--text); border-style:dashed; }
