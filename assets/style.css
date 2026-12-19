@@ -2376,3 +2376,35 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
 .standings-mark-z{background:var(--red);color:#fff;}
 .standings-mark-x{background:var(--blue);color:#fff;}
 .standings-mark-e{background:var(--line);color:var(--navy);opacity:.75;}
+
+/* =====================================================================================
+   Fewer template tells: keep the navy/red look, drop the generic-app details
+   (pill buttons, rainbow category colours, gradient plaques, oversized banner).
+   ===================================================================================== */
+:root{ --radius: 3px; --radius-sm: 3px; }
+
+/* Squarer controls instead of rounded pills */
+.standings-tabs, .standings-tab, .vt-chip, .pl-tabs a, .season-jump a, .search-type, .vt-status,
+.champ-tag, .rule-pill, .pill, .nav-toggle, .theme-toggle, .search-open, .col-picker > summary,
+.draft-select, .sb-year, .pl-sched-step, .mm-pick, .nav-dropdown-menu a, .plaque .repeat-tag,
+.header-tools #myteam-dropdown .nav-dropdown-toggle{ border-radius: 3px; }
+
+/* Homepage banner: shorter, so the news is above the fold */
+.hero{ padding: 40px 0 30px; }
+.hero h1{ margin-bottom: 8px; }
+.hero p.lede{ margin-bottom: 0; }
+
+/* Trophy plaques: flat metal colours, no gradients */
+.plaque--recent{ background: #E4C766; }
+.plaque--silver{ background: #D9DDE2; }
+.plaque--bronze{ background: #D9A574; }
+
+/* All-time records: the site's navy and red instead of six different colours */
+#records-container .award-card{ border-top-color: var(--navy) !important; }
+#records-container .award-card .medal{ color: var(--text-soft) !important; }
+#records-container .award-card .headline-stat{ color: var(--navy) !important; }
+#records-container .cat-single-game, #records-container .cat-streaks{ border-top-color: var(--red) !important; }
+
+/* Tables: neutral striping instead of blue and red tints */
+tbody tr:nth-child(even){ background: rgba(11,36,71,0.03); }
+tbody tr:hover{ background: rgba(11,36,71,0.06); }
