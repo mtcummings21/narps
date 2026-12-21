@@ -385,7 +385,7 @@ function computeAllTimeMedianAllPlay(){
   const str = r => `${r.w}-${r.l}${r.t ? '-' + r.t : ''}`;
   const out = {};
   TEAMS.forEach(t => {
-    out[t.key] = { med: med[t.key], medianStr: str(med[t.key]), medianW: med[t.key].w, medianPct: pct(med[t.key]), ap: ap[t.key], allPlayStr: str(ap[t.key]), allPlayW: ap[t.key].w, allPlayPct: pct(ap[t.key]), highScore: hi[t.key] };
+    out[t.key] = { med: med[t.key], medianStr: str(med[t.key]), medianW: med[t.key].w, medianL: med[t.key].l, medianT: med[t.key].t, medianPct: pct(med[t.key]), ap: ap[t.key], allPlayStr: str(ap[t.key]), allPlayW: ap[t.key].w, allPlayL: ap[t.key].l, allPlayT: ap[t.key].t, allPlayPct: pct(ap[t.key]), highScore: hi[t.key] };
   });
   return out;
 }
@@ -484,14 +484,14 @@ function renderStandings(containerId){
         <th data-key="seasons">Seasons</th>
         <th data-key="champs">Titles</th>
         <th data-key="playoffApp">Playoffs</th>
-        <th data-key="record" class="grp-l wlt-cell">Record<span class="wlt wlt-head" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
+        <th data-key="record" class="grp-l wlt-cell">Record<span class="wlt wlt-head"><span data-sub="gamesW" title="Sort by wins">W</span><span data-sub="gamesL" title="Sort by losses">L</span><span data-sub="gamesT" title="Sort by ties">T</span></span></th>
         <th data-key="winPct">Win%</th>
         <th data-key="totalPF" class="grp-l">Total PF</th>
         <th data-key="gameAvgPF">Avg PF</th>
         <th data-key="diff">Pt Diff/G</th>
-        <th data-key="medianW" class="grp-l wlt-cell">Median Record<span class="wlt wlt-head" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
+        <th data-key="medianW" class="grp-l wlt-cell">Median Record<span class="wlt wlt-head"><span data-sub="medianW" title="Sort by wins">W</span><span data-sub="medianL" title="Sort by losses">L</span><span data-sub="medianT" title="Sort by ties">T</span></span></th>
         <th data-key="medianPct">Median Win%</th>
-        <th data-key="allPlayW" class="grp-l wlt-cell">All-Play Record<span class="wlt wlt-head wlt-wide" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
+        <th data-key="allPlayW" class="grp-l wlt-cell">All-Play Record<span class="wlt wlt-head wlt-wide"><span data-sub="allPlayW" title="Sort by wins">W</span><span data-sub="allPlayL" title="Sort by losses">L</span><span data-sub="allPlayT" title="Sort by ties">T</span></span></th>
         <th data-key="allPlayPct" class="grp-r">All-Play Win%</th>
         <th data-key="winStreak">Longest Win Streak</th>
         <th data-key="highScore">Best Gm</th>
@@ -565,12 +565,17 @@ function renderStandings(containerId){
     el.querySelectorAll('thead th').forEach(th => {
       const key = th.dataset.key;
       if(key === 'rank') return; // position column isn't sortable
-      th.addEventListener('click', () => {
-        if(sortKey === key){ sortDir = sortDir === 'asc' ? 'desc' : 'asc'; }
-        else { sortKey = key; sortDir = 'desc'; }
+      th.addEventListener('click', e => {
+        // W / L / T sub-headers sort by their own number
+        const sub = e.target.closest('[data-sub]');
+        const k = sub ? sub.dataset.sub : key;
+        if(sortKey === k){ sortDir = sortDir === 'asc' ? 'desc' : 'asc'; }
+        else { sortKey = k; sortDir = 'desc'; }
         draw();
       });
-      if(key === sortKey) th.classList.add(sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+      const activeSub = th.querySelector(`[data-sub="${sortKey}"]`);
+      if(activeSub) activeSub.classList.add(sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+      else if(key === sortKey) th.classList.add(sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
     });
   }
   draw();
