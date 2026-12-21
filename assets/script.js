@@ -390,6 +390,11 @@ function computeAllTimeMedianAllPlay(){
   return out;
 }
 
+// Record split into W / L / T sub-columns that stay inside one table column
+function wltHTML(w, l, t){
+  return `<span class="wlt" aria-label="${w} wins, ${l} losses, ${t || 0} ties"><span>${w}</span><span>${l}</span><span class="${t ? '' : 'wlt-zero'}">${t || 0}</span></span>`;
+}
+
 function standingsRowHTML(t, i){
   return `<tr>
     <td class="pos">${i+1}</td>
@@ -397,7 +402,7 @@ function standingsRowHTML(t, i){
     <td class="pos">${t.seasons} ${t.seasons === 1 ? 'yr' : 'yrs'}</td>
     <td>${t.champs > 0 ? `<span class="pill">${t.champs}★</span>` : '—'}</td>
     <td class="pos">${t.playoffApp}</td>
-    <td class="num grp-l">${t.gamesW}-${t.gamesL}${t.gamesT ? '-'+t.gamesT : ''}</td>
+    <td class="num grp-l wlt-cell">${wltHTML(t.gamesW, t.gamesL, t.gamesT)}</td>
     <td class="num">${fmtPct(t.winPct)}</td>
     <td class="num grp-l">${t.totalPF.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
     <td class="num">${t.gameAvgPF.toFixed(1)}</td>
@@ -479,7 +484,7 @@ function renderStandings(containerId){
         <th data-key="seasons">Seasons</th>
         <th data-key="champs">Titles</th>
         <th data-key="playoffApp">Playoffs</th>
-        <th data-key="record" class="grp-l">Record</th>
+        <th data-key="record" class="grp-l wlt-cell">Record<span class="wlt wlt-head" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
         <th data-key="winPct">Win%</th>
         <th data-key="totalPF" class="grp-l">Total PF</th>
         <th data-key="gameAvgPF">Avg PF</th>
@@ -508,7 +513,7 @@ function renderStandings(containerId){
       ? 'Owners with fewer than 10 regular-season games are listed last when sorting by Win%, averages or rates. Median Record: record against each week\'s league median score. All-Play Record: record if you played every team every week. Longest Win Streak counts consecutive regular-season wins across seasons.'
       : 'Playoff Win% and Championship Game Record cover playoff games only.';
 
-    const colDefs = [...theadHtml.matchAll(/<th data-key="([^"]+)"[^>]*>([^<]+)<\/th>/g)].map(m => ({ key: m[1], label: m[2] }));
+    const colDefs = [...theadHtml.matchAll(/<th data-key="([^"]+)"[^>]*>([^<]+)/g)].map(m => ({ key: m[1], label: m[2] }));
     const hiddenNow = hidden[mode].filter(k => colDefs.some(c => c.key === k));
     const pickerHtml = `<details class="col-picker"${pickerOpen ? ' open' : ''}>
       <summary>Columns${hiddenNow.length ? ` <span class="col-picker-count">${hiddenNow.length} hidden</span>` : ''}</summary>
