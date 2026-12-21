@@ -2428,3 +2428,35 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 #standings-table th .wlt-head > .sorted-asc::after{ content:" \25B2"; color: var(--blue-lt); font-size:0.55rem; }
 #standings-table th .wlt-head > .sorted-desc::after{ content:" \25BC"; color: var(--blue-lt); font-size:0.55rem; }
 #standings-table th .wlt-head > .sorted-asc, #standings-table th .wlt-head > .sorted-desc{ opacity: 1; font-weight: 700; }
+
+/* ---------- League ballot (poll.html) ---------- */
+.poll-preview{ max-width:75ch; margin-bottom:16px; padding:10px 14px; border:1px dashed var(--line); border-radius:var(--radius); font-size:0.85rem; color: var(--text-soft); }
+.poll-card{ background: var(--panel); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:20px 24px; margin-bottom:16px; max-width:75ch; }
+.poll-card:empty{ display:none; }
+.poll-card p{ margin:0 0 12px; }
+.poll-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color: var(--text-soft); }
+.poll-kicker{ font-weight:700; color: var(--red); }
+.poll-title{ font-family: var(--display); font-size:1.3rem; color: var(--navy); margin:6px 0 10px; }
+.poll-sub{ font-family: var(--display); font-size:1.05rem; color: var(--navy); margin:0 0 8px; }
+.poll-code label{ display:block; font-weight:600; margin-bottom:6px; }
+.poll-code-row{ display:flex; gap:8px; flex-wrap:wrap; }
+.poll-code-row input{ font: inherit; font-size:1.05rem; letter-spacing:0.08em; text-transform:uppercase; padding:8px 12px; border:1px solid var(--line); border-radius:var(--radius); background: var(--bg); color: var(--text); width:14ch; }
+.poll-btn{ font: inherit; font-weight:700; padding:8px 18px; border:0; border-radius:var(--radius); background: var(--ink); color:#fff; cursor:pointer; }
+.poll-btn:disabled{ opacity:0.45; cursor:default; }
+.poll-msg{ min-height:1.2em; margin:8px 0 0 !important; font-size:0.9rem; color: var(--text-soft); }
+.poll-ballot{ margin-top:18px; padding-top:18px; border-top:1px solid var(--line); }
+.poll-question{ font-weight:600; }
+.poll-choice{ display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin-bottom:8px; cursor:pointer; }
+.poll-choice:has(input:checked){ border-color: var(--blue); }
+.poll-choice input{ margin-top:4px; accent-color: var(--blue); }
+.poll-choice strong{ display:block; }
+.poll-choice small{ display:block; color: var(--text-soft); font-size:0.85rem; margin-top:2px; }
+.poll-ballot .poll-btn{ margin-top:8px; }
+.poll-fine{ font-size:0.8rem; color: var(--text-soft); margin-top:10px !important; }
+.poll-done{ font-weight:600; margin-top:12px !important; }
+.poll-turnout{ font-variant-numeric: tabular-nums; }
+.poll-bar{ margin-bottom:10px; }
+.poll-bar-label{ display:flex; justify-content:space-between; gap:12px; font-size:0.9rem; margin-bottom:4px; }
+.poll-bar-n{ color: var(--text-soft); font-variant-numeric: tabular-nums; white-space:nowrap; }
+.poll-bar-track{ height:8px; background: var(--line); border-radius:4px; overflow:hidden; }
+.poll-bar-fill{ height:100%; background: var(--blue); }

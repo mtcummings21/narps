@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>League Ballot | League of NARPS</title>
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="League of NARPS">
+<meta property="og:type" content="website">
+<meta property="og:title" content="League Ballot | League of NARPS">
+<meta property="og:description" content="League of NARPS fantasy football: champions, standings, rivalries and records since 2011.">
+<meta property="og:image" content="https://leagueofnarps.com/assets/logo.png">
+<meta property="og:image:alt" content="League of NARPS logo">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="League of NARPS" class="brand-logo"><small>EST. 2011</small></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main"></nav>
+  </div>
+</header>
+
+<section style="padding-top:48px;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">League Ballot</h2>
+      <span class="section-sub">One member, one secret vote</span>
+    </div>
+    <div id="poll-container"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">League of NARPS, est. 2011 in Huntington, WV</div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/script.js"></script>
+<script src="assets/poll.js"></script>
+<script>renderPoll('poll-container');</script>
+</body>
+</html>
