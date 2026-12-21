@@ -385,14 +385,14 @@ function computeAllTimeMedianAllPlay(){
   const str = r => `${r.w}-${r.l}${r.t ? '-' + r.t : ''}`;
   const out = {};
   TEAMS.forEach(t => {
-    out[t.key] = { medianStr: str(med[t.key]), medianW: med[t.key].w, medianPct: pct(med[t.key]), allPlayStr: str(ap[t.key]), allPlayW: ap[t.key].w, allPlayPct: pct(ap[t.key]), highScore: hi[t.key] };
+    out[t.key] = { med: med[t.key], medianStr: str(med[t.key]), medianW: med[t.key].w, medianPct: pct(med[t.key]), ap: ap[t.key], allPlayStr: str(ap[t.key]), allPlayW: ap[t.key].w, allPlayPct: pct(ap[t.key]), highScore: hi[t.key] };
   });
   return out;
 }
 
 // Record split into W / L / T sub-columns that stay inside one table column
-function wltHTML(w, l, t){
-  return `<span class="wlt" aria-label="${w} wins, ${l} losses, ${t || 0} ties"><span>${w}</span><span>${l}</span><span class="${t ? '' : 'wlt-zero'}">${t || 0}</span></span>`;
+function wltHTML(w, l, t, wide){
+  return `<span class="wlt${wide ? ' wlt-wide' : ''}" aria-label="${w} wins, ${l} losses, ${t || 0} ties"><span>${w}</span><span>${l}</span><span class="${t ? '' : 'wlt-zero'}">${t || 0}</span></span>`;
 }
 
 function standingsRowHTML(t, i){
@@ -407,9 +407,9 @@ function standingsRowHTML(t, i){
     <td class="num grp-l">${t.totalPF.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
     <td class="num">${t.gameAvgPF.toFixed(1)}</td>
     <td>${t.diff > 0 ? '+' : ''}${t.diff.toFixed(1)}</td>
-    <td class="num grp-l">${t.medianStr}</td>
+    <td class="num grp-l wlt-cell">${wltHTML(t.med.w, t.med.l, t.med.t)}</td>
     <td class="num">${fmtPct(t.medianPct)}</td>
-    <td class="num grp-l">${t.allPlayStr}</td>
+    <td class="num grp-l wlt-cell">${wltHTML(t.ap.w, t.ap.l, t.ap.t, true)}</td>
     <td class="num grp-r">${fmtPct(t.allPlayPct)}</td>
     <td class="pos">${t.winStreak}</td>
     <td>${t.highScore.toFixed(1)}</td>
@@ -489,9 +489,9 @@ function renderStandings(containerId){
         <th data-key="totalPF" class="grp-l">Total PF</th>
         <th data-key="gameAvgPF">Avg PF</th>
         <th data-key="diff">Pt Diff/G</th>
-        <th data-key="medianW" class="grp-l">Median Record</th>
+        <th data-key="medianW" class="grp-l wlt-cell">Median Record<span class="wlt wlt-head" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
         <th data-key="medianPct">Median Win%</th>
-        <th data-key="allPlayW" class="grp-l">All-Play Record</th>
+        <th data-key="allPlayW" class="grp-l wlt-cell">All-Play Record<span class="wlt wlt-head wlt-wide" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
         <th data-key="allPlayPct" class="grp-r">All-Play Win%</th>
         <th data-key="winStreak">Longest Win Streak</th>
         <th data-key="highScore">Best Gm</th>
