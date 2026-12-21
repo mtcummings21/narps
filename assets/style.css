@@ -2413,3 +2413,13 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
 /* Tables: neutral striping instead of blue and red tints */
 tbody tr:nth-child(even){ background: rgba(11,36,71,0.03); }
 tbody tr:hover{ background: rgba(11,36,71,0.06); }
+
+/* All-time standings: W / L / T sub-columns inside the Record column */
+#standings-table .wlt-cell{ text-align:center; }
+#standings-table .wlt{ display:inline-grid; grid-template-columns: repeat(3, 2.6em); font-variant-numeric: tabular-nums; }
+#standings-table .wlt > span{ text-align:center; }
+#standings-table .wlt > span + span{ border-left: 1px solid var(--line); }
+#standings-table .wlt-zero{ color: var(--text-soft); opacity: .6; }
+#standings-table th .wlt-head{ display:grid; margin: 4px auto 0; width: max-content; font-size: 0.68rem; opacity: .8; }
+#standings-table th .wlt-head > span + span{ border-left-color: rgba(255,255,255,0.22); }
+#standings-table .wlt-wide{ grid-template-columns: repeat(3, 3.4em); }

@@ -385,9 +385,14 @@ function computeAllTimeMedianAllPlay(){
   const str = r => `${r.w}-${r.l}${r.t ? '-' + r.t : ''}`;
   const out = {};
   TEAMS.forEach(t => {
-    out[t.key] = { medianStr: str(med[t.key]), medianW: med[t.key].w, medianPct: pct(med[t.key]), allPlayStr: str(ap[t.key]), allPlayW: ap[t.key].w, allPlayPct: pct(ap[t.key]), highScore: hi[t.key] };
+    out[t.key] = { med: med[t.key], medianStr: str(med[t.key]), medianW: med[t.key].w, medianPct: pct(med[t.key]), ap: ap[t.key], allPlayStr: str(ap[t.key]), allPlayW: ap[t.key].w, allPlayPct: pct(ap[t.key]), highScore: hi[t.key] };
   });
   return out;
+}
+
+// Record split into W / L / T sub-columns that stay inside one table column
+function wltHTML(w, l, t, wide){
+  return `<span class="wlt${wide ? ' wlt-wide' : ''}" aria-label="${w} wins, ${l} losses, ${t || 0} ties"><span>${w}</span><span>${l}</span><span class="${t ? '' : 'wlt-zero'}">${t || 0}</span></span>`;
 }
 
 function standingsRowHTML(t, i){
@@ -397,14 +402,14 @@ function standingsRowHTML(t, i){
     <td class="pos">${t.seasons} ${t.seasons === 1 ? 'yr' : 'yrs'}</td>
     <td>${t.champs > 0 ? `<span class="pill">${t.champs}★</span>` : '—'}</td>
     <td class="pos">${t.playoffApp}</td>
-    <td class="num grp-l">${t.gamesW}-${t.gamesL}${t.gamesT ? '-'+t.gamesT : ''}</td>
+    <td class="num grp-l wlt-cell">${wltHTML(t.gamesW, t.gamesL, t.gamesT)}</td>
     <td class="num">${fmtPct(t.winPct)}</td>
     <td class="num grp-l">${t.totalPF.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
     <td class="num">${t.gameAvgPF.toFixed(1)}</td>
     <td>${t.diff > 0 ? '+' : ''}${t.diff.toFixed(1)}</td>
-    <td class="num grp-l">${t.medianStr}</td>
+    <td class="num grp-l wlt-cell">${wltHTML(t.med.w, t.med.l, t.med.t)}</td>
     <td class="num">${fmtPct(t.medianPct)}</td>
-    <td class="num grp-l">${t.allPlayStr}</td>
+    <td class="num grp-l wlt-cell">${wltHTML(t.ap.w, t.ap.l, t.ap.t, true)}</td>
     <td class="num grp-r">${fmtPct(t.allPlayPct)}</td>
     <td class="pos">${t.winStreak}</td>
     <td>${t.highScore.toFixed(1)}</td>
@@ -479,14 +484,14 @@ function renderStandings(containerId){
         <th data-key="seasons">Seasons</th>
         <th data-key="champs">Titles</th>
         <th data-key="playoffApp">Playoffs</th>
-        <th data-key="record" class="grp-l">Record</th>
+        <th data-key="record" class="grp-l wlt-cell">Record<span class="wlt wlt-head" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
         <th data-key="winPct">Win%</th>
         <th data-key="totalPF" class="grp-l">Total PF</th>
         <th data-key="gameAvgPF">Avg PF</th>
         <th data-key="diff">Pt Diff/G</th>
-        <th data-key="medianW" class="grp-l">Median Record</th>
+        <th data-key="medianW" class="grp-l wlt-cell">Median Record<span class="wlt wlt-head" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
         <th data-key="medianPct">Median Win%</th>
-        <th data-key="allPlayW" class="grp-l">All-Play Record</th>
+        <th data-key="allPlayW" class="grp-l wlt-cell">All-Play Record<span class="wlt wlt-head wlt-wide" aria-hidden="true"><span>W</span><span>L</span><span>T</span></span></th>
         <th data-key="allPlayPct" class="grp-r">All-Play Win%</th>
         <th data-key="winStreak">Longest Win Streak</th>
         <th data-key="highScore">Best Gm</th>
@@ -508,7 +513,7 @@ function renderStandings(containerId){
       ? 'Owners with fewer than 10 regular-season games are listed last when sorting by Win%, averages or rates. Median Record: record against each week\'s league median score. All-Play Record: record if you played every team every week. Longest Win Streak counts consecutive regular-season wins across seasons.'
       : 'Playoff Win% and Championship Game Record cover playoff games only.';
 
-    const colDefs = [...theadHtml.matchAll(/<th data-key="([^"]+)"[^>]*>([^<]+)<\/th>/g)].map(m => ({ key: m[1], label: m[2] }));
+    const colDefs = [...theadHtml.matchAll(/<th data-key="([^"]+)"[^>]*>([^<]+)/g)].map(m => ({ key: m[1], label: m[2] }));
     const hiddenNow = hidden[mode].filter(k => colDefs.some(c => c.key === k));
     const pickerHtml = `<details class="col-picker"${pickerOpen ? ' open' : ''}>
       <summary>Columns${hiddenNow.length ? ` <span class="col-picker-count">${hiddenNow.length} hidden</span>` : ''}</summary>
