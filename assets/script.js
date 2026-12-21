@@ -427,7 +427,7 @@ function playoffRowHTML(t, i){
     <td>${fmtPct(t.playoffWinPct)}</td>
     <td>${t.playoffPF.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
     <td class="pos">${t.champGameApp}</td>
-    <td>${t.champGameW}-${t.champGameL}</td>
+    <td class="wlt-cell">${wltHTML(t.champGameW, t.champGameL, 0)}</td>
   </tr>`;
 }
 
@@ -470,7 +470,7 @@ function renderStandings(containerId){
     const isRegular = mode === 'regular';
     const sourceList = isRegular
       ? TEAMS.map(t => ({ ...t, winStreak: streaks[t.key] || 0, ...medAp[t.key] }))
-      : TEAMS.map(t => ({ ...t, playoffT: t.playoffT || 0, playoffPF: computeAllTimeRecords().playoffPoints[t.key] || 0 }));
+      : TEAMS.map(t => ({ ...t, playoffT: t.playoffT || 0, champGameT: 0, playoffPF: computeAllTimeRecords().playoffPoints[t.key] || 0 }));
     const data = sortData(sourceList, sortKey, sortDir);
 
     const tabsHtml = `<div class="standings-tabs">
@@ -505,7 +505,7 @@ function renderStandings(containerId){
         <th data-key="playoffWinPct">Playoff Win%</th>
         <th data-key="playoffPF">Total Playoff PF</th>
         <th data-key="champGameApp">Champ. Gm Apps</th>
-        <th data-key="champGameW">Champ. Gm Record</th>
+        <th data-key="champGameW" class="wlt-cell">Champ. Gm Record<span class="wlt wlt-head"><span data-sub="champGameW" title="Sort by wins">W</span><span data-sub="champGameL" title="Sort by losses">L</span><span data-sub="champGameT" title="Sort by ties">T</span></span></th>
       </tr>`;
 
     const rowFn = isRegular ? standingsRowHTML : playoffRowHTML;
