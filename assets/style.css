@@ -1198,6 +1198,7 @@ td.pos{ color: var(--text-soft); }
   margin-bottom: 6px;
 }
 .award-card p{ margin:0; color: var(--text-soft); font-size: 0.91rem; }
+.award-card p.playoff-rounds{ margin-top:6px; font-size:0.82rem; }
 .award-card .rank-line{
   font-family: var(--body);
   font-size: 0.76rem;
