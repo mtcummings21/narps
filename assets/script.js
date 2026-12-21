@@ -426,6 +426,8 @@ function playoffRowHTML(t, i){
     <td class="wlt-cell">${wltHTML(t.playoffW, t.playoffL, t.playoffT || 0)}</td>
     <td>${fmtPct(t.playoffWinPct)}</td>
     <td>${t.playoffPF.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
+    <td class="wlt-cell">${wltHTML(t.firstRoundW, t.firstRoundL, t.firstRoundT)}</td>
+    <td class="wlt-cell">${wltHTML(t.semiW, t.semiL, t.semiT)}</td>
     <td class="pos">${t.champGameApp}</td>
     <td class="wlt-cell">${wltHTML(t.champGameW, t.champGameL, 0)}</td>
   </tr>`;
@@ -504,6 +506,8 @@ function renderStandings(containerId){
         <th data-key="playoffW" class="wlt-cell">Playoff Record<span class="wlt wlt-head"><span data-sub="playoffW" title="Sort by wins">W</span><span data-sub="playoffL" title="Sort by losses">L</span><span data-sub="playoffT" title="Sort by ties">T</span></span></th>
         <th data-key="playoffWinPct">Playoff Win%</th>
         <th data-key="playoffPF">Total Playoff PF</th>
+        <th data-key="firstRoundW" class="wlt-cell">First Rd Record<span class="wlt wlt-head"><span data-sub="firstRoundW" title="Sort by wins">W</span><span data-sub="firstRoundL" title="Sort by losses">L</span><span data-sub="firstRoundT" title="Sort by ties">T</span></span></th>
+        <th data-key="semiW" class="wlt-cell">Semifinal Record<span class="wlt wlt-head"><span data-sub="semiW" title="Sort by wins">W</span><span data-sub="semiL" title="Sort by losses">L</span><span data-sub="semiT" title="Sort by ties">T</span></span></th>
         <th data-key="champGameApp">Champ. Gm Apps</th>
         <th data-key="champGameW" class="wlt-cell">Champ. Gm Record<span class="wlt wlt-head"><span data-sub="champGameW" title="Sort by wins">W</span><span data-sub="champGameL" title="Sort by losses">L</span><span data-sub="champGameT" title="Sort by ties">T</span></span></th>
       </tr>`;
@@ -511,7 +515,7 @@ function renderStandings(containerId){
     const rowFn = isRegular ? standingsRowHTML : playoffRowHTML;
     const footnote = isRegular
       ? 'Owners with fewer than 10 regular-season games are listed last when sorting by Win%, averages or rates. Median Record: record against each week\'s league median score. All-Play Record: record if you played every team every week. Longest Win Streak counts consecutive regular-season wins across seasons.'
-      : 'Playoff Win% and Championship Game Record cover playoff games only.';
+      : 'Playoff Win% and Championship Game Record cover playoff games only. First Rd Record covers Round 1 of the 6-team bracket (2012 on; top-2 seeds have byes). Semifinal Record covers the round before the title game (Round 2, or Round 1 in the 4-team 2011 bracket).';
 
     const colDefs = [...theadHtml.matchAll(/<th data-key="([^"]+)"[^>]*>([^<]+)/g)].map(m => ({ key: m[1], label: m[2] }));
     const hiddenNow = hidden[mode].filter(k => colDefs.some(c => c.key === k));
@@ -1953,7 +1957,7 @@ function renderTeamDetail(containerId){
     <div class="award-card"><div class="medal">Career Record</div><div class="headline-stat">${t.gamesW}-${t.gamesL}${t.gamesT ? '-'+t.gamesT : ''}</div><p>${fmtPct(t.winPct)} win rate across ${t.seasons} seasons</p></div>
     <div class="award-card"><div class="medal">Championships</div><div class="headline-stat">${t.champs}</div><p>${titles.length ? titles.map(x=>x.year).join(', ') : (key === 'Geiger' ? 'None' : 'None yet')}</p></div>
     <div class="award-card"><div class="medal">Top 3 Finishes</div><div class="headline-stat">${top3Count}</div>${top3Badges}</div>
-    <div class="award-card"><div class="medal">Playoff Record</div><div class="headline-stat">${t.playoffW}-${t.playoffL}</div><p>${fmtPct(t.playoffWinPct)} playoff win rate, ${t.playoffApp} appearances</p></div>
+    <div class="award-card"><div class="medal">Playoff Record</div><div class="headline-stat">${t.playoffW}-${t.playoffL}</div><p>${fmtPct(t.playoffWinPct)} playoff win rate, ${t.playoffApp} appearances</p>${t.playoffApp ? `<p class="playoff-rounds">First round ${t.firstRoundW}-${t.firstRoundL}${t.firstRoundT ? '-' + t.firstRoundT : ''} · Semifinals ${t.semiW}-${t.semiL}${t.semiT ? '-' + t.semiT : ''} · Title game ${t.champGameW}-${t.champGameL}</p>` : ''}</div>
     <div class="award-card"><div class="medal">Scoring</div><div class="headline-stat">${t.gameAvgPF.toFixed(1)}</div><p>pts/gm career average (${(() => { const d = t.diff.toFixed(1); return d === '-0.0' ? '0.0' : (t.diff > 0 ? '+' + d : d); })()} diff/gm)</p></div>
     <div class="award-card"><div class="medal">Scoring Titles</div><div class="headline-stat">${scoringTitleYears.length}</div><p>${scoringTitleYears.length ? scoringTitleYears.join(', ') : 'Never led the league in points scored'}</p></div>
     ${mostDraftedCard}
@@ -3546,12 +3550,17 @@ function finalPlacements(s){
 // so they update automatically when a new season's playoffs are added to data.js.
 // A bye is any team listed in a round's `byes`; a championship game is any game in a
 // round whose label contains "Championship" (the 3rd-place round is excluded).
+// First round = Round 1 in seasons with byes (6-team brackets, 2012 on); semifinal = the
+// round before the title game (Round 2 then, Round 1 in the 4-team 2011 bracket).
+// Unplayed games (both scores 0) are skipped.
 function applyDerivedPlayoffStats(){
   if(typeof TEAMS === 'undefined' || typeof SEASONS === 'undefined') return;
   const keyByLast = {};
   TEAMS.forEach(t => {
     keyByLast[lastNameOf(t.owner)] = t.key;
     t.byes = 0; t.champGameApp = 0; t.champGameW = 0; t.champGameL = 0;
+    t.firstRoundW = 0; t.firstRoundL = 0; t.firstRoundT = 0;
+    t.semiW = 0; t.semiL = 0; t.semiT = 0;
   });
   const byKey = {};
   TEAMS.forEach(t => { byKey[t.key] = t; });
@@ -3559,7 +3568,20 @@ function applyDerivedPlayoffStats(){
   Object.values(SEASONS).forEach(s => {
     const ownerByTeam = {};
     (s.standings || []).forEach(r => { ownerByTeam[normTeam(r.team)] = r.owner; });
-    Object.entries(s.playoffs || {}).forEach(([roundKey, round]) => {
+    const p = s.playoffs || {};
+    const hasFirstRound = !!(p.round1 && (p.round1.byes || []).length);
+    const tallyRound = (round, prefix) => ((round && round.games) || []).forEach(g => {
+      if(!g.awayScore && !g.homeScore) return;
+      const away = byKey[keyByLast[lastNameOf(g.awayMgr)]];
+      const home = byKey[keyByLast[lastNameOf(g.homeMgr)]];
+      if(g.awayScore === g.homeScore){ [away, home].forEach(t => { if(t) t[prefix + 'T']++; }); return; }
+      const [w, l] = g.awayScore > g.homeScore ? [away, home] : [home, away];
+      if(w) w[prefix + 'W']++;
+      if(l) l[prefix + 'L']++;
+    });
+    if(hasFirstRound) tallyRound(p.round1, 'firstRound');
+    tallyRound(hasFirstRound ? p.round2 : p.round1, 'semi');
+    Object.entries(p).forEach(([roundKey, round]) => {
       (round.byes || []).forEach(b => {
         const t = byKey[keyByLast[lastNameOf(ownerByTeam[normTeam(b.team)])]];
         if(t) t.byes++;
