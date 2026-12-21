@@ -12,8 +12,8 @@
 create extension if not exists pgcrypto;
 
 create table if not exists polls (
-  id               text primary key,          -- e.g. 'seed6-tiebreaker-2026'
-  choices          text[] not null,           -- allowed choice ids, must match assets/poll.js
+  id               text primary key,          -- e.g. 'ff-2027'
+  questions        jsonb not null,            -- {"<question id>": ["<choice id>", ...]}, must match assets/poll.js
   is_open          boolean not null default false,
   results_visible  boolean not null default false  -- totals hidden until the Commish flips this
 );
@@ -25,10 +25,11 @@ create table if not exists ballot_codes (
   primary key (poll_id, code_hash)
 );
 
--- No id sequence, no timestamp, no code: just the poll and the choice.
+-- No id sequence, no timestamp, no code: just the poll, the question and the choice.
 create table if not exists votes (
-  poll_id  text not null references polls(id) on delete cascade,
-  choice   text not null
+  poll_id   text not null references polls(id) on delete cascade,
+  question  text not null,
+  choice    text not null
 );
 
 alter table polls        enable row level security;
@@ -54,15 +55,25 @@ begin
   return json_build_object('status', case when r.used then 'used' else 'unused' end, 'open', p.is_open);
 end $$;
 
--- Casts one vote. Returns 'ok', 'invalid', 'used', 'closed' or 'bad_choice'.
-create or replace function cast_vote(p_poll text, p_code text, p_choice text)
+-- Casts one ballot: p_answers is {"<question id>": "<choice id>", ...} and must answer every
+-- question. Returns 'ok', 'invalid', 'used', 'closed' or 'bad_choice'.
+create or replace function cast_vote(p_poll text, p_code text, p_answers jsonb)
 returns text language plpgsql security definer set search_path = public as $$
-declare p polls; n int;
+declare p polls; n int; q text;
 begin
   select * into p from polls where id = p_poll;
   if not found then return 'invalid'; end if;
   if not p.is_open then return 'closed'; end if;
-  if not (p_choice = any(p.choices)) then return 'bad_choice'; end if;
+  if jsonb_typeof(p_answers) is distinct from 'object' then return 'bad_choice'; end if;
+  if (select count(*) from jsonb_object_keys(p_answers)) <> (select count(*) from jsonb_object_keys(p.questions)) then
+    return 'bad_choice';
+  end if;
+  for q in select jsonb_object_keys(p.questions) loop
+    if jsonb_typeof(p_answers -> q) is distinct from 'string'
+       or not ((p.questions -> q) ? (p_answers ->> q)) then
+      return 'bad_choice';
+    end if;
+  end loop;
 
   update ballot_codes set used = true
    where poll_id = p_poll and code_hash = _code_hash(p_code) and used = false;
@@ -72,7 +83,8 @@ begin
       then return 'used'; else return 'invalid'; end if;
   end if;
 
-  insert into votes (poll_id, choice) values (p_poll, p_choice);
+  insert into votes (poll_id, question, choice)
+    select p_poll, key, value from jsonb_each_text(p_answers);
   return 'ok';
 end $$;
 
@@ -89,23 +101,26 @@ begin
     'voted', (select count(*) from ballot_codes where poll_id = p_poll and used),
     'eligible', (select count(*) from ballot_codes where poll_id = p_poll),
     'totals', case when p.results_visible then
-        (select coalesce(json_object_agg(choice, n), '{}'::json)
-           from (select choice, count(*) n from votes where poll_id = p_poll group by choice) t)
+        (select coalesce(json_object_agg(question, counts), '{}'::json) from (
+           select question, json_object_agg(choice, n) counts
+             from (select question, choice, count(*) n from votes where poll_id = p_poll group by question, choice) c
+            group by question) t)
       else null end
   );
 end $$;
 
 revoke all on function _code_hash(text) from public, anon, authenticated;
-grant execute on function check_code(text, text), cast_vote(text, text, text), poll_results(text) to anon;
+grant execute on function check_code(text, text), cast_vote(text, text, jsonb), poll_results(text) to anon;
 
--- ---------- First poll: No. 6 seed tiebreaker ----------
-insert into polls (id, choices, is_open, results_visible) values (
-  'seed6-tiebreaker-2026',
-  array['eo-2026-01', 'all-play', 'points-against', 'recent-form', 'consistency', 'lineup', 'coin-flip'],
+-- ---------- First ballot: 2027 Fantasy Football ----------
+insert into polls (id, questions, is_open, results_visible) values (
+  'ff-2027',
+  '{"seed6": ["winpct-h2h-high", "allplay-median"],
+    "playoff": ["high-scorer", "seed", "h2h-high", "allplay-median"]}',
   false, false
-) on conflict (id) do update set choices = excluded.choices;
+) on conflict (id) do update set questions = excluded.questions;
 
--- Codes: run `node poll/make-codes.js seed6-tiebreaker-2026` and paste the INSERT it prints here.
--- Open the poll:     update polls set is_open = true  where id = 'seed6-tiebreaker-2026';
--- Close it:          update polls set is_open = false where id = 'seed6-tiebreaker-2026';
--- Reveal totals:     update polls set results_visible = true where id = 'seed6-tiebreaker-2026';
+-- Codes: run `node poll/make-codes.js ff-2027` and paste the INSERT it prints here.
+-- Open the ballot:   update polls set is_open = true  where id = 'ff-2027';
+-- Close it:          update polls set is_open = false where id = 'ff-2027';
+-- Reveal totals:     update polls set results_visible = true where id = 'ff-2027';

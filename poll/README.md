@@ -20,15 +20,15 @@ poll.html is not in the site nav and is marked noindex.
 
 1. Create a free project at supabase.com.
 2. In its SQL editor, run `poll/schema.sql`.
-3. Run `node poll/make-codes.js seed6-tiebreaker-2026` locally. Paste the `insert` it prints into
+3. Run `node poll/make-codes.js ff-2027` locally. Paste the `insert` it prints into
    the SQL editor and run it. Keep the list of codes private (don't commit it).
 4. In Project Settings > API, copy the project URL and the `anon` public key into `POLL_BACKEND`
    in `assets/poll.js`.
-5. Open voting: `update polls set is_open = true where id = 'seed6-tiebreaker-2026';`
+5. Open voting: `update polls set is_open = true where id = 'ff-2027';`
 6. Send each member their own link: `https://leagueofnarps.com/poll.html#code=XXXX-XXXX`.
-7. When voting ends: `update polls set is_open = false, results_visible = true where id = 'seed6-tiebreaker-2026';`
+7. When voting ends: `update polls set is_open = false, results_visible = true where id = 'ff-2027';`
 
 ## Adding another poll
 
-Add an entry to `LEAGUE_POLLS` in `assets/poll.js`, insert a matching row into `polls` (same choice
+Add an entry to `LEAGUE_POLLS` in `assets/poll.js`, insert a matching row into `polls` (same question and choice
 ids), make new codes for it, and link to `poll.html#poll=<id>&code=XXXX-XXXX`.

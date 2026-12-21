@@ -2449,8 +2449,6 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 .poll-choice{ display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:var(--radius); margin-bottom:8px; cursor:pointer; }
 .poll-choice:has(input:checked){ border-color: var(--blue); }
 .poll-choice input{ margin-top:4px; accent-color: var(--blue); }
-.poll-choice strong{ display:block; }
-.poll-choice small{ display:block; color: var(--text-soft); font-size:0.85rem; margin-top:2px; }
 .poll-ballot .poll-btn{ margin-top:8px; }
 .poll-fine{ font-size:0.8rem; color: var(--text-soft); margin-top:10px !important; }
 .poll-done{ font-weight:600; margin-top:12px !important; }
@@ -2460,3 +2458,6 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 .poll-bar-n{ color: var(--text-soft); font-variant-numeric: tabular-nums; white-space:nowrap; }
 .poll-bar-track{ height:8px; background: var(--line); border-radius:4px; overflow:hidden; }
 .poll-bar-fill{ height:100%; background: var(--blue); }
+.poll-q{ border:0; padding:0; margin:0 0 18px; }
+.poll-q .poll-question{ padding:0; margin-bottom:10px; }
+.poll-req{ color: var(--red); }
