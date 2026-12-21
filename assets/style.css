@@ -2423,3 +2423,8 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 #standings-table th .wlt-head{ display:grid; margin: 4px auto 0; width: max-content; font-size: 0.68rem; opacity: .8; }
 #standings-table th .wlt-head > span + span{ border-left-color: rgba(255,255,255,0.22); }
 #standings-table .wlt-wide{ grid-template-columns: repeat(3, 3.4em); }
+#standings-table th .wlt-head > [data-sub]{ cursor:pointer; padding: 2px 0; }
+#standings-table th .wlt-head > [data-sub]:hover{ text-decoration: underline; opacity: 1; }
+#standings-table th .wlt-head > .sorted-asc::after{ content:" \25B2"; color: var(--blue-lt); font-size:0.55rem; }
+#standings-table th .wlt-head > .sorted-desc::after{ content:" \25BC"; color: var(--blue-lt); font-size:0.55rem; }
+#standings-table th .wlt-head > .sorted-asc, #standings-table th .wlt-head > .sorted-desc{ opacity: 1; font-weight: 700; }
