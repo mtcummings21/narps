@@ -14,8 +14,8 @@ const TEAMS = [
     "winPct": 0.5502,
     "playoffApp": 12,
     "playoffW": 17,
-    "playoffL": 9,
-    "playoffWinPct": 0.6538,
+    "playoffL": 10,
+    "playoffWinPct": 0.6296,
     "totalPF": 21245.5,
     "totalPA": 20243.3,
     "seasonAvgPF": 1327.84,
@@ -143,9 +143,9 @@ const TEAMS = [
     "gamesT": 1,
     "winPct": 0.5048,
     "playoffApp": 10,
-    "playoffW": 5,
+    "playoffW": 6,
     "playoffL": 10,
-    "playoffWinPct": 0.3333,
+    "playoffWinPct": 0.375,
     "totalPF": 20973.8,
     "totalPA": 20488.5,
     "seasonAvgPF": 1310.86,
@@ -231,9 +231,9 @@ const TEAMS = [
     "gamesT": 0,
     "winPct": 0.4767,
     "playoffApp": 5,
-    "playoffW": 4,
+    "playoffW": 5,
     "playoffL": 5,
-    "playoffWinPct": 0.4444,
+    "playoffWinPct": 0.5,
     "totalPF": 16929.9,
     "totalPA": 16976.4,
     "seasonAvgPF": 1302.3,
@@ -264,8 +264,8 @@ const TEAMS = [
     "winPct": 0.5102,
     "playoffApp": 8,
     "playoffW": 5,
-    "playoffL": 8,
-    "playoffWinPct": 0.3846,
+    "playoffL": 9,
+    "playoffWinPct": 0.3571,
     "totalPF": 19072.3,
     "totalPA": 19040.6,
     "seasonAvgPF": 1271.49,
@@ -13329,16 +13329,16 @@ const SEASONS = {
           {
             "away": "Lincoln Legends",
             "awayMgr": "Tyler Cummings",
-            "awayScore": 0,
-            "homeScore": 0,
+            "awayScore": 116.6,
+            "homeScore": 86.3,
             "homeMgr": "Joe Prino",
             "home": "Prino's Powerhouse"
           },
           {
             "away": "Free Agents",
             "awayMgr": "Z Hickman",
-            "awayScore": 0,
-            "homeScore": 0,
+            "awayScore": 107.3,
+            "homeScore": 142.2,
             "homeMgr": "Aaron Burns",
             "home": "Fantasy Football Team"
           }
@@ -13351,6 +13351,27 @@ const SEASONS = {
           {
             "team": "The Deplorables",
             "pts": 0
+          }
+        ]
+      },
+      "round2": {
+        "label": "Round 2 (Week 16)",
+        "games": [
+          {
+            "away": "Lincoln Legends",
+            "awayMgr": "Tyler Cummings",
+            "awayScore": 0,
+            "homeScore": 0,
+            "homeMgr": "Sonny Wright",
+            "home": "George's Gangstas"
+          },
+          {
+            "away": "Fantasy Football Team",
+            "awayMgr": "Aaron Burns",
+            "awayScore": 0,
+            "homeScore": 0,
+            "homeMgr": "Zach Sizemore",
+            "home": "The Deplorables"
           }
         ]
       }
@@ -14162,14 +14183,13 @@ const PAID_STATUS = {
 // Homepage "Top Headlines" widget — general NFL news, unrelated to league
 // history. Update this list periodically to keep it current.
 const NFL_HEADLINES = [
-  { title: "Luke Rapp's ACLiens drop a season-high 161.8 on Seth Thacker's Kareem Pie, 161.8-78.6, behind Jaxon Smith-Njigba (38.6), Jameson Williams (28.5) and Chris Olave (24.1); a week after scoring 62.7, Rapp takes the week's top score and $25", url: "season.html?year=2026&week=14#schedule" },
-  { title: "Chuba Hubbard's 38.5 carries Tyler Cummings' Lincoln Legends past Joe Prino 116.0-97.3, and Lincoln Legends take the 6th seed on points at 6-8, 13.6 ahead of Joe Garton's Route 2 Ravers", url: "season.html?year=2026&week=14#schedule" },
-  { title: "Josh Allen (35.1), Raheim Sanders (22.7) and Drake London (22.6) power Zach Sizemore's Deplorables past Aaron Burns 148.4-111.8 to lock up the No. 2 seed and a first-round bye; Sizemore's 1,555.3 points lead the league", url: "season.html?year=2026&week=14#schedule" },
-  { title: "Walid Salameh's Stallions stun the No. 1 seed 72.9-58.6, snapping Sonny Wright's seven-game win streak and Salameh's own seven-game skid; Wright left Anthony Richardson Sr.'s 26.5 on his bench while Trevor Lawrence scored 7.2", url: "season.html?year=2026&week=14#schedule" },
-  { title: "Tony Pollard (22.3) and Travis Kelce (19.5) lift Z Hickman's Free Agents past Joe Garton's Ravers 123.3-88.9, ending Garton's playoff hopes; Hickman takes the 5th seed, just 1.5 points behind Burns for 4th", url: "season.html?year=2026&week=14#schedule" },
-  { title: "Travis West's Business as Usual beat Tyler Clay's Money Badgers 70.0-54.4, the lowest score of the season, as Clay started Joe Milton III (1.8) over Sam Darnold (29.2)", url: "season.html?year=2026&week=14#schedule" },
-  { title: "Playoffs set: No. 6 Lincoln Legends at No. 3 Prino's Powerhouse and No. 5 Free Agents at No. 4 Fantasy Football Team in Round 1 (Week 15); George's Gangstas and The Deplorables have byes. Kareem Pie miss out at 8-6, last of four 8-6 teams on points", url: "season.html?year=2026#playoffs" },
-  { title: "Bench mob: Seth Thacker sits Bryce Young's 28.1 for Joe Burrow (14.6); Aaron Burns benches Jordan Love (29.2) for Cam Ward (21.5); Tyler Cummings wins anyway with Tre Tucker (17.2) and Bo Nix (17.0) on the bench", url: "season.html?year=2026&week=14#schedule" }
+  { title: "Tyler Cummings' No. 6 Lincoln Legends knock out Joe Prino's No. 3 Powerhouse 116.6-86.3 behind Dak Prescott (28.0), Chuba Hubbard (24.5) and Ja'Marr Chase (22.6), their second win over Prino in two weeks", url: "season.html?year=2026#playoffs" },
+  { title: "Aaron Burns' Fantasy Football Team put all eight starters in double figures and roll past Z Hickman's Free Agents 142.2-107.3, led by Jordan Love (27.3), DJ Moore (26.3) and Sean Tucker (21.3)", url: "season.html?year=2026#playoffs" },
+  { title: "Round 2 is set (Week 16): No. 6 Lincoln Legends at No. 1 George's Gangstas and No. 4 Fantasy Football Team at No. 2 The Deplorables, with both top seeds back from their byes", url: "season.html?year=2026#playoffs" },
+  { title: "Burns and Zach Sizemore meet in a rematch of the 2025 championship game, which Sizemore won 142.5-93.1; Sizemore has also won both meetings this season, 131.3-98.2 in Week 3 and 148.4-111.8 in Week 14", url: "season.html?year=2026#playoffs" },
+  { title: "Cummings gets a first playoff win outside a third-place game since 2014, and a first over Prino in three playoff meetings; next is Sonny Wright, who won their Week 9 game 99.5-88.8", url: "season.html?year=2026#playoffs" },
+  { title: "Tetairoa McMillan's 31.6, the top score of the round, goes to waste for Hickman as Patrick Mahomes manages 6.3; Jordan Addison's 20.1 stayed on the bench", url: "season.html?year=2026#playoffs" },
+  { title: "Prino's season ends with Jacory Croskey-Merritt (1.4), Carnell Tate (3.6) and Jaylen Warren (3.9) all under four points, while Jayden Daniels (13.7), Antonio Williams (12.6) and Kyren Williams (12.4) sat", url: "season.html?year=2026#playoffs" }
 ];
 
 const SURVIVOR = {

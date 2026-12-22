@@ -15141,6 +15141,364 @@ const BOXSCORES = {
           }
         ]
       }
+    ],
+    "round1": [
+      {
+        "away": [
+          {
+            "slot": "QB",
+            "pos": "QB",
+            "player": "Dak Prescott",
+            "pts": 28
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Zach Charbonnet",
+            "pts": 7.2
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "D'Andre Swift",
+            "pts": 14.5
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Ja'Marr Chase",
+            "pts": 22.6
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "George Pickens",
+            "pts": 11.5
+          },
+          {
+            "slot": "TE",
+            "pos": "TE",
+            "player": "Dalton Kincaid",
+            "pts": 1.1
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Chuba Hubbard",
+            "pts": 24.5
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Dylan Sampson",
+            "pts": 7.2
+          }
+        ],
+        "home": [
+          {
+            "slot": "QB",
+            "pos": "QB",
+            "player": "Brock Purdy",
+            "pts": 22.5
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Jaylen Warren",
+            "pts": 3.9
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Jacory Croskey-Merritt",
+            "pts": 1.4
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Tee Higgins",
+            "pts": 18.6
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Carnell Tate",
+            "pts": 3.6
+          },
+          {
+            "slot": "TE",
+            "pos": "TE",
+            "player": "Brock Bowers",
+            "pts": 15.5
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Jonah Coleman",
+            "pts": 16.2
+          },
+          {
+            "slot": "FLEX",
+            "pos": "WR",
+            "player": "KC Concepcion",
+            "pts": 4.6
+          }
+        ],
+        "awayBench": [
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Samaje Perine",
+            "pts": 2.6
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Konata Mumpfield",
+            "pts": 13.9
+          },
+          {
+            "slot": "BE",
+            "pos": "QB",
+            "player": "Bo Nix",
+            "pts": 21
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Xavier Hutchinson",
+            "pts": 4.4
+          },
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Kaytron Allen",
+            "pts": 0.7
+          },
+          {
+            "slot": "IR",
+            "pos": "QB",
+            "player": "Lamar Jackson",
+            "pts": 0
+          }
+        ],
+        "homeBench": [
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Kyren Williams",
+            "pts": 12.4
+          },
+          {
+            "slot": "BE",
+            "pos": "QB",
+            "player": "Jayden Daniels",
+            "pts": 13.7
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Caleb Douglas",
+            "pts": 3.1
+          },
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Josh Williams",
+            "pts": 6.2
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Antonio Williams",
+            "pts": 12.6
+          },
+          {
+            "slot": "IR",
+            "pos": "RB",
+            "player": "Isiah Pacheco",
+            "pts": 0
+          }
+        ]
+      },
+      {
+        "away": [
+          {
+            "slot": "QB",
+            "pos": "QB",
+            "player": "Patrick Mahomes",
+            "pts": 6.3
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Derrick Henry",
+            "pts": 11.9
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Tony Pollard",
+            "pts": 16.8
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Tetairoa McMillan",
+            "pts": 31.6
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Zay Flowers",
+            "pts": 7.4
+          },
+          {
+            "slot": "TE",
+            "pos": "TE",
+            "player": "Travis Kelce",
+            "pts": 8.7
+          },
+          {
+            "slot": "FLEX",
+            "pos": "TE",
+            "player": "Harold Fannin Jr.",
+            "pts": 14.9
+          },
+          {
+            "slot": "FLEX",
+            "pos": "WR",
+            "player": "DK Metcalf",
+            "pts": 9.7
+          }
+        ],
+        "home": [
+          {
+            "slot": "QB",
+            "pos": "QB",
+            "player": "Jordan Love",
+            "pts": 27.3
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "James Cook III",
+            "pts": 11.5
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Travis Etienne Jr.",
+            "pts": 12.9
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Justin Jefferson",
+            "pts": 15.4
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "DJ Moore",
+            "pts": 26.3
+          },
+          {
+            "slot": "TE",
+            "pos": "TE",
+            "player": "George Kittle",
+            "pts": 11.8
+          },
+          {
+            "slot": "FLEX",
+            "pos": "WR",
+            "player": "Garrett Wilson",
+            "pts": 15.7
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Sean Tucker",
+            "pts": 21.3
+          }
+        ],
+        "awayBench": [
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Jordan Addison",
+            "pts": 20.1
+          },
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Kaelon Black",
+            "pts": 9.1
+          },
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Ollie Gordon II",
+            "pts": 0
+          },
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Jaylen Wright",
+            "pts": 3.6
+          },
+          {
+            "slot": "BE",
+            "pos": "QB",
+            "player": "Baker Mayfield",
+            "pts": 3.8
+          },
+          {
+            "slot": "IR",
+            "pos": "QB",
+            "player": "Drake Maye",
+            "pts": 0
+          }
+        ],
+        "homeBench": [
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Jonathon Brooks",
+            "pts": 4.5
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Stefon Diggs",
+            "pts": 9.9
+          },
+          {
+            "slot": "BE",
+            "pos": "TE",
+            "player": "T.J. Hockenson",
+            "pts": 12.2
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Germie Bernard",
+            "pts": 7.6
+          },
+          {
+            "slot": "BE",
+            "pos": "QB",
+            "player": "Cam Ward",
+            "pts": 18.6
+          },
+          {
+            "slot": "IR",
+            "pos": "RB",
+            "player": "Kenny Gainwell",
+            "pts": 0
+          }
+        ]
+      }
     ]
   },
   "2025": {
