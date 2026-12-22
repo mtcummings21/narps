@@ -2981,7 +2981,7 @@ const SEASONS = {
       "owner": "Tyler Cummings"
     },
     "third": {
-      "team": "The Arabian Stallions",
+      "team": "Arabian Stallions",
       "owner": "Walid Salameh"
     },
     "standings": [
@@ -2994,7 +2994,7 @@ const SEASONS = {
         "pct": 0.9
       },
       {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 7,
         "l": 3,
@@ -3106,7 +3106,7 @@ const SEASONS = {
           "awayScore": 124.1,
           "homeScore": 64.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Winning Is My Forte",
@@ -3159,7 +3159,7 @@ const SEASONS = {
           "home": "Winning Is My Forte"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 102.3,
           "homeScore": 58.1,
@@ -3185,7 +3185,7 @@ const SEASONS = {
       ],
       "Week 3": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 100.2,
           "homeScore": 95.2,
@@ -3280,7 +3280,7 @@ const SEASONS = {
           "awayScore": 84.3,
           "homeScore": 121.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 5": [
@@ -3325,7 +3325,7 @@ const SEASONS = {
           "home": "Free Agents"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 108,
           "homeScore": 90.1,
@@ -3348,7 +3348,7 @@ const SEASONS = {
           "awayScore": 74,
           "homeScore": 78.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -3385,7 +3385,7 @@ const SEASONS = {
       ],
       "Week 7": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 73.1,
           "homeScore": 81.3,
@@ -3448,7 +3448,7 @@ const SEASONS = {
           "awayScore": 114.5,
           "homeScore": 130.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -3530,7 +3530,7 @@ const SEASONS = {
           "awayScore": 120.4,
           "homeScore": 96.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 10": [
@@ -3575,7 +3575,7 @@ const SEASONS = {
           "home": "Business as Usual"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 154.2,
           "homeScore": 136.5,
@@ -3611,7 +3611,7 @@ const SEASONS = {
             "pts": 164.7
           },
           {
-            "team": "The Arabian Stallions",
+            "team": "Arabian Stallions",
             "pts": 159.5
           }
         ]
@@ -3633,7 +3633,7 @@ const SEASONS = {
             "awayScore": 282.3,
             "homeScore": 208.3,
             "homeMgr": "Walid Salameh",
-            "home": "The Arabian Stallions"
+            "home": "Arabian Stallions"
           }
         ]
       },
@@ -3659,7 +3659,7 @@ const SEASONS = {
             "awayScore": 130.6,
             "homeScore": 204.4,
             "homeMgr": "Walid Salameh",
-            "home": "The Arabian Stallions"
+            "home": "Arabian Stallions"
           }
         ]
       }
@@ -3721,7 +3721,7 @@ const SEASONS = {
         "pct": 0.538
       },
       {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 6,
         "l": 7,
@@ -3793,7 +3793,7 @@ const SEASONS = {
           "awayScore": 79,
           "homeScore": 118.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Money Badgers",
@@ -3846,7 +3846,7 @@ const SEASONS = {
           "home": "Money Badgers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 52.6,
           "homeScore": 92.6,
@@ -3909,7 +3909,7 @@ const SEASONS = {
           "awayScore": 168.7,
           "homeScore": 154.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Free Agents",
@@ -3962,7 +3962,7 @@ const SEASONS = {
           "home": "Free Agents"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 63,
           "homeScore": 80,
@@ -4025,7 +4025,7 @@ const SEASONS = {
           "awayScore": 48.8,
           "homeScore": 113.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 6": [
@@ -4075,7 +4075,7 @@ const SEASONS = {
           "awayScore": 103.5,
           "homeScore": 85.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 7": [
@@ -4112,7 +4112,7 @@ const SEASONS = {
           "home": "Prino's Powerhouse"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 129.2,
           "homeScore": 127.4,
@@ -4159,7 +4159,7 @@ const SEASONS = {
           "awayScore": 73.3,
           "homeScore": 122.2,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Prino's Powerhouse",
@@ -4196,7 +4196,7 @@ const SEASONS = {
           "home": "Business as Usual"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 155.6,
           "homeScore": 77.6,
@@ -4243,7 +4243,7 @@ const SEASONS = {
           "awayScore": 109.9,
           "homeScore": 74.5,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Business as Usual",
@@ -4285,7 +4285,7 @@ const SEASONS = {
           "awayScore": 82.4,
           "homeScore": 97.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "That's a Baaaaaaad Man",
@@ -4338,7 +4338,7 @@ const SEASONS = {
           "home": "When's Fantasy Baseball?"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 59.2,
           "homeScore": 78,
@@ -4401,7 +4401,7 @@ const SEASONS = {
           "awayScore": 86.2,
           "homeScore": 85.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -4442,7 +4442,7 @@ const SEASONS = {
             "home": "George's Gangstas"
           },
           {
-            "away": "The Arabian Stallions",
+            "away": "Arabian Stallions",
             "awayMgr": "Walid Salameh",
             "awayScore": 72.1,
             "homeScore": 75.1,
@@ -4521,7 +4521,7 @@ const SEASONS = {
       "owner": "Zachary Sizemore"
     },
     "third": {
-      "team": "The Arabian Stallions",
+      "team": "Arabian Stallions",
       "owner": "Walid Salameh"
     },
     "standings": [
@@ -4542,7 +4542,7 @@ const SEASONS = {
         "pct": 0.615
       },
       {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 8,
         "l": 5,
@@ -4638,7 +4638,7 @@ const SEASONS = {
           "awayScore": 134.5,
           "homeScore": 121.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Money Badgers",
@@ -4691,7 +4691,7 @@ const SEASONS = {
           "home": "Money Badgers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 82.3,
           "homeScore": 83.3,
@@ -4754,7 +4754,7 @@ const SEASONS = {
           "awayScore": 64.2,
           "homeScore": 85.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Free Agents",
@@ -4807,7 +4807,7 @@ const SEASONS = {
           "home": "Free Agents"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 87,
           "homeScore": 93,
@@ -4870,7 +4870,7 @@ const SEASONS = {
           "awayScore": 101.6,
           "homeScore": 104.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 6": [
@@ -4920,7 +4920,7 @@ const SEASONS = {
           "awayScore": 95.6,
           "homeScore": 73.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 7": [
@@ -4957,7 +4957,7 @@ const SEASONS = {
           "home": "Prino's Powerhouse"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 108.6,
           "homeScore": 90.5,
@@ -5004,7 +5004,7 @@ const SEASONS = {
           "awayScore": 83.4,
           "homeScore": 108.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Prino's Powerhouse",
@@ -5041,7 +5041,7 @@ const SEASONS = {
           "home": "Business as Usual"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 87.1,
           "homeScore": 103.3,
@@ -5088,7 +5088,7 @@ const SEASONS = {
           "awayScore": 86.1,
           "homeScore": 133.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Business as Usual",
@@ -5130,7 +5130,7 @@ const SEASONS = {
           "awayScore": 75.4,
           "homeScore": 128.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "That's a Baaaaaaad Man",
@@ -5183,7 +5183,7 @@ const SEASONS = {
           "home": "King of the NARPS"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 110.7,
           "homeScore": 94,
@@ -5246,7 +5246,7 @@ const SEASONS = {
           "awayScore": 62.2,
           "homeScore": 98.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -5292,7 +5292,7 @@ const SEASONS = {
             "awayScore": 86.1,
             "homeScore": 126.5,
             "homeMgr": "Walid Salameh",
-            "home": "The Arabian Stallions"
+            "home": "Arabian Stallions"
           }
         ],
         "byes": [
@@ -5318,7 +5318,7 @@ const SEASONS = {
             "home": "ACLiens"
           },
           {
-            "away": "The Arabian Stallions",
+            "away": "Arabian Stallions",
             "awayMgr": "Walid Salameh",
             "awayScore": 95.4,
             "homeScore": 111.8,
@@ -5349,7 +5349,7 @@ const SEASONS = {
             "awayScore": 79.8,
             "homeScore": 126,
             "homeMgr": "Walid Salameh",
-            "home": "The Arabian Stallions"
+            "home": "Arabian Stallions"
           }
         ]
       }
@@ -5427,7 +5427,7 @@ const SEASONS = {
         "pct": 0.538
       },
       {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 6,
         "l": 7,
@@ -5507,7 +5507,7 @@ const SEASONS = {
           "awayScore": 60.7,
           "homeScore": 72,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -5552,7 +5552,7 @@ const SEASONS = {
           "home": "George's Gangstas"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 92,
           "homeScore": 109.4,
@@ -5607,7 +5607,7 @@ const SEASONS = {
           "awayScore": 99.5,
           "homeScore": 77.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -5660,7 +5660,7 @@ const SEASONS = {
           "home": "Money Badgers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 124.5,
           "homeScore": 89.2,
@@ -5699,7 +5699,7 @@ const SEASONS = {
           "awayScore": 94.5,
           "homeScore": 85.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Money Badgers",
@@ -5736,7 +5736,7 @@ const SEASONS = {
           "home": "Prino's Powerhouse"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 87.7,
           "homeScore": 92,
@@ -5791,7 +5791,7 @@ const SEASONS = {
           "awayScore": 63.4,
           "homeScore": 135.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Charles Town Colonels",
@@ -5852,7 +5852,7 @@ const SEASONS = {
           "home": "Eddie Lacy's Donut Factory"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 93.3,
           "homeScore": 125.7,
@@ -5902,7 +5902,7 @@ const SEASONS = {
           "home": "Free Agents"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 95.1,
           "homeScore": 109.2,
@@ -5920,7 +5920,7 @@ const SEASONS = {
       ],
       "Week 10": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 125.6,
           "homeScore": 71.7,
@@ -5999,7 +5999,7 @@ const SEASONS = {
           "awayScore": 113.9,
           "homeScore": 137.1,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Free Agents",
@@ -6052,7 +6052,7 @@ const SEASONS = {
           "home": "Money Badgers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 112.5,
           "homeScore": 118.6,
@@ -6107,7 +6107,7 @@ const SEASONS = {
           "awayScore": 61.4,
           "homeScore": 100.2,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -6304,7 +6304,7 @@ const SEASONS = {
         "pct": 0.385
       },
       {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 4,
         "l": 9,
@@ -6331,7 +6331,7 @@ const SEASONS = {
           "home": "Route 2 Ravers Reunited"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 106.6,
           "homeScore": 102.8,
@@ -6386,7 +6386,7 @@ const SEASONS = {
           "awayScore": 133,
           "homeScore": 121.2,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Money Badgers",
@@ -6415,7 +6415,7 @@ const SEASONS = {
       ],
       "Week 3": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 137.6,
           "homeScore": 138.3,
@@ -6494,7 +6494,7 @@ const SEASONS = {
           "awayScore": 102.2,
           "homeScore": 169.2,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Kareem Pie",
@@ -6547,7 +6547,7 @@ const SEASONS = {
           "home": "Money Badgers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 71.4,
           "homeScore": 91.5,
@@ -6602,7 +6602,7 @@ const SEASONS = {
           "awayScore": 124.5,
           "homeScore": 95.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Lincoln Legends",
@@ -6639,7 +6639,7 @@ const SEASONS = {
           "home": "The Deplorables"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 121.2,
           "homeScore": 140.9,
@@ -6702,7 +6702,7 @@ const SEASONS = {
           "awayScore": 122.1,
           "homeScore": 100.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -6755,7 +6755,7 @@ const SEASONS = {
           "home": "ACLiens"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 76.1,
           "homeScore": 106.6,
@@ -6797,7 +6797,7 @@ const SEASONS = {
           "home": "George's Gangstas"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 121.8,
           "homeScore": 111.9,
@@ -6828,7 +6828,7 @@ const SEASONS = {
           "awayScore": 141.6,
           "homeScore": 104.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -6886,7 +6886,7 @@ const SEASONS = {
           "awayScore": 124.2,
           "homeScore": 108.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -6939,7 +6939,7 @@ const SEASONS = {
           "home": "ACLiens"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 107.2,
           "homeScore": 86.5,
@@ -7109,7 +7109,7 @@ const SEASONS = {
         "pct": 0.538
       },
       {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 6,
         "l": 7,
@@ -7173,7 +7173,7 @@ const SEASONS = {
           "awayScore": 116.7,
           "homeScore": 126.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -7226,7 +7226,7 @@ const SEASONS = {
           "home": "Money Badgers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 134.3,
           "homeScore": 128.8,
@@ -7268,7 +7268,7 @@ const SEASONS = {
           "home": "Lincoln Legends"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 95.7,
           "homeScore": 95.1,
@@ -7339,7 +7339,7 @@ const SEASONS = {
           "awayScore": 92.8,
           "homeScore": 89.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Business as Usual",
@@ -7392,7 +7392,7 @@ const SEASONS = {
           "home": "Lincoln Legends"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 112.1,
           "homeScore": 131.5,
@@ -7423,7 +7423,7 @@ const SEASONS = {
           "awayScore": 102.4,
           "homeScore": 70.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Route 2 Ravers Reunited",
@@ -7500,7 +7500,7 @@ const SEASONS = {
           "home": "The Glue Factory"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 100.7,
           "homeScore": 95.1,
@@ -7539,7 +7539,7 @@ const SEASONS = {
           "awayScore": 112.9,
           "homeScore": 72.5,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -7584,7 +7584,7 @@ const SEASONS = {
           "home": "Kareem Pie"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 99.8,
           "homeScore": 114.3,
@@ -7623,7 +7623,7 @@ const SEASONS = {
           "awayScore": 114.3,
           "homeScore": 98.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "The Glue Factory",
@@ -7700,7 +7700,7 @@ const SEASONS = {
           "home": "The Glue Factory"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 89.9,
           "homeScore": 92.1,
@@ -7750,7 +7750,7 @@ const SEASONS = {
           "home": "Kareem Pie"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 77.5,
           "homeScore": 70.5,
@@ -7765,7 +7765,7 @@ const SEASONS = {
           "awayScore": 100.1,
           "homeScore": 115.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Route 2 Ravers Reunited",
@@ -7994,7 +7994,7 @@ const SEASONS = {
         "pct": 0.231
       },
       {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 2,
         "l": 11,
@@ -8013,7 +8013,7 @@ const SEASONS = {
           "home": "Money Badgers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 83.5,
           "homeScore": 114.8,
@@ -8055,7 +8055,7 @@ const SEASONS = {
       ],
       "Week 2": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 93.4,
           "homeScore": 112.5,
@@ -8126,7 +8126,7 @@ const SEASONS = {
           "awayScore": 118.1,
           "homeScore": 101.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "The Fantasy Football Team",
@@ -8168,7 +8168,7 @@ const SEASONS = {
           "awayScore": 112.4,
           "homeScore": 65.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -8221,7 +8221,7 @@ const SEASONS = {
           "home": "ACLiens"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 83.2,
           "homeScore": 59.9,
@@ -8276,7 +8276,7 @@ const SEASONS = {
           "awayScore": 108.3,
           "homeScore": 105.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Route 2 Ravers Reunited",
@@ -8345,7 +8345,7 @@ const SEASONS = {
           "home": "Free Agents"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 86.2,
           "homeScore": 60.7,
@@ -8384,7 +8384,7 @@ const SEASONS = {
           "awayScore": 123.3,
           "homeScore": 97.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Lincoln Legends",
@@ -8426,7 +8426,7 @@ const SEASONS = {
           "awayScore": 87,
           "homeScore": 78,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Kareem Pie",
@@ -8487,7 +8487,7 @@ const SEASONS = {
           "home": "The Fantasy Football Team"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 86.8,
           "homeScore": 91.2,
@@ -8521,7 +8521,7 @@ const SEASONS = {
           "home": "The Fantasy Football Team"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 89.1,
           "homeScore": 102.2,
@@ -8571,7 +8571,7 @@ const SEASONS = {
           "home": "ACLiens"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 107.9,
           "homeScore": 115.6,
@@ -8618,7 +8618,7 @@ const SEASONS = {
           "awayScore": 102.7,
           "homeScore": 77.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "The Deplorables",
@@ -8799,7 +8799,7 @@ const SEASONS = {
         "pct": 0.536
       },
       {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 7,
         "l": 7,
@@ -8855,7 +8855,7 @@ const SEASONS = {
           "awayScore": 121.2,
           "homeScore": 84.1,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Kareem Pie",
@@ -8932,7 +8932,7 @@ const SEASONS = {
           "home": "Prino's Powerhouse"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 138.9,
           "homeScore": 107.1,
@@ -8995,7 +8995,7 @@ const SEASONS = {
           "awayScore": 125.3,
           "homeScore": 130.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 4": [
@@ -9032,7 +9032,7 @@ const SEASONS = {
           "home": "Route 2 Ravers Reunited"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 84.5,
           "homeScore": 121.1,
@@ -9055,7 +9055,7 @@ const SEASONS = {
           "awayScore": 97.2,
           "homeScore": 117.2,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Route 2 Ravers Reunited",
@@ -9132,7 +9132,7 @@ const SEASONS = {
           "home": "ACLiens"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 82.3,
           "homeScore": 121.3,
@@ -9171,7 +9171,7 @@ const SEASONS = {
           "awayScore": 108.2,
           "homeScore": 115.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Money Badgers",
@@ -9240,7 +9240,7 @@ const SEASONS = {
           "home": "Route 2 Ravers Reunited"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 101,
           "homeScore": 81.7,
@@ -9263,7 +9263,7 @@ const SEASONS = {
           "awayScore": 105.7,
           "homeScore": 101.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Business as Usual",
@@ -9300,7 +9300,7 @@ const SEASONS = {
       ],
       "Week 10": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 81.9,
           "homeScore": 89.6,
@@ -9379,7 +9379,7 @@ const SEASONS = {
           "awayScore": 103.3,
           "homeScore": 95.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Route 2 Ravers Reunited",
@@ -9408,7 +9408,7 @@ const SEASONS = {
           "home": "Prino's Powerhouse"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 100.7,
           "homeScore": 96.9,
@@ -9471,7 +9471,7 @@ const SEASONS = {
           "awayScore": 105.6,
           "homeScore": 116.1,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Kareem Pie",
@@ -9500,7 +9500,7 @@ const SEASONS = {
       ],
       "Week 14": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 100.6,
           "homeScore": 107.3,
@@ -9633,7 +9633,7 @@ const SEASONS = {
   "2022": {
     "year": 2022,
     "champion": {
-      "team": "The Arabian Stallions",
+      "team": "Arabian Stallions",
       "owner": "Walid Salameh"
     },
     "second": {
@@ -9654,7 +9654,7 @@ const SEASONS = {
         "pct": 0.714
       },
     {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 9,
         "l": 5,
@@ -9745,7 +9745,7 @@ const SEASONS = {
     "schedule": {
       "Week 1": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 107.5,
           "homeScore": 119.3,
@@ -9800,7 +9800,7 @@ const SEASONS = {
           "awayScore": 67.1,
           "homeScore": 120.2,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "The Deplorables",
@@ -9845,7 +9845,7 @@ const SEASONS = {
       ],
       "Week 3": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 80.4,
           "homeScore": 100.3,
@@ -9900,7 +9900,7 @@ const SEASONS = {
           "awayScore": 84.1,
           "homeScore": 106.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Route 2 Ravers",
@@ -9945,7 +9945,7 @@ const SEASONS = {
       ],
       "Week 5": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 118.3,
           "homeScore": 86.1,
@@ -10000,7 +10000,7 @@ const SEASONS = {
           "awayScore": 107.4,
           "homeScore": 98.5,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Kareem Pie",
@@ -10045,7 +10045,7 @@ const SEASONS = {
       ],
       "Week 7": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 93.4,
           "homeScore": 93.7,
@@ -10100,7 +10100,7 @@ const SEASONS = {
           "awayScore": 84.9,
           "homeScore": 121.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -10145,7 +10145,7 @@ const SEASONS = {
       ],
       "Week 9": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 77.8,
           "homeScore": 82.4,
@@ -10200,7 +10200,7 @@ const SEASONS = {
           "awayScore": 85,
           "homeScore": 99.1,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -10245,7 +10245,7 @@ const SEASONS = {
       ],
       "Week 11": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 101.9,
           "homeScore": 97.4,
@@ -10300,7 +10300,7 @@ const SEASONS = {
           "awayScore": 106.9,
           "homeScore": 125.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Free Agents",
@@ -10345,7 +10345,7 @@ const SEASONS = {
       ],
       "Week 13": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 118.5,
           "homeScore": 93.1,
@@ -10400,7 +10400,7 @@ const SEASONS = {
           "awayScore": 100.1,
           "homeScore": 142.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Business as Usual",
@@ -10471,7 +10471,7 @@ const SEASONS = {
             "pts": 121.1
           },
           {
-            "team": "The Arabian Stallions",
+            "team": "Arabian Stallions",
             "pts": 116.6
           }
         ]
@@ -10493,7 +10493,7 @@ const SEASONS = {
             "awayScore": 85.1,
             "homeScore": 100.7,
             "homeMgr": "Walid Salameh",
-            "home": "The Arabian Stallions"
+            "home": "Arabian Stallions"
           }
         ]
       },
@@ -10506,7 +10506,7 @@ const SEASONS = {
             "awayScore": 51,
             "homeScore": 100.3,
             "homeMgr": "Walid Salameh",
-            "home": "The Arabian Stallions"
+            "home": "Arabian Stallions"
           }
         ]
       },
@@ -10621,7 +10621,7 @@ const SEASONS = {
         "pct": 0.357
       },
     {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 6,
         "l": 8,
@@ -10669,7 +10669,7 @@ const SEASONS = {
           "awayScore": 83.7,
           "homeScore": 74.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Route 2 Ravers",
@@ -10722,7 +10722,7 @@ const SEASONS = {
           "home": "Route 2 Ravers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 101.5,
           "homeScore": 104.8,
@@ -10785,7 +10785,7 @@ const SEASONS = {
           "awayScore": 87.4,
           "homeScore": 59,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 4": [
@@ -10835,7 +10835,7 @@ const SEASONS = {
           "awayScore": 65.2,
           "homeScore": 131.1,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 5": [
@@ -10872,7 +10872,7 @@ const SEASONS = {
           "home": "George's Gangstas"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 70.9,
           "homeScore": 117.4,
@@ -10919,7 +10919,7 @@ const SEASONS = {
           "awayScore": 67.2,
           "homeScore": 81.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -10956,7 +10956,7 @@ const SEASONS = {
           "home": "The Fantasy Football Team"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 119.3,
           "homeScore": 106.3,
@@ -11003,7 +11003,7 @@ const SEASONS = {
           "awayScore": 95.7,
           "homeScore": 78.7,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "The Fantasy Football Team",
@@ -11045,7 +11045,7 @@ const SEASONS = {
           "awayScore": 80.1,
           "homeScore": 122.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Kareem Pie",
@@ -11098,7 +11098,7 @@ const SEASONS = {
           "home": "Prino's Powerhouse"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 81,
           "homeScore": 103.1,
@@ -11161,7 +11161,7 @@ const SEASONS = {
           "awayScore": 118.4,
           "homeScore": 86.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Free Agents",
@@ -11214,7 +11214,7 @@ const SEASONS = {
           "home": "Free Agents"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 109.8,
           "homeScore": 78.1,
@@ -11277,7 +11277,7 @@ const SEASONS = {
           "awayScore": 68.6,
           "homeScore": 98.4,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Business as Usual",
@@ -11330,7 +11330,7 @@ const SEASONS = {
           "home": "Business as Usual"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 65.8,
           "homeScore": 130.3,
@@ -11468,7 +11468,7 @@ const SEASONS = {
         "pct": 0.571
       },
     {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 8,
         "l": 6,
@@ -11572,7 +11572,7 @@ const SEASONS = {
           "awayScore": 82.5,
           "homeScore": 95.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "The Fantasy Football Team",
@@ -11625,7 +11625,7 @@ const SEASONS = {
           "home": "The Fantasy Football Team"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 101,
           "homeScore": 78.7,
@@ -11675,7 +11675,7 @@ const SEASONS = {
           "home": "George's Gangstas"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 118.6,
           "homeScore": 71.6,
@@ -11722,7 +11722,7 @@ const SEASONS = {
           "awayScore": 79.5,
           "homeScore": 108.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -11759,7 +11759,7 @@ const SEASONS = {
           "home": "The Deplorables"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 73.2,
           "homeScore": 99.3,
@@ -11806,7 +11806,7 @@ const SEASONS = {
           "awayScore": 113.4,
           "homeScore": 81.6,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "The Deplorables",
@@ -11843,7 +11843,7 @@ const SEASONS = {
           "home": "Free Agents"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 110.4,
           "homeScore": 95.1,
@@ -11885,7 +11885,7 @@ const SEASONS = {
       ],
       "Week 8": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 101.6,
           "homeScore": 84.3,
@@ -11948,7 +11948,7 @@ const SEASONS = {
           "awayScore": 112.7,
           "homeScore": 99.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Lincoln Legends",
@@ -12001,7 +12001,7 @@ const SEASONS = {
           "home": "Lincoln Legends"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 61,
           "homeScore": 83.5,
@@ -12064,7 +12064,7 @@ const SEASONS = {
           "awayScore": 155.6,
           "homeScore": 100.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Business as Usual",
@@ -12117,7 +12117,7 @@ const SEASONS = {
           "home": "Business as Usual"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 95.9,
           "homeScore": 91.3,
@@ -12180,7 +12180,7 @@ const SEASONS = {
           "awayScore": 85.8,
           "homeScore": 67.1,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ],
       "Week 14": [
@@ -12230,7 +12230,7 @@ const SEASONS = {
           "awayScore": 75.6,
           "homeScore": 127,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         }
       ]
     },
@@ -12239,7 +12239,7 @@ const SEASONS = {
         "label": "Round 1 (Week 15)",
         "games": [
           {
-            "away": "The Arabian Stallions",
+            "away": "Arabian Stallions",
             "awayMgr": "Walid Salameh",
             "awayScore": 109,
             "homeScore": 119,
@@ -12403,7 +12403,7 @@ const SEASONS = {
         "pct": 0.5
       },
     {
-        "team": "The Arabian Stallions",
+        "team": "Arabian Stallions",
         "owner": "Walid Salameh",
         "w": 4,
         "l": 10,
@@ -12446,7 +12446,7 @@ const SEASONS = {
           "home": "Route 2 Ravers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 93.1,
           "homeScore": 105.4,
@@ -12493,7 +12493,7 @@ const SEASONS = {
           "awayScore": 86.5,
           "homeScore": 62.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Route 2 Ravers",
@@ -12535,7 +12535,7 @@ const SEASONS = {
           "awayScore": 111.3,
           "homeScore": 100,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Prino's Powerhouse",
@@ -12588,7 +12588,7 @@ const SEASONS = {
           "home": "Money Badgers"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 141,
           "homeScore": 82.3,
@@ -12651,7 +12651,7 @@ const SEASONS = {
           "awayScore": 111.2,
           "homeScore": 87.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "ACLiens",
@@ -12704,7 +12704,7 @@ const SEASONS = {
           "home": "ACLiens"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 71,
           "homeScore": 92.2,
@@ -12767,7 +12767,7 @@ const SEASONS = {
           "awayScore": 84.9,
           "homeScore": 86.3,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "Kareem Pie",
@@ -12820,7 +12820,7 @@ const SEASONS = {
           "home": "Kareem Pie"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 51.4,
           "homeScore": 101.1,
@@ -12870,7 +12870,7 @@ const SEASONS = {
           "home": "The Fantasy Football Team"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 86.9,
           "homeScore": 111.5,
@@ -12917,7 +12917,7 @@ const SEASONS = {
           "awayScore": 86.4,
           "homeScore": 102.9,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "The Fantasy Football Team",
@@ -12954,7 +12954,7 @@ const SEASONS = {
           "home": "George's Gangstas"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 81,
           "homeScore": 54.4,
@@ -13001,7 +13001,7 @@ const SEASONS = {
           "awayScore": 119,
           "homeScore": 105.8,
           "homeMgr": "Walid Salameh",
-          "home": "The Arabian Stallions"
+          "home": "Arabian Stallions"
         },
         {
           "away": "George's Gangstas",
@@ -13038,7 +13038,7 @@ const SEASONS = {
           "home": "Lincoln Legends"
         },
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 71.2,
           "homeScore": 92,
@@ -13080,7 +13080,7 @@ const SEASONS = {
       ],
       "Week 14": [
         {
-          "away": "The Arabian Stallions",
+          "away": "Arabian Stallions",
           "awayMgr": "Walid Salameh",
           "awayScore": 115.4,
           "homeScore": 120.8,
@@ -14157,7 +14157,6 @@ const TEAM_SHORT_NAMES = {
   "Lincoln Legends": "Legends",
   "Money Badgers": "Badgers",
   "Arabian Stallions": "Stallions",
-  "The Arabian Stallions": "Stallions",
   "Business as Usual": "BAU",
   "Free Agents": "Free Agents",
   "Kareem Pie": "Kareem Pie",
