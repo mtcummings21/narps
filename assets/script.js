@@ -1049,7 +1049,7 @@ function renderPlayoffBracket(s){
             ${p.thirdPlace ? `<div class="bk-third" style="grid-column:${c};"><div class="bk-third-head">3rd Place</div>${gameBox(p.thirdPlace.games[0], 'thirdPlace')}</div>` : ''}`;
   cols += 'minmax(0,1fr)';
 
-  const byes = p.round1.byes ? `<p class="muted bk-byes">Round 1 byes: ${p.round1.byes.map(b => `${b.team} (${b.pts} pts)`).join(', ')}</p>` : '';
+  const byes = p.round1.byes ? `<p class="muted bk-byes">Round 1 byes: ${p.round1.byes.map(b => b.team).join(', ')}</p>` : '';
   const anyBox = Object.values(p).some(r => (r.games || []).some(g => g.boxscore));
   return `<div class="bracket-wrap">
     <div class="bracket" style="grid-template-columns:${cols};">${cells}</div>
@@ -1428,7 +1428,7 @@ function renderSeasonDetail(containerId){
   const playoffRounds = ['round1','round2','round3','thirdPlace'].map(rk => {
     const r = (s.playoffs || {})[rk];
     if(!r) return '';
-    const byes = r.byes ? `<p class="muted" style="font-size:0.85rem;">Bye: ${r.byes.map(b=>b.pts ? `${b.team} (${b.pts} pts)` : b.team).join(', ')}</p>` : '';
+    const byes = r.byes ? `<p class="muted" style="font-size:0.85rem;">Bye: ${r.byes.map(b => b.team).join(', ')}</p>` : '';
     const body = r.games.some(g => g.boxscore)
       ? r.games.map(g => g.boxscore ? matchupCard(g) : `<div class="table-scroll"><table><tbody>${matchupRow(g)}</tbody></table></div>`).join('')
       : `<div class="table-scroll"><table>
