@@ -14183,13 +14183,13 @@ const PAID_STATUS = {
 // Homepage "Top Headlines" widget — general NFL news, unrelated to league
 // history. Update this list periodically to keep it current.
 const NFL_HEADLINES = [
-  { title: "Tyler Cummings' No. 6 Lincoln Legends knock out Joe Prino's No. 3 Powerhouse 116.6-86.3 behind Dak Prescott (28.0), Chuba Hubbard (24.5) and Ja'Marr Chase (22.6), their second win over Prino in two weeks", url: "season.html?year=2026#playoffs" },
-  { title: "Aaron Burns' Fantasy Football Team put all eight starters in double figures and roll past Z Hickman's Free Agents 142.2-107.3, led by Jordan Love (27.3), DJ Moore (26.3) and Sean Tucker (21.3)", url: "season.html?year=2026#playoffs" },
-  { title: "Round 2 is set (Week 16): No. 6 Lincoln Legends at No. 1 George's Gangstas and No. 4 Fantasy Football Team at No. 2 The Deplorables, with both top seeds back from their byes", url: "season.html?year=2026#playoffs" },
-  { title: "Burns and Zach Sizemore meet in a rematch of the 2025 championship game, which Sizemore won 142.5-93.1; Sizemore has also won both meetings this season, 131.3-98.2 in Week 3 and 148.4-111.8 in Week 14", url: "season.html?year=2026#playoffs" },
-  { title: "Cummings gets a first playoff win outside a third-place game since 2014, and a first over Prino in three playoff meetings; next is Sonny Wright, who won their Week 9 game 99.5-88.8", url: "season.html?year=2026#playoffs" },
-  { title: "Tetairoa McMillan's 31.6, the top score of the round, goes to waste for Hickman as Patrick Mahomes manages 6.3; Jordan Addison's 20.1 stayed on the bench", url: "season.html?year=2026#playoffs" },
-  { title: "Prino's season ends with Jacory Croskey-Merritt (1.4), Carnell Tate (3.6) and Jaylen Warren (3.9) all under four points, while Jayden Daniels (13.7), Antonio Williams (12.6) and Kyren Williams (12.4) sat", url: "season.html?year=2026#playoffs" }
+  { title: "No. 6 Lincoln Legends knock out No. 3 Prino's Powerhouse 116.6-86.3 behind Dak Prescott (28.0), Chuba Hubbard (24.5), and Ja'Marr Chase (22.6), their second win over Prino in two weeks.", url: "season.html?year=2026#playoffs" },
+  { title: "No. 4 Fantasy Football Team put all eight starters in double figures and roll past No. 5 Free Agents 142.2-107.3, led by Jordan Love (27.3), DJ Moore (26.3), and Sean Tucker (21.3).", url: "season.html?year=2026#playoffs" },
+  { title: "Round 2 is set (Week 16): No. 6 Lincoln Legends at No. 1 George's Gangstas and No. 4 Fantasy Football Team at No. 2 The Deplorables, with both top seeds back from their byes.", url: "season.html?year=2026#playoffs" },
+  { title: "Fantasy Football Team and The Deplorables meet in a rematch of the 2025 championship game, which The Deplorables won 142.5-93.1. The Deplorables also won both meetings this season, 131.3-98.2 in Week 3 and 148.4-111.8 in Week 14.", url: "season.html?year=2026#playoffs" },
+  { title: "Lincoln Legends get their first playoff win outside a third-place game since 2014, and their first over Prino's Powerhouse in three playoff meetings. Next up are George's Gangstas, who won their Week 9 game 99.5-88.8.", url: "season.html?year=2026#playoffs" },
+  { title: "Tetairoa McMillan's 31.6, the top score of the round, goes to waste for Free Agents as Patrick Mahomes manages 6.3 and Jordan Addison's 20.1 stays on the bench.", url: "season.html?year=2026#playoffs" },
+  { title: "Prino's Powerhouse go out with Jacory Croskey-Merritt (1.4), Carnell Tate (3.6), and Jaylen Warren (3.9) all under four points, while Jayden Daniels (13.7), Antonio Williams (12.6), and Kyren Williams (12.4) sat.", url: "season.html?year=2026#playoffs" }
 ];
 
 const SURVIVOR = {
