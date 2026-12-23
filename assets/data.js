@@ -1003,6 +1003,13 @@ const NEWSLETTERS = [
     "year": 2026,
     "title": "Legends Slide In, Playoffs Begin",
     "url": "newsletter-vol9-no12.html"
+  },
+  {
+    "vol": 9,
+    "no": 13,
+    "year": 2026,
+    "title": "One Step Closer",
+    "url": "newsletter-vol9-no13.html"
   }
 ];
 
