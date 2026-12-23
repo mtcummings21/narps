@@ -1008,7 +1008,7 @@ const NEWSLETTERS = [
     "vol": 9,
     "no": 13,
     "year": 2026,
-    "title": "One Step Closer",
+    "title": "Familiar Faces in Familiar Places",
     "url": "newsletter-vol9-no13.html"
   }
 ];
