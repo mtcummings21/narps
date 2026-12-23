@@ -73,6 +73,17 @@
   .nl-card p.nl-remaining{ font-family:var(--mono); font-size:0.8rem; color:var(--text-soft); margin:2px 0 8px; }
   .nl-figure{ margin:24px 0 8px; }
   .nl-figure figcaption{ margin-top:8px; font-size:0.85rem; line-height:1.45; color:var(--text-soft); }
+  .nl-results{ margin:32px 0 0; }
+  .nl-results-title{ font-family:var(--mono); font-size:0.75rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-soft); margin:0 0 8px; }
+  .nl-results-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .nl-result{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 18px; }
+  .nl-result-side{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:7px 0; color:var(--text-soft); }
+  .nl-result-side + .nl-result-side{ border-top:1px solid var(--line); }
+  .nl-result-side b{ font-family:var(--mono); font-weight:400; }
+  .nl-result-side small{ font-size:0.8rem; font-weight:400; color:var(--text-soft); margin-right:4px; }
+  .nl-result-side.is-winner, .nl-result-side.is-winner b{ font-weight:700; color:var(--navy); }
+  @media (max-width: 600px){ .nl-results-grid{ grid-template-columns:1fr; } }
+  .nl-results + .nl-toc{ margin-top:20px; }
 </style>
 </head>
 <body>
@@ -93,6 +104,20 @@
 </div>
 
 <section class="wrap" style="max-width:820px; margin:0 auto; padding:0 24px;">
+
+  <div class="nl-results">
+    <p class="nl-results-title">First Round Results</p>
+    <div class="nl-results-grid">
+      <div class="nl-result">
+        <div class="nl-result-side is-winner"><span><small>#6</small> Lincoln Legends</span><b>116.6</b></div>
+        <div class="nl-result-side"><span><small>#3</small> Prino’s Powerhouse</span><b>86.3</b></div>
+      </div>
+      <div class="nl-result">
+        <div class="nl-result-side is-winner"><span><small>#4</small> Fantasy Football Team</span><b>142.2</b></div>
+        <div class="nl-result-side"><span><small>#5</small> Free Agents</span><b>107.3</b></div>
+      </div>
+    </div>
+  </div>
 
   <nav class="nl-toc" aria-label="In this issue">
     <p class="nl-toc-title">In This Issue</p>
