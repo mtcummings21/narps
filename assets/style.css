@@ -1533,6 +1533,14 @@ td.pl-maxed{ color: var(--red); font-weight:700; }
 .pl-sched-score, .pl-sched-time{ align-self:start; min-height:22px; display:flex; align-items:center; justify-content:center; }
 .pl-sched-line{ align-items:flex-start; line-height:22px; }
 .pl-sched-line .pl-logo{ margin-top:1px; vertical-align:top; }
+/* Table position: beside the club name, or under it with the pick chips on phones. */
+.pl-sched .pl-opp-pos{ flex:none; font-size:0.82em; font-weight:400; color: var(--text-soft); }
+.pl-sched .pl-chips .pl-opp-pos, .pl-sched .pl-chips--pos-only{ display:none; }
+@media (max-width:640px){
+  .pl-sched-line .pl-opp-pos{ display:none; }
+  .pl-sched .pl-chips .pl-opp-pos{ display:inline; }
+  .pl-sched .pl-chips--pos-only{ display:inline-flex; }
+}
 .pl-name-short{ display:none; }
 @media (max-width: 560px){
   .pl-name-full{ display:none; }

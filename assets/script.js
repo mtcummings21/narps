@@ -2543,6 +2543,20 @@ function plStandingsAfter(s, week){
     .sort((a,b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.club.localeCompare(b.club));
 }
 
+// Returns (club, week) => "(4th)" tag: the club's league position going into that matchweek.
+// Weeks still to come use the latest table; empty before any results exist (Matchweek 1).
+function plPositionTagger(s){
+  const resultWeeks = Object.keys(s.results || {}).map(Number);
+  const cache = {};
+  const ord = n => n + (['th','st','nd','rd'][(n % 100 - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th');
+  return (club, w) => {
+    if(!resultWeeks.some(x => x < w)) return '';
+    if(!cache[w]) cache[w] = plStandingsAfter(s, w - 1).map(r => r.club);
+    const i = cache[w].indexOf(club);
+    return i < 0 ? '' : `<span class="pl-opp-pos">(${ord(i + 1)})</span>`;
+  };
+}
+
 // League Table tab: the actual Premier League standings.
 function renderPremierLeagueTablePage(containerId){
   const el = document.getElementById(containerId);
@@ -2695,6 +2709,8 @@ function renderPremierLeagueSchedule(containerId){
     now: p.picks.some(pk => pk.team === team && pk.week === w)
   })).filter(u => u.n > 0);
 
+  const posTag = plPositionTagger(s);
+
   function draw(){
     const games = s.fixtures[week].slice().sort((a,b) => Date.parse(a[0]) - Date.parse(b[0]));
     const results = (s.results && s.results[week]) || [];
@@ -2705,7 +2721,8 @@ function renderPremierLeagueSchedule(containerId){
     };
     const chips = team => {
       const u = usage(team, week);
-      return u.length ? `<span class="pl-chips">${u.map(x => plPickChip(x.name, x.n, { now: x.now, title: `${x.name} has picked ${team} ${x.n} of 2 times${x.now ? ' (picked this week)' : ''}` })).join('')}</span>` : '';
+      const pos = posTag(team, week); // phones show the position here, under the name
+      return u.length || pos ? `<span class="pl-chips${u.length ? '' : ' pl-chips--pos-only'}">${pos}${u.map(x => plPickChip(x.name, x.n, { now: x.now, title: `${x.name} has picked ${team} ${x.n} of 2 times${x.now ? ' (picked this week)' : ''}` })).join('')}</span>` : '';
     };
     let lastDay = '';
     const rows = games.map(([ko, h, a]) => {
@@ -2716,11 +2733,14 @@ function renderPremierLeagueSchedule(containerId){
       const r = scoreOf(h, a);
       const mid = r ? `<span class="pl-sched-score">${r[1]} – ${r[2]}</span>` : `<span class="pl-sched-time">${timeFmt.format(d)}</span>`;
       return `${head}<div class="pl-sched-row">
-          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}"><span class="pl-sched-name">${nameHtml(h)}</span>${plLogo(h, 20)}</a>${chips(h)}</span>
+          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plLogo(h, 20)}</a>${chips(h)}</span>
           ${mid}
-          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span></a>${chips(a)}</span>
+          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${chips(a)}</span>
         </div>`;
     }).join('');
+    const lastPlayed = Math.max(0, ...Object.keys(s.results || {}).map(Number));
+    const posNote = !lastPlayed || week === weeks[0] ? ''
+      : ` Places in parentheses are each club's ${week > lastPlayed + 1 ? 'current table position' : 'table position going into the matchweek'}.`;
     const opts = weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w} · ${range(w)}${w === current ? ' · Current' : ''}</option>`).join('');
     el.innerHTML = `
       <div class="pl-sched-nav">
@@ -2729,7 +2749,7 @@ function renderPremierLeagueSchedule(containerId){
         <button type="button" class="pl-sched-step" data-step="1" ${week === weeks[weeks.length - 1] ? 'disabled' : ''} aria-label="Next matchweek">&rarr;</button>
       </div>
       <div class="pl-sched">${rows}</div>
-      <p class="muted" style="font-size:0.8rem; margin-top:14px;">Times shown in your local time zone${tzName ? ` (${tzName})` : ''}. Kickoff times for later matchweeks are provisional and may move for TV.<br>${plPickChip('TC', 1, { now: true })} ${plPickChip('BD', 1, { now: true })} picked this week &nbsp; ${plPickChip('TC', 1)} ${plPickChip('BD', 1)} picked in another week &nbsp; ${plPickChip('', 2)} used up</p>`;
+      <p class="muted" style="font-size:0.8rem; margin-top:14px;">Times shown in your local time zone${tzName ? ` (${tzName})` : ''}. Kickoff times for later matchweeks are provisional and may move for TV.${posNote}<br>${plPickChip('TC', 1, { now: true })} ${plPickChip('BD', 1, { now: true })} picked this week &nbsp; ${plPickChip('TC', 1)} ${plPickChip('BD', 1)} picked in another week &nbsp; ${plPickChip('', 2)} used up</p>`;
     el.querySelector('#pl-week-select').addEventListener('change', e => go(parseInt(e.target.value, 10)));
     el.querySelectorAll('.pl-sched-step').forEach(b => b.addEventListener('click', () => go(week + parseInt(b.dataset.step, 10))));
   }
@@ -2765,16 +2785,8 @@ function renderPremierLeague(containerId){
 
   const maxWeek = Math.max(0, ...s.players.flatMap(p => p.picks.map(pk => pk.week)));
   const plKickFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
-  // League position going into that matchweek, for the picked club and its opponent (none before any results exist).
-  const resultWeeks = Object.keys(s.results || {}).map(Number);
-  const posCache = {};
-  const ord = n => n + (['th','st','nd','rd'][(n % 100 - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th');
-  const oppPos = (club, w) => {
-    if(!resultWeeks.some(x => x < w)) return '';
-    if(!posCache[w]) posCache[w] = plStandingsAfter(s, w - 1).map(r => r.club);
-    const i = posCache[w].indexOf(club);
-    return i < 0 ? '' : ` <span class="pl-opp-pos">(${ord(i + 1)})</span>`;
-  };
+  const posTag = plPositionTagger(s);
+  const oppPos = (club, w) => { const t = posTag(club, w); return t && ' ' + t; };
   // Week winner: the player whose pick earned the most points that week (ties: nobody).
   const weekWinner = {}, weeksWon = {};
   s.players.forEach(p => { weeksWon[p.name] = 0; });
