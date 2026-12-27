@@ -2019,15 +2019,15 @@ function renderTeamDetail(containerId){
       <td>${row.team}</td>
       <td>${row.w}-${row.l}${row.t ? '-'+row.t : ''}</td>
       <td>${row.pct.toFixed(3)}</td>
+      <td>${playoffRecord}</td>
       <td class="num">${pts(pf)}</td>
       <td class="num">${pts(pa)}</td>
-      <td>${playoffRecord}</td>
       <td class="name-cell">${finish}</td>
     </tr>`;
   }).join('');
 
   const seasonTable = years.length ? `<div class="table-scroll"><table>
-    <thead><tr><th>Year</th><th>Team</th><th>Record</th><th>Pct</th><th class="num">PF</th><th class="num">PA</th><th>Playoff Record</th><th>Finish</th></tr></thead>
+    <thead><tr><th>Year</th><th>Team</th><th>Record</th><th>Pct</th><th>Playoff Record</th><th class="num">PF</th><th class="num">PA</th><th>Finish</th></tr></thead>
     <tbody>${seasonRows}</tbody>
   </table></div>` : `<p class="muted">Detailed season-by-season data not added yet.</p>`;
 
