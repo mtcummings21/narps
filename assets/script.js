@@ -1998,6 +1998,21 @@ function renderTeamDetail(containerId){
       if(lastName(g.awayMgr) === lastName(t.owner)){ pf += g.awayScore; pa += g.homeScore; }
       else if(lastName(g.homeMgr) === lastName(t.owner)){ pf += g.homeScore; pa += g.awayScore; }
     }));
+    // Playoff record for the season, third-place game included. A dash means they missed the
+    // playoffs; 0-0 means they're in but haven't played yet (first-round bye).
+    let pw = 0, pl = 0, pt = 0, inPlayoffs = false;
+    Object.values(s.playoffs || {}).forEach(rd => {
+      if((rd.byes || []).some(b => b.team === row.team)) inPlayoffs = true;
+      (rd.games || []).forEach(g => {
+        const away = lastName(g.awayMgr) === lastName(t.owner);
+        if(!away && lastName(g.homeMgr) !== lastName(t.owner)) return;
+        inPlayoffs = true;
+        if(!(g.awayScore || g.homeScore)) return;
+        const d = away ? g.awayScore - g.homeScore : g.homeScore - g.awayScore;
+        if(d > 0) pw++; else if(d < 0) pl++; else pt++;
+      });
+    });
+    const playoffRecord = inPlayoffs ? `${pw}-${pl}${pt ? '-' + pt : ''}` : '–';
     const pts = v => seasonStarted ? v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–';
     return `<tr>
       <td class="pos"><a class="year-link" href="season.html?year=${y}">${y}</a></td>
@@ -2006,12 +2021,13 @@ function renderTeamDetail(containerId){
       <td>${row.pct.toFixed(3)}</td>
       <td class="num">${pts(pf)}</td>
       <td class="num">${pts(pa)}</td>
+      <td>${playoffRecord}</td>
       <td class="name-cell">${finish}</td>
     </tr>`;
   }).join('');
 
   const seasonTable = years.length ? `<div class="table-scroll"><table>
-    <thead><tr><th>Year</th><th>Team</th><th>Record</th><th>Pct</th><th class="num">PF</th><th class="num">PA</th><th>Finish</th></tr></thead>
+    <thead><tr><th>Year</th><th>Team</th><th>Record</th><th>Pct</th><th class="num">PF</th><th class="num">PA</th><th>Playoff Record</th><th>Finish</th></tr></thead>
     <tbody>${seasonRows}</tbody>
   </table></div>` : `<p class="muted">Detailed season-by-season data not added yet.</p>`;
 
