@@ -1931,10 +1931,39 @@ button.bk-game.bk-active{ border-color: var(--red); box-shadow: 0 0 0 1px var(--
 
 /* Season page: one team's schedule (team picker) */
 #team-sched-panel[hidden], .week-picker[hidden]{ display: none; }
-#team-sched-panel .team-sched-wk{ font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--text-soft); margin: 14px 0 6px; }
-#team-sched-panel .team-sched-game{
-  padding: 10px 12px; margin-bottom: 8px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius);
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; font-size: 12px;
+.ts-title{ font-family: var(--display); font-size: 1.5rem; font-weight: 800; color: var(--navy); margin: 18px 0 14px; }
+.ts-sub{ font-size: 1rem; font-weight: 600; color: var(--text); margin: 0 0 8px; }
+.team-sched th:hover{ background: var(--ink); cursor: default; }
+.team-sched > tbody > .ts-row > td{ padding: 10px 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.team-sched > tbody > .ts-row{ background: none; }
+.team-sched > tbody > .ts-alt{ background: rgba(11,36,71,0.03); }
+:root[data-theme="dark"] .team-sched > tbody > .ts-alt{ background: rgba(255,255,255,0.04); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .team-sched > tbody > .ts-alt{ background: rgba(255,255,255,0.04); } }
+.team-sched > tbody > .ts-row:hover{ background: rgba(111,160,255,0.10) !important; }
+.ts-soft{ color: var(--text-soft); }
+.ts-at{ display: inline-block; width: 1.9em; }
+.ts-opp{ font-weight: 600; }
+.ts-opp .ts-at{ font-weight: 400; }
+.ts-short{ display: none; }
+.ts-has-box{ cursor: pointer; }
+.ts-toggle{ font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.ts-toggle:hover .ts-score, .ts-toggle[aria-expanded="true"] .ts-score{ text-decoration: underline; }
+.ts-res{ display: inline-block; width: 1.7em; text-align: left; }
+.ts-res-w{ color: #1A7F47; }
+.ts-res-l{ color: var(--red); }
+:root[data-theme="dark"] .ts-res-w{ color: #3ccf85; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .ts-res-w{ color: #3ccf85; } }
+.team-sched .ts-row .player-link{ border-bottom-color: transparent; }
+.team-sched > tbody > .ts-box, .team-sched > tbody > .ts-box:hover{ background: none; }
+.team-sched > tbody > .ts-box > td{ padding: 12px; background: none !important; box-shadow: none !important; }
+/* Phones and small tablets: week, opponent, result and record fit the screen; the top scorers are in the box score */
+@media (max-width: 900px){
+  .team-sched .ts-hi{ display: none; }
+  .team-sched th, .team-sched > tbody > .ts-row > td{ padding-left: 8px; padding-right: 8px; }
+  .ts-full{ display: none; }
+  .ts-short{ display: inline; }
+  .ts-title{ font-size: 1.2rem; }
+  .team-sched > tbody > .ts-box > td{ padding: 8px 4px; }
 }
 
 /* Rules page: "Show older votes" */
