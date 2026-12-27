@@ -1679,10 +1679,8 @@ h1, h2, h3, .section-title, .hero h1, .memorial-name{ font-stretch: 78%; }
 }
 @media (max-width: 640px){
   .pl-table th:nth-child(n+3), .pl-table td:nth-child(n+3){ min-width:34px; padding-left:8px; padding-right:8px; }
-  /* No room to spare on phones: drop games played (P), goals for (GF) and goals against (GA) */
-  .pl-table th:nth-child(4), .pl-table td:nth-child(4),
-  .pl-table th:nth-child(8), .pl-table td:nth-child(8),
-  .pl-table th:nth-child(9), .pl-table td:nth-child(9){ display:none; }
+  /* No room to spare on phones: drop games played (P) */
+  .pl-table th:nth-child(4), .pl-table td:nth-child(4){ display:none; }
   /* Fill the screen width; the club column takes the slack */
   .table-scroll:has(.pl-table){ width:100%; }
   .pl-table{ width:100%; }
