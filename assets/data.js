@@ -17229,7 +17229,9 @@ const PREMIER_LEAGUE = {
         ["Ipswich Town", 0, 0, "Brentford"],
         ["Tottenham", 1, 0, "Bournemouth"],
         ["Hull City", 1, 1, "Liverpool"],
-        ["Newcastle United", 1, 2, "Manchester City"]
+        ["Newcastle United", 1, 2, "Manchester City"],
+        ["Coventry City", 1, 3, "Chelsea"],
+        ["Manchester United", 2, 0, "Nottingham Forest"]
       ]
     },
     players: [
