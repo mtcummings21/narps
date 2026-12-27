@@ -980,14 +980,16 @@ function attachBoxscores(){
   _boxscoresAttached = true;
 }
 
-// ---------- Playoff bracket (desktop) ----------
+// ---------- Playoff bracket (desktop; phones too from 2026 on) ----------
 // Columns for each round present (Round 1, Round 2, Championship), with connector
 // lines between them and the 3rd place game under the championship. Round 1 games
 // are reordered so each lines up with the Round 2 game its winner played in.
 // Clicking a game that has a box score shows it under the bracket.
-function renderPlayoffBracket(s){
-  const p = s.playoffs || {};
-  if(!p.round1 || !p.round3) return '';
+// Until round3 is in data.js, the championship and 3rd place games are drawn from the
+// Round 2 results, with TBD for any game that hasn't been played.
+function renderPlayoffBracket(s, year){
+  const p = { ...(s.playoffs || {}) };
+  if(!p.round1 || !(p.round2 || p.round3)) return '';
   const seedOf = (team, mgr) => {
     const i = (s.standings || []).findIndex(r => r.owner === mgr || r.team === team);
     return i >= 0 ? i + 1 : '';
@@ -1000,6 +1002,17 @@ function renderPlayoffBracket(s){
   };
 
   const r2 = p.round2 ? p.round2.games : null;
+  if(!p.round3){
+    const lastWeek = ((p.round2.label || '').match(/Week (\d+)\)/) || [])[1];
+    const when = lastWeek ? ` (Week ${Number(lastWeek) + 1})` : '';
+    const nextGame = pick => {
+      const [a, b] = [0, 1].map(i => (r2[i] && pick(r2[i])) || 'TBD');
+      return { away: a, home: b, awayScore: 0, homeScore: 0 };
+    };
+    const loserOf = g => { const w = winnerOf(g); return w && (w === g.away ? g.home : g.away); };
+    p.round3 = { label: `Championship${when}`, games: [nextGame(winnerOf)] };
+    p.thirdPlace = { label: `3rd Place${when}`, games: [nextGame(loserOf)] };
+  }
   let r1 = p.round1.games.slice();
   if(r2){
     r1 = r2.map(g2 => r1.find(g1 => [g2.away, g2.home].includes(winnerOf(g1)))).filter(Boolean);
@@ -1009,10 +1022,11 @@ function renderPlayoffBracket(s){
   const gameBox = (g, roundKey, extraCls = '') => {
     const idx = (p[roundKey].games || []).indexOf(g);
     const w = winnerOf(g);
+    const played = g.awayScore > 0 || g.homeScore > 0;
     const side = (team, mgr, score) => `<div class="bk-team${team === w ? ' bk-win' : ''}">
         <span class="bk-seed">${seedOf(team, mgr)}</span>
         <span class="bk-name">${team}</span>
-        <span class="bk-score">${Number(score).toFixed(1)}</span>
+        <span class="bk-score">${played ? Number(score).toFixed(1) : ''}</span>
       </div>`;
     const inner = side(g.away, g.awayMgr, g.awayScore) + side(g.home, g.homeMgr, g.homeScore);
     return g.boxscore
@@ -1051,8 +1065,8 @@ function renderPlayoffBracket(s){
 
   const byes = p.round1.byes ? `<p class="muted bk-byes">Round 1 byes: ${p.round1.byes.map(b => b.team).join(', ')}</p>` : '';
   const anyBox = Object.values(p).some(r => (r.games || []).some(g => g.boxscore));
-  return `<div class="bracket-wrap">
-    <div class="bracket" style="grid-template-columns:${cols};">${cells}</div>
+  return `<div class="bracket-wrap${Number(year) >= 2026 ? ' bracket-wrap--phone' : ''}">
+    <div class="bracket-scroll"><div class="bracket" style="grid-template-columns:${cols};">${cells}</div></div>
     ${byes}
     ${anyBox ? `<p class="muted bk-hint">Select a game to see its box score.</p><div class="bk-boxscore" id="bk-boxscore"></div>` : ''}
   </div>`;
@@ -1440,7 +1454,7 @@ function renderSeasonDetail(containerId){
     ${byes}`;
   }).join('');
 
-  const playoffBracket = playoffRounds ? renderPlayoffBracket(s) : '';
+  const playoffBracket = playoffRounds ? renderPlayoffBracket(s, year) : '';
 
   // Week picker: one week's matchups at a time. Defaults to ?week=N, else the latest
   // week with scores (current season) or Week 1 (no scores yet).

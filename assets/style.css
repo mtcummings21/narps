@@ -1852,11 +1852,19 @@ tbody td{ padding: 7px 12px; }
   .hero p.lede{ font-size: 0.98rem; margin-bottom: 18px; }
 }
 
-/* ---------- Season page: playoff bracket (desktop only; phones keep the list) ---------- */
+/* ---------- Season page: playoff bracket (desktop only before 2026; phones keep the list) ---------- */
 .bracket-wrap{ display: none; }
 @media (min-width: 900px){
   .bracket-wrap{ display: block; }
   .playoffs-list.has-bracket{ display: none; }
+}
+/* 2026 on: phones get the bracket too, and swipe sideways through the rounds */
+.bracket-wrap--phone{ display: block; }
+.bracket-wrap--phone + .playoffs-list{ display: none; }
+@media (max-width: 899px){
+  .bracket-wrap--phone .bracket-scroll{ overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+  .bracket-wrap--phone .bracket{ min-width: 800px; }
+  .bracket-wrap--phone .bk-box-grid{ grid-template-columns: minmax(0,1fr); }
 }
 .bracket{
   display: grid;
