@@ -1606,28 +1606,63 @@ function renderSeasonDetail(containerId){
       el.querySelectorAll('.week-panel').forEach(p => { p.hidden = !weekView || p.getAttribute('data-week') !== (el.querySelector('.week-btn.active') || {}).dataset?.week; });
       panel.hidden = weekView;
       if(weekView){ panel.innerHTML = ''; return; }
+      const row = (s.standings || []).find(r => lastNameOf(r.owner) === mgr) || {};
+      // Name as shown in the Hi columns: "Kyle Pitts Sr." -> "K. Pitts", "Amon-Ra St. Brown" -> "A. St. Brown".
+      const initialName = n => shortPlayerName(n.replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/, ''));
+      const topStarter = (starters, positions) => {
+        const best = (starters || []).filter(p => positions.includes(p.pos)).sort((a, b) => b.pts - a.pts)[0];
+        return best ? `<a class="player-link" href="${playerHref(best.player)}" title="${best.player}">${initialName(best.player)}</a> <span class="ts-soft">${best.pts.toFixed(1)}</span>` : '';
+      };
       let w = 0, l = 0, t = 0;
-      const items = schedWeeks.map(wk => {
+      const rows = schedWeeks.map((wk, i) => {
+        const wkNum = wk.replace('Week ', ''), stripe = i % 2 ? ' ts-alt' : '';
         const g = (s.schedule[wk] || []).find(x => lastNameOf(x.awayMgr) === mgr || lastNameOf(x.homeMgr) === mgr);
-        if(!g) return `<div class="team-sched-wk">${wk} · Bye</div>`;
+        if(!g) return `<tr class="ts-row${stripe}"><td class="ts-soft">${wkNum}</td><td class="ts-soft" colspan="6">BYE WEEK</td></tr>`;
         const isAway = lastNameOf(g.awayMgr) === mgr;
         const mine = isAway ? g.awayScore : g.homeScore, theirs = isAway ? g.homeScore : g.awayScore;
-        let tag = '<span class="muted">Upcoming</span>', game;
-        if(weekScored(wk)){
+        const opp = isAway ? g.home : g.away, oppKey = keyByLastName[lastNameOf(isAway ? g.homeMgr : g.awayMgr)];
+        const oppName = `<span class="ts-full">${opp}</span><span class="ts-short">${shortTeamName(opp)}</span>`;
+        const starters = g.boxscore && g.boxscore[isAway ? 'away' : 'home'];
+        let result = '<span class="ts-soft">Upcoming</span>', record = '';
+        if(mine || theirs){
           const res = mine > theirs ? 'W' : mine < theirs ? 'L' : 'T';
           if(res === 'W') w++; else if(res === 'L') l++; else t++;
-          tag = `<span class="rank-move ${res === 'W' ? 'up' : res === 'L' ? 'down' : 'same'}">${res}</span>`;
+          // Winning score first, as on ESPN.
+          const score = `<b class="ts-res ts-res-${res.toLowerCase()}">${res}</b><span class="ts-score">${Math.max(mine, theirs).toFixed(1)}-${Math.min(mine, theirs).toFixed(1)}</span>`;
+          result = g.boxscore ? `<button type="button" class="ts-toggle" aria-expanded="false" aria-label="${wk} box score: ${res} ${mine.toFixed(1)} to ${theirs.toFixed(1)}">${score}</button>` : score;
+          record = `${w}-${l}${t ? '-' + t : ''}`;
         }
-        if(g.boxscore) game = matchupCard(g);
-        else game = `<div class="team-sched-game">
-            <span>${g.away}${weekScored(wk) ? ` ${g.awayScore}` : ''}</span>
-            <span class="muted" style="text-align:center;">at</span>
-            <span style="text-align:right;">${g.home}${weekScored(wk) ? ` ${g.homeScore}` : ''}</span>
-          </div>`;
-        return `<div class="team-sched-wk">${wk} · ${tag}</div>${game}`;
+        return `<tr class="ts-row${stripe}${g.boxscore ? ' ts-has-box' : ''}" data-week="${wk}">
+          <td class="ts-soft">${wkNum}</td>
+          <td class="ts-opp"><span class="ts-soft ts-at">${isAway ? '@' : 'vs'}</span>${oppKey ? `<a class="owner-link" href="team.html?team=${encodeURIComponent(oppKey)}">${oppName}</a>` : oppName}</td>
+          <td>${result}</td>
+          <td class="ts-soft">${record}</td>
+          <td class="ts-hi">${topStarter(starters, ['QB'])}</td>
+          <td class="ts-hi">${topStarter(starters, ['RB'])}</td>
+          <td class="ts-hi">${topStarter(starters, ['WR', 'TE'])}</td>
+        </tr>`;
       }).join('');
-      const row = (s.standings || []).find(r => lastNameOf(r.owner) === mgr) || {};
-      panel.innerHTML = `<p class="muted" style="font-size:0.85rem; margin:0 0 4px;"><strong>${row.team || ''}</strong> · ${w}-${l}${t ? '-' + t : ''}</p>${items}`;
+      panel.innerHTML = `<h3 class="ts-title">${row.team || ''} Schedule ${year}</h3>
+        <h4 class="ts-sub">Regular Season</h4>
+        <div class="table-scroll"><table class="team-sched">
+          <thead><tr><th>WK</th><th>Opponent</th><th>Result</th><th>W-L</th><th class="ts-hi">Hi QB</th><th class="ts-hi">Hi RB</th><th class="ts-hi" title="Top wide receiver or tight end">Hi Rec</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>`;
+      // Selecting a game opens its box score in a row underneath.
+      panel.querySelectorAll('.ts-has-box').forEach(tr => tr.addEventListener('click', e => {
+        if(e.target.closest('a')) return;
+        const btn = tr.querySelector('.ts-toggle');
+        const open = tr.nextElementSibling && tr.nextElementSibling.classList.contains('ts-box');
+        if(open) tr.nextElementSibling.remove();
+        else {
+          const g = s.schedule[tr.getAttribute('data-week')].find(x => lastNameOf(x.awayMgr) === mgr || lastNameOf(x.homeMgr) === mgr);
+          tr.insertAdjacentHTML('afterend', `<tr class="ts-box"><td colspan="7"><div class="bs-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            ${boxscoreSideTable(g.away, g.awayScore, g.boxscore.away, g.boxscore.awayBench)}
+            ${boxscoreSideTable(g.home, g.homeScore, g.boxscore.home, g.boxscore.homeBench)}
+          </div></td></tr>`);
+        }
+        if(btn) btn.setAttribute('aria-expanded', String(!open));
+      }));
     };
     const reqTeam = (new URLSearchParams(window.location.search).get('team') || '').toLowerCase();
     const reqMgr = Object.keys(keyByLastName).find(k => (keyByLastName[k] || '').toLowerCase() === reqTeam);
