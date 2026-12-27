@@ -1978,6 +1978,32 @@ button.bk-game.bk-active{ border-color: var(--red); box-shadow: 0 0 0 1px var(--
   .ts-at{ width: 1.6em; }
 }
 
+/* Playoff games in a team's schedule */
+.team-sched > tbody > .ts-section > td, .team-sched > tbody > .ts-section:hover > td{ padding: 8px 12px; background: var(--bg); color: var(--text-soft); font-size: 0.72rem; font-weight: 700; }
+.ts-round{ display: block; margin-left: 2.25em; font-size: 0.72rem; font-weight: 400; color: var(--text-soft); }
+td[colspan] > .ts-round{ margin-left: 0; }
+
+/* Team page: a season opens to that season's schedule */
+.tm-seasons{ container-type: inline-size; }
+.tm-season{ cursor: pointer; }
+.tm-year{ position: relative; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+.tm-year::after{ content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 2px 8px; border: solid var(--text-soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.tm-year[aria-expanded="true"]::after{ transform: translateY(3px) rotate(225deg); }
+.tm-season:hover .tm-year{ color: var(--red); }
+.tm-seasons .tm-sched, .tm-seasons .tm-sched:hover{ background: none; }
+.tm-seasons .tm-sched > td{ padding: 0; }
+/* Stays the width of the visible table when the season table scrolls sideways on phones */
+.tm-sched-in{ position: sticky; left: 0; box-sizing: border-box; width: 100cqw; padding: 12px 14px 14px; }
+.tm-season-link{ display: inline-block; margin-top: 10px; font-size: 0.85rem; }
+@media (max-width: 560px){
+  .tm-sched-in{ padding: 8px 6px 12px; }
+  .tm-sched-in .team-sched th, .tm-sched-in .team-sched > tbody > tr:not(.ts-box) > td{ padding-left: 5px; padding-right: 5px; }
+}
+@media (max-width: 380px){
+  .tm-sched-in{ padding-left: 3px; padding-right: 3px; }
+  .tm-sched-in .team-sched th, .tm-sched-in .team-sched > tbody > tr:not(.ts-box) > td{ padding-left: 4px; padding-right: 4px; }
+}
+
 /* Rules page: "Show older votes" */
 .vt-more{
   display: block; width: 100%; margin: 14px 0 0; padding: 12px; font: inherit; font-weight: 600; font-size: 0.88rem;
