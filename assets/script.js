@@ -1607,11 +1607,11 @@ function renderSeasonDetail(containerId){
       panel.hidden = weekView;
       if(weekView){ panel.innerHTML = ''; return; }
       const row = (s.standings || []).find(r => lastNameOf(r.owner) === mgr) || {};
-      // Last name as shown in the Hi columns: "Kyle Pitts Sr." -> "Pitts", "Amon-Ra St. Brown" -> "St. Brown".
-      const surname = n => n.replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/, '').split(/\s+/).slice(1).join(' ') || n;
+      // Name as shown in the Hi columns: "Kyle Pitts Sr." -> "K. Pitts", "Amon-Ra St. Brown" -> "A. St. Brown".
+      const initialName = n => shortPlayerName(n.replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/, ''));
       const topStarter = (starters, positions) => {
         const best = (starters || []).filter(p => positions.includes(p.pos)).sort((a, b) => b.pts - a.pts)[0];
-        return best ? `<a class="player-link" href="${playerHref(best.player)}" title="${best.player}">${surname(best.player)}</a> <span class="ts-soft">${best.pts.toFixed(1)}</span>` : '';
+        return best ? `<a class="player-link" href="${playerHref(best.player)}" title="${best.player}">${initialName(best.player)}</a> <span class="ts-soft">${best.pts.toFixed(1)}</span>` : '';
       };
       let w = 0, l = 0, t = 0;
       const rows = schedWeeks.map((wk, i) => {

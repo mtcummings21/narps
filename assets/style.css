@@ -1957,7 +1957,7 @@ button.bk-game.bk-active{ border-color: var(--red); box-shadow: 0 0 0 1px var(--
 .team-sched > tbody > .ts-box, .team-sched > tbody > .ts-box:hover{ background: none; }
 .team-sched > tbody > .ts-box > td{ padding: 12px; background: none !important; box-shadow: none !important; }
 /* Phones and small tablets: week, opponent, result and record fit the screen; the top scorers are in the box score */
-@media (max-width: 900px){
+@media (max-width: 940px){
   .team-sched .ts-hi{ display: none; }
   .team-sched th, .team-sched > tbody > .ts-row > td{ padding-left: 8px; padding-right: 8px; }
   .ts-full{ display: none; }
