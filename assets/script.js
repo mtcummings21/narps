@@ -2566,17 +2566,25 @@ function renderPremierLeagueTablePage(containerId){
   const year = (params.get('year') && PREMIER_LEAGUE[params.get('year')]) ? params.get('year') : years[0];
   const s = PREMIER_LEAGUE[year];
   el.innerHTML = (renderPremierLeagueTable(s) || '<p class="muted">No results yet.</p>') + renderPremierLeaguePointsRace(s);
+  const pick = el.querySelector('.pl-prace-pick');
+  if(pick) pick.addEventListener('change', () => {
+    el.querySelector('.pl-prace-wrap--full').innerHTML = plPointsRaceSvg(s, { club: pick.value });
+    el.querySelector('.pl-prace-wrap--phone').innerHTML = plPointsRaceSvg(s, { compact: true, club: pick.value });
+  });
 }
 
-// Cumulative points by matchweek for every club. Lines are neutral; each club is labelled with its crest
-// and name at the end of its line, and hovering a club highlights it. A club's line stops at the last
+// Cumulative points by matchweek for every club. The top four are blue, the bottom three red and the rest
+// faint; picking a club from the menu highlights only that one. Each club is labelled with its crest and
+// name at the end of its line, and hovering a club highlights it. A club's line stops at the last
 // matchweek it has actually played (so a game in hand doesn't read as a 0-point week).
 function renderPremierLeaguePointsRace(s){
   const full = plPointsRaceSvg(s, {});
   if(!full) return '';
   const phone = plPointsRaceSvg(s, { compact: true });
+  const clubs = plStandingsAfter(s, Math.max(...Object.keys(s.results).map(Number))).map(r => r.club).sort((a,b) => a.localeCompare(b));
   return `<h3 style="margin-top:32px;">Points Race</h3>
-    <p class="muted" style="margin-top:-4px;">Each club's running points total by matchweek.<span class="pl-prace-note"> Top four and bottom three are labelled.</span></p>
+    <p class="muted" style="margin-top:-4px;">Each club's running points total by matchweek. The top four are in blue and the bottom three in red.</p>
+    <label class="pl-prace-pick-label">Follow a club <select class="pl-prace-pick"><option value="">None</option>${clubs.map(c => `<option>${c}</option>`).join('')}</select></label>
     <div class="table-scroll pl-prace-wrap pl-prace-wrap--full" style="border:0;">${full}</div>
     <div class="pl-prace-wrap pl-prace-wrap--phone">${phone}</div>`;
 }
@@ -2603,18 +2611,22 @@ function plPointsRaceSvg(s, opts){
   const maxPts = Math.max(3, ...series.map(x => x.pts[x.pts.length - 1].pts));
   const yMax = Math.ceil(maxPts / 3) * 3;
   const compact = !!opts.compact;
-  // Phone: label only the top four and bottom three; the rest are faint unlabelled lines.
-  const labelled = compact ? new Set([...order.slice(0, 4), ...order.slice(-3)]) : null;
+  const picked = opts.club || '';
+  const top = order.slice(0, 4), bottom = order.slice(-3);
+  // Highlight colour: the picked club only, or the top four and bottom three when none is picked.
+  const colorOf = c => picked ? (c === picked ? 'var(--blue)' : '') : top.includes(c) ? 'var(--blue)' : bottom.includes(c) ? 'var(--red)' : '';
+  // Phone: label only the top four, bottom three and picked club; the rest are faint unlabelled lines.
+  const labelled = compact ? new Set([...top, ...bottom, picked]) : null;
   const padL = compact ? 28 : 36, padR = compact ? 104 : 190, padT = 14, padB = 30;
   const chartW = compact ? 360 : 700, chartH = compact ? 420 : 560;
   const innerW = chartW - padL - padR, innerH = chartH - padT - padB;
   const xAt = i => padL + (i / weeks.length) * innerW;
   const yAt = v => padT + innerH - (v / yMax) * innerH;
 
-  const grid = Array.from({ length: yMax / 3 + 1 }, (_, i) => i * 3).map(v => `
+  const grid = Array.from({ length: Math.floor(yMax / 6) + 1 }, (_, i) => i * 6).map(v => `
     <line x1="${padL}" y1="${yAt(v)}" x2="${padL + innerW}" y2="${yAt(v)}" stroke="var(--line)" stroke-width="1" />
     <text x="${padL - 8}" y="${yAt(v) + 3.5}" font-size="10" font-family="var(--mono)" fill="var(--text-soft)" text-anchor="end">${v}</text>`).join('');
-  const xLabels = [0, ...weeks].map((w, i) => (compact && i % 2 && i !== weeks.length) ? '' : `<text x="${xAt(i)}" y="${padT + innerH + 20}" font-size="10" font-family="var(--mono)" fill="var(--text-soft)" text-anchor="middle">${i === 0 ? (compact ? '0' : 'Start') : (compact ? w : 'Wk ' + w)}</text>`).join('');
+  const xLabels = weeks.map((w, wi) => wi + 1).map(i => (weeks.length - i) % 2 ? '' : `<text x="${xAt(i)}" y="${padT + innerH + 20}" font-size="10" font-family="var(--mono)" fill="var(--text-soft)" text-anchor="middle">${compact ? '' : 'Wk '}${weeks[i - 1]}</text>`).join('');
   const yTitle = `<text transform="translate(11 ${padT + innerH / 2}) rotate(-90)" font-size="10" font-family="var(--mono)" fill="var(--text-soft)" text-anchor="middle">Points</text>`;
 
   // End labels: nudge apart so tied clubs stay readable, keeping table order within a tie.
@@ -2630,19 +2642,21 @@ function plPointsRaceSvg(s, opts){
     }
   }
   const crest = compact ? 16 : 18;
-  const faintLines = faint.map(x => `<polyline points="${x.pts.map(p => `${xAt(p.i)},${yAt(p.pts)}`).join(' ')}" fill="none" stroke="var(--text-soft)" stroke-opacity="0.18" stroke-width="1.5" stroke-linejoin="round" />`).join('');
-  const lines = labels.map(({ x, ly }, rank) => {
+  const faintLines = faint.map(x => `<polyline points="${x.pts.map(p => `${xAt(p.i)},${yAt(p.pts)}`).join(' ')}" fill="none" stroke="var(--text-soft)" stroke-opacity="0.22" stroke-width="1.5" stroke-linejoin="round" />`).join('');
+  // Highlighted clubs are drawn last so their lines sit on top.
+  const lines = labels.slice().sort((a,b) => !!colorOf(a.x.club) - !!colorOf(b.x.club)).map(({ x, ly }) => {
+    const color = colorOf(x.club);
     const last = x.pts[x.pts.length - 1];
     const poly = x.pts.map(p => `${xAt(p.i)},${yAt(p.pts)}`).join(' ');
     const dots = x.pts.slice(1).map(p => `<circle cx="${xAt(p.i)}" cy="${yAt(p.pts)}" r="6" fill="transparent"><title>${x.club}, Wk ${p.w}: ${p.res} ${p.score} ${p.home ? 'vs' : 'at'} ${p.opp} · ${p.pts} pts</title></circle>`).join('');
     const id = (typeof PL_LOGO_ID !== 'undefined') ? PL_LOGO_ID[x.club] : null;
     const name = (compact && typeof PL_TABLE_SHORT_NAME !== 'undefined' && PL_TABLE_SHORT_NAME[x.club]) || (typeof PL_SHORT_NAME !== 'undefined' && PL_SHORT_NAME[x.club]) || x.club;
     return `<g class="pl-prace-club">
-      <polyline points="${poly}" fill="none" stroke="var(--text-soft)" stroke-opacity="${compact ? 0.75 : 0.4}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-      <circle class="pl-prace-end" cx="${xAt(last.i)}" cy="${yAt(last.pts)}" r="3" fill="var(--text-soft)" />
+      <polyline points="${poly}" fill="none" stroke="${color || 'var(--text-soft)'}" stroke-opacity="${color ? 1 : 0.22}" stroke-width="${color ? (picked ? 3.5 : 2.5) : 1.5}" stroke-linejoin="round" stroke-linecap="round" />
+      <circle class="pl-prace-end" cx="${xAt(last.i)}" cy="${yAt(last.pts)}" r="3" fill="${color || 'var(--text-soft)'}" />
       <path d="M${xAt(last.i) + 4},${yAt(last.pts)} L${labelX - crest / 2 - 6},${ly}" stroke="var(--line)" stroke-width="1" fill="none" />
       ${id ? `<circle class="pl-crest-bg" cx="${labelX}" cy="${ly}" r="${crest / 2 + 1}" fill="var(--panel)" stroke="var(--line)" stroke-width="1" /><image href="https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png" x="${labelX - crest / 2 + 2}" y="${ly - crest / 2 + 2}" width="${crest - 4}" height="${crest - 4}" />` : ''}
-      <text x="${labelX + crest / 2 + 6}" y="${ly + 4}" font-size="11" font-family="var(--body)" font-weight="600" fill="var(--text)">${name} <tspan font-family="var(--mono)" font-weight="700">${last.pts}</tspan></text>
+      <text x="${labelX + crest / 2 + 6}" y="${ly + 4}" font-size="11" font-family="var(--body)" font-weight="${color ? 700 : 600}" fill="${color || 'var(--text-soft)'}">${name} <tspan font-family="var(--mono)" font-weight="700">${last.pts}</tspan></text>
       ${dots}
       <a href="${plClubUrl(x.club)}"><rect x="${labelX - crest / 2 - 2}" y="${ly - gap / 2}" width="${padR - 30}" height="${gap}" fill="transparent" style="cursor:pointer;"><title>${x.club}: ${last.pts} pts</title></rect></a>
     </g>`;
