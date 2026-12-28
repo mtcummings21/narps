@@ -515,7 +515,7 @@ function renderStandings(containerId){
     const rowFn = isRegular ? standingsRowHTML : playoffRowHTML;
     const footnote = isRegular
       ? 'Owners with fewer than 10 regular-season games are listed last when sorting by Win%, averages or rates. Median Record: record against each week\'s league median score. All-Play Record: record if you played every team every week. Longest Win Streak counts consecutive regular-season wins across seasons.'
-      : 'Playoff Record, Playoff Win% and Total Playoff PF include third-place games. First Rd Record covers Round 1 of the 6-team bracket (2012 on; top-2 seeds have byes). Semifinal Record covers the round before the title game (Round 2, or Round 1 in the 4-team 2011 bracket).';
+      : 'Playoff records include first-round, semi-final, third place, and championship playoff games.';
 
     const colDefs = [...theadHtml.matchAll(/<th data-key="([^"]+)"[^>]*>([^<]+)/g)].map(m => ({ key: m[1], label: m[2] }));
     const hiddenNow = hidden[mode].filter(k => colDefs.some(c => c.key === k));
