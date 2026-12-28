@@ -15499,6 +15499,186 @@ const BOXSCORES = {
           }
         ]
       }
+    ],
+    "round2": [
+      {
+        "away": [
+          {
+            "slot": "QB",
+            "pos": "QB",
+            "player": "Dak Prescott",
+            "pts": 19.8
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "D'Andre Swift",
+            "pts": 21
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Samaje Perine",
+            "pts": 30.1
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Ja'Marr Chase",
+            "pts": 11.5
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "George Pickens",
+            "pts": 26.3
+          },
+          {
+            "slot": "TE",
+            "pos": "TE",
+            "player": "Tommy Tremble",
+            "pts": -0.1
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Chuba Hubbard",
+            "pts": 16.7
+          },
+          {
+            "slot": "FLEX",
+            "pos": "WR",
+            "player": "Elic Ayomanor",
+            "pts": 5.7
+          }
+        ],
+        "home": [
+          {
+            "slot": "QB",
+            "pos": "QB",
+            "player": "Trevor Lawrence",
+            "pts": 13.6
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Kenneth Walker III",
+            "pts": 15.6
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Blake Corum",
+            "pts": 14
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "DeVonta Smith",
+            "pts": 5.9
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Luther Burden III",
+            "pts": 3.7
+          },
+          {
+            "slot": "TE",
+            "pos": "TE",
+            "player": "Brenton Strange",
+            "pts": 6
+          },
+          {
+            "slot": "FLEX",
+            "pos": "WR",
+            "player": "Parker Washington",
+            "pts": 0.9
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Brian Robinson Jr.",
+            "pts": 4.2
+          }
+        ],
+        "awayBench": [
+          {
+            "slot": "BE",
+            "pos": "QB",
+            "player": "Fernando Mendoza",
+            "pts": 11.2
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Quentin Johnston",
+            "pts": 12.4
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Tre Tucker",
+            "pts": 1.3
+          },
+          {
+            "slot": "BE",
+            "pos": "TE",
+            "player": "Dalton Kincaid",
+            "pts": 14.6
+          },
+          {
+            "slot": "BE",
+            "pos": "TE",
+            "player": "Gunnar Helm",
+            "pts": 1.2
+          },
+          {
+            "slot": "IR",
+            "pos": "QB",
+            "player": "Lamar Jackson",
+            "pts": 0
+          },
+          {
+            "slot": "IR",
+            "pos": "RB",
+            "player": "Zach Charbonnet",
+            "pts": 0
+          }
+        ],
+        "homeBench": [
+          {
+            "slot": "BE",
+            "pos": "QB",
+            "player": "Anthony Richardson Sr.",
+            "pts": 16.3
+          },
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Tank Bigsby",
+            "pts": 12.7
+          },
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Emmett Johnson",
+            "pts": 4.3
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Ladd McConkey",
+            "pts": 7.7
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Harrison Wallace III",
+            "pts": 7
+          }
+        ]
+      }
     ]
   },
   "2025": {

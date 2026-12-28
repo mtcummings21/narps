@@ -49,8 +49,8 @@ const TEAMS = [
     "winPct": 0.5861,
     "playoffApp": 11,
     "playoffW": 10,
-    "playoffL": 11,
-    "playoffWinPct": 0.4762,
+    "playoffL": 12,
+    "playoffWinPct": 0.4545,
     "totalPF": 20998.5,
     "totalPA": 20199.4,
     "seasonAvgPF": 1312.41,
@@ -143,9 +143,9 @@ const TEAMS = [
     "gamesT": 1,
     "winPct": 0.5048,
     "playoffApp": 10,
-    "playoffW": 6,
+    "playoffW": 7,
     "playoffL": 10,
-    "playoffWinPct": 0.375,
+    "playoffWinPct": 0.4118,
     "totalPF": 20973.8,
     "totalPA": 20488.5,
     "seasonAvgPF": 1310.86,
@@ -13367,8 +13367,8 @@ const SEASONS = {
           {
             "away": "Lincoln Legends",
             "awayMgr": "Tyler Cummings",
-            "awayScore": 0,
-            "homeScore": 0,
+            "awayScore": 131,
+            "homeScore": 63.9,
             "homeMgr": "Sonny Wright",
             "home": "George's Gangstas"
           },
@@ -14189,13 +14189,13 @@ const PAID_STATUS = {
 // Homepage "Top Headlines" widget — general NFL news, unrelated to league
 // history. Update this list periodically to keep it current.
 const NFL_HEADLINES = [
-  { title: "No. 6 Lincoln Legends knock out No. 3 Prino's Powerhouse 116.6-86.3 behind Dak Prescott (28.0), Chuba Hubbard (24.5), and Ja'Marr Chase (22.6), their second win over Prino in two weeks.", url: "season.html?year=2026#playoffs" },
-  { title: "No. 4 Fantasy Football Team put all eight starters in double figures and roll past No. 5 Free Agents 142.2-107.3, led by Jordan Love (27.3), DJ Moore (26.3), and Sean Tucker (21.3).", url: "season.html?year=2026#playoffs" },
-  { title: "Round 2 is set (Week 16): No. 6 Lincoln Legends at No. 1 George's Gangstas and No. 4 Fantasy Football Team at No. 2 The Deplorables, with both top seeds back from their byes.", url: "season.html?year=2026#playoffs" },
+  { title: "No. 6 Lincoln Legends rout No. 1 George's Gangstas 131.0-63.9 to reach the championship game, led by Samaje Perine (30.1), George Pickens (26.3), and D'Andre Swift (21.0).", url: "season.html?year=2026#playoffs" },
+  { title: "Lincoln Legends are in the championship game for the first time since 2014, when they were also the No. 6 seed. They will play the winner of Fantasy Football Team and The Deplorables in Week 17.", url: "season.html?year=2026#playoffs" },
   { title: "Fantasy Football Team and The Deplorables meet in a rematch of the 2025 championship game, which The Deplorables won 142.5-93.1. The Deplorables also won both meetings this season, 131.3-98.2 in Week 3 and 148.4-111.8 in Week 14.", url: "season.html?year=2026#playoffs" },
-  { title: "Lincoln Legends get their first playoff win outside a third-place game since 2014, and their first over Prino's Powerhouse in three playoff meetings. Next up are George's Gangstas, who won their Week 9 game 99.5-88.8.", url: "season.html?year=2026#playoffs" },
-  { title: "Tetairoa McMillan's 31.6, the top score of the round, goes to waste for Free Agents as Patrick Mahomes manages 6.3 and Jordan Addison's 20.1 stays on the bench.", url: "season.html?year=2026#playoffs" },
-  { title: "Prino's Powerhouse go out with Jacory Croskey-Merritt (1.4), Carnell Tate (3.6), and Jaylen Warren (3.9) all under four points, while Jayden Daniels (13.7), Antonio Williams (12.6), and Kyren Williams (12.4) sat.", url: "season.html?year=2026#playoffs" }
+  { title: "George's Gangstas, the No. 1 seed at 10-4, drop to the third-place game after scoring 63.9, their second-lowest score of the season. Kenneth Walker III (15.6) was their top starter, and five of their eight starters scored 6.0 or less.", url: "season.html?year=2026#playoffs" },
+  { title: "Samaje Perine had 2.6 points on Lincoln Legends' bench in each of the previous two weeks. He started in the semifinal and scored 30.1, the most of any player in the game.", url: "season.html?year=2026#playoffs" },
+  { title: "No. 6 Lincoln Legends knock out No. 3 Prino's Powerhouse 116.6-86.3 behind Dak Prescott (28.0), Chuba Hubbard (24.5), and Ja'Marr Chase (22.6), their second win over Prino in two weeks.", url: "season.html?year=2026#playoffs" },
+  { title: "No. 4 Fantasy Football Team put all eight starters in double figures and roll past No. 5 Free Agents 142.2-107.3, led by Jordan Love (27.3), DJ Moore (26.3), and Sean Tucker (21.3).", url: "season.html?year=2026#playoffs" }
 ];
 
 const SURVIVOR = {

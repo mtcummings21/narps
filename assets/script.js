@@ -4398,7 +4398,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Playoff version of the strip: the current round's games with seeds (the standings order is
 // the seeding), live scores from LIVE_SCORES under that round's week ("Week 15") when listed,
-// then finals once the round's scores are in SEASONS[year].playoffs.
+// then each game's final once its score is in SEASONS[year].playoffs.
 function renderPlayoffStrip(el, year, s, po){
   const link = `season.html?year=${year}#playoffs`;
   const seed = {};
@@ -4407,7 +4407,7 @@ function renderPlayoffStrip(el, year, s, po){
   const live = !po.scored && (typeof LIVE_SCORES !== 'undefined' && LIVE_SCORES[year] && LIVE_SCORES[year][po.week]) || null;
   const row = (team, pts, won) => `<span class="ss-team${won ? ' won' : ''}"><span class="ss-name">${sd(team)}${team}</span><span class="ss-pts">${pts}</span></span>`;
   const games = po.games.map(g => {
-    if(po.scored){
+    if(g.awayScore || g.homeScore){
       const a = g.awayScore, h = g.homeScore;
       return `<a class="ss-game" href="${link}">${h > a ? row(g.home, h.toFixed(1), true) + row(g.away, a.toFixed(1), false) : row(g.away, a.toFixed(1), a > h) + row(g.home, h.toFixed(1), false)}</a>`;
     }
