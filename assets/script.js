@@ -987,7 +987,8 @@ function attachBoxscores(){
 // Clicking a game that has a box score shows it under the bracket.
 // Until round3 is in data.js, the championship and 3rd place games are drawn from the
 // Round 2 results, with TBD for any game that hasn't been played.
-function renderPlayoffBracket(s, year){
+// Pass link (a URL) to make every game a link there instead of a box score button.
+function renderPlayoffBracket(s, year, link){
   const p = { ...(s.playoffs || {}) };
   if(!p.round1 || !(p.round2 || p.round3)) return '';
   const seedOf = (team, mgr) => {
@@ -1029,6 +1030,7 @@ function renderPlayoffBracket(s, year){
         <span class="bk-score">${played ? Number(score).toFixed(1) : ''}</span>
       </div>`;
     const inner = side(g.away, g.awayMgr, g.awayScore) + side(g.home, g.homeMgr, g.homeScore);
+    if(link) return `<a class="bk-game ${extraCls}" href="${link}">${inner}</a>`;
     return g.boxscore
       ? `<button type="button" class="bk-game ${extraCls}" data-bk="${roundKey}:${idx}" aria-label="${g.away} vs ${g.home} box score">${inner}</button>`
       : `<div class="bk-game ${extraCls}">${inner}</div>`;
@@ -1064,7 +1066,7 @@ function renderPlayoffBracket(s, year){
   cols += 'minmax(0,1fr)';
 
   const byes = p.round1.byes ? `<p class="muted bk-byes">Round 1 byes: ${p.round1.byes.map(b => b.team).join(', ')}</p>` : '';
-  const anyBox = Object.values(p).some(r => (r.games || []).some(g => g.boxscore));
+  const anyBox = !link && Object.values(p).some(r => (r.games || []).some(g => g.boxscore));
   return `<div class="bracket-wrap${Number(year) >= 2026 ? ' bracket-wrap--phone' : ''}">
     <div class="bracket-scroll"><div class="bracket" style="grid-template-columns:${cols};">${cells}</div></div>
     ${byes}
@@ -1092,6 +1094,25 @@ function wirePlayoffBracket(root, s){
         </div>`;
     });
   });
+}
+
+// Homepage: the latest season's bracket. The section stays hidden until that season has
+// a bracket to draw (Round 2 set), so it goes away by itself when a new season is added.
+function renderHomeBracket(sectionId){
+  const el = document.getElementById(sectionId);
+  if(!el || typeof SEASONS === 'undefined') return;
+  const year = Object.keys(SEASONS).sort((a,b) => b - a)[0];
+  const link = `season.html?year=${year}#playoffs`;
+  const bracket = renderPlayoffBracket(SEASONS[year], year, link);
+  if(!bracket) return;
+  el.innerHTML = `<div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">${year} Playoffs</h2>
+    </div>
+    ${bracket}
+    <p class="home-bracket-more"><a href="${link}">Playoff box scores</a></p>
+  </div>`;
+  el.hidden = false;
 }
 
 // "← 2024 · All Seasons · 2026 →" beside the season title.
