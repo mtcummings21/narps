@@ -685,6 +685,9 @@ function renderSeasonsList(containerId){
   el.innerHTML = `<div class="card-grid">${upcomingCards}${seasonCards}</div>`;
 }
 
+// Game scores always carry one decimal (116 shows as 116.0); an unplayed 0 stays 0.
+function fmtScore(v){ return v ? Number(v).toFixed(1) : v; }
+
 function matchupRow(g){
   // A game not yet played (0-0) bolds neither team.
   const played = g.awayScore || g.homeScore;
@@ -692,9 +695,9 @@ function matchupRow(g){
   const homeWin = played && !awayWin;
   return `<tr>
     <td class="${awayWin ? 'name-cell' : ''}" style="${awayWin ? 'font-weight:700;' : ''}">${g.away}</td>
-    <td class="pos">${g.awayScore}</td>
+    <td class="pos">${fmtScore(g.awayScore)}</td>
     <td class="pos">–</td>
-    <td class="pos">${g.homeScore}</td>
+    <td class="pos">${fmtScore(g.homeScore)}</td>
     <td class="${homeWin ? 'name-cell' : ''}" style="${homeWin ? 'font-weight:700;' : ''}">${g.home}</td>
   </tr>`;
 }
@@ -719,7 +722,7 @@ function boxscoreSideTable(teamName, score, players, bench){
     ${bench.map(p => line(p, 'bs-bench')).join('')}` : '';
   return `<div class="table-scroll"><table class="bs-table">
     <colgroup><col class="bs-col-slot"><col><col class="bs-col-pts"></colgroup>
-    <thead><tr><th colspan="3" style="text-align:left;"><div class="bs-th"><span class="bs-th-name">${teamName}</span><span class="bs-th-sep"> · </span><span class="bs-th-pts">${score}</span></div></th></tr></thead>
+    <thead><tr><th colspan="3" style="text-align:left;"><div class="bs-th"><span class="bs-th-name">${teamName}</span><span class="bs-th-sep"> · </span><span class="bs-th-pts">${fmtScore(score)}</span></div></th></tr></thead>
     <tbody>${rows}${benchRows}</tbody>
   </table></div>`;
 }
@@ -728,9 +731,9 @@ function matchupCard(g){
   const awayWin = g.awayScore > g.homeScore;
   return `<details style="margin-bottom:8px;">
     <summary class="mu-summary" style="cursor:pointer; padding:10px 12px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:var(--radius); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; font-size:12px;">
-      <span class="mu-side" style="${awayWin ? 'font-weight:700;' : ''}"><span class="mu-name">${g.away}</span> <span class="mu-pts">${g.awayScore}</span></span>
+      <span class="mu-side" style="${awayWin ? 'font-weight:700;' : ''}"><span class="mu-name">${g.away}</span> <span class="mu-pts">${fmtScore(g.awayScore)}</span></span>
       <span style="color:var(--text-soft); text-align:center;">at</span>
-      <span class="mu-side mu-home" style="${!awayWin ? 'font-weight:700;' : ''} text-align:right;"><span class="mu-name">${g.home}</span> <span class="mu-pts">${g.homeScore}</span></span>
+      <span class="mu-side mu-home" style="${!awayWin ? 'font-weight:700;' : ''} text-align:right;"><span class="mu-name">${g.home}</span> <span class="mu-pts">${fmtScore(g.homeScore)}</span></span>
     </summary>
     <div class="bs-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;">
       ${boxscoreSideTable(g.away, g.awayScore, g.boxscore.away, g.boxscore.awayBench)}
@@ -4002,7 +4005,7 @@ function buildRecordCards(){
     .filter(e => Number(e.year) !== 2026) // exclude the not-yet-played 2026 season (placeholder 0-0 scores)
     .map(e => ({ owner: nameOf(e.key), value: e.value, note: `${e.year}, ${e.week}`, key: e.key }));
   const blowoutDisplayEntries = r.blowoutEntries.map(b => ({
-    owner: `${nameOf(b.winnerKey)} def. ${nameOf(b.loserKey)} ${fmtNum(b.winnerScore)}-${fmtNum(b.loserScore)}`,
+    owner: `${nameOf(b.winnerKey)} def. ${nameOf(b.loserKey)} ${fmtNum1(b.winnerScore)}-${fmtNum1(b.loserScore)}`,
     value: b.margin,
     note: `${b.year}, ${b.week}`,
     key: b.winnerKey
@@ -4022,18 +4025,18 @@ function buildRecordCards(){
 
   const cards = [
     buildCard('Regular Season', 'Most Regular Season Wins', regWinEntries, { body: n => `${n}: most regular season wins in league history.` }),
-    buildCard('Regular Season', 'Most Regular Season Points', regPtsEntries, { body: n => `${n}: most total regular season points scored, career.` }),
+    buildCard('Regular Season', 'Most Regular Season Points', regPtsEntries, { forceDecimal: true, body: n => `${n}: most total regular season points scored, career.` }),
     buildCard('Single Season', 'Most Wins in a Season', seasonWinEntries, { body: n => `${n}: most regular season wins in a single year.` }),
     buildCard('Single Season', 'Most Points Scored in a Season', seasonPtsEntries, { forceDecimal: true, body: n => `${n}: most total regular season points in a single year.` }),
     buildCard('Single Season', 'Most Scoring Titles', scoringTitleEntries, { body: n => `${n}: led the league in points scored the most times.` }),
     buildCard('Weekly', 'Most Weekly Scoring Titles', weeklyTitleEntries, { body: n => `${n}: most weeks leading the league in scoring, career.` }),
     buildCard('Playoffs', 'Most Playoff Appearances', playoffAppEntries, { body: n => `${n}: most playoff appearances in league history.` }),
     buildCard('Playoffs', 'Most Playoff Wins', playoffWinEntries, { body: n => `${n}: most playoff wins in league history.` }),
-    buildCard('Playoffs', 'Most Playoff Points', playoffPtsEntries, { body: n => `${n}: most total points scored across all playoff games.` }),
+    buildCard('Playoffs', 'Most Playoff Points', playoffPtsEntries, { forceDecimal: true, body: n => `${n}: most total points scored across all playoff games.` }),
     buildCard('Championships', 'Most Championships', champEntries, { body: n => `${n}: most league titles won.` }),
     buildCard('Championships', 'Most Top-3 Finishes', top3Entries, { body: n => `${n}: most 1st, 2nd, or 3rd place finishes.` }),
     buildCard('Single Game', 'Highest Scoring Week (Regular Season)', highScoreEntries, { forceDecimal: true, body: n => `${n}: highest single-week score in league history.` }),
-    buildCard('Single Game', 'Lowest Scoring Week (Regular Season)', lowScoreEntries, { dir: 'asc', body: n => `${n}: lowest single-week score in league history.` }),
+    buildCard('Single Game', 'Lowest Scoring Week (Regular Season)', lowScoreEntries, { dir: 'asc', forceDecimal: true, body: n => `${n}: lowest single-week score in league history.` }),
     buildCard('Single Game', 'Biggest Blowout (Regular Season)', blowoutDisplayEntries, { forceDecimal: true, body: n => `${n}: largest margin of victory in a single game, regular season.` }),
     buildCard('Consistency', 'Most 100+ Point Weeks (Regular Season)', hundredEntries, { body: n => `${n}: most weeks scoring 100+ points, career.` }),
     buildCard('Streaks', 'Longest Regular Season Winning Streak', winStreakEntries, { body: n => `${n}: longest run of consecutive regular season wins, can span multiple seasons.` }),
