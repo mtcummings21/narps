@@ -1299,7 +1299,9 @@ function renderSeasonDetail(containerId){
   const medianRecord = {};
   const allPlayRecord = {};
   const record = {};
-  const weeksThrough = Object.keys(s.schedule || {}).filter(wk => wkNo(wk) <= maxWk).map(wk => s.schedule[wk]);
+  const streak = {}; // current run after the last week counted: { res: 'W' | 'L' | 'T', n }
+  const addResult = (k, res) => { streak[k] = streak[k] && streak[k].res === res ? { res, n: streak[k].n + 1 } : { res, n: 1 }; };
+  const weeksThrough = Object.keys(s.schedule || {}).filter(wk => wkNo(wk) <= maxWk).sort((a, b) => wkNo(a) - wkNo(b)).map(wk => s.schedule[wk]);
   weeksThrough.forEach(games => games.forEach(g => {
     const ak = lastNameOf(g.awayMgr), hk = lastNameOf(g.homeMgr);
     if(!seasonPts[ak]) seasonPts[ak] = { pf: 0, pa: 0 };
@@ -1312,6 +1314,8 @@ function renderSeasonDetail(containerId){
     if(g.awayScore > g.homeScore){ record[ak].w++; record[hk].l++; }
     else if(g.homeScore > g.awayScore){ record[hk].w++; record[ak].l++; }
     else { record[ak].t++; record[hk].t++; }
+    addResult(ak, g.awayScore > g.homeScore ? 'W' : g.awayScore < g.homeScore ? 'L' : 'T');
+    addResult(hk, g.homeScore > g.awayScore ? 'W' : g.homeScore < g.awayScore ? 'L' : 'T');
   }));
   weeksThrough.forEach(games => {
     const weekScores = [];
@@ -1348,9 +1352,10 @@ function renderSeasonDetail(containerId){
       });
     });
   });
-  return { seasonPts, weeklyHighs, medianRecord, allPlayRecord, record };
+  return { seasonPts, weeklyHighs, medianRecord, allPlayRecord, record, streak };
   }
-  const { seasonPts, weeklyHighs, medianRecord, allPlayRecord } = standingStatsThrough(Infinity);
+  const fullStats = standingStatsThrough(Infinity);
+  const { seasonPts, weeklyHighs, medianRecord, allPlayRecord } = fullStats;
 
   const keyByLastName = {};
   TEAMS.forEach(team => { keyByLastName[lastNameOf(team.owner)] = team.key; });
@@ -1494,6 +1499,7 @@ function renderSeasonDetail(containerId){
     const highs = stats.weeklyHighs[lastNameOf(t.owner)] || 0;
     const mr = stats.medianRecord[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
     const ap = stats.allPlayRecord[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
+    const st = stats.streak[lastNameOf(t.owner)];
     const teamKey = keyByLastName[lastNameOf(t.owner)];
     const markFrom = (map) => { const w = teamKey && map[teamKey]; return !!w && wkNo(w) <= throughWk; };
     const topSeed = markFrom(topSeedThisYear);
@@ -1507,17 +1513,17 @@ function renderSeasonDetail(containerId){
       clinched, topSeed, eliminated,
       teamName: t.team,
       teamLink,
-      wins: t.w, losses: t.l, ties: t.t,
-      recordStr: `${t.w}-${t.l}${t.t ? '-'+t.t : ''}`,
+      wins: t.w, losses: t.l, ties: t.t || 0,
       pct: t.pct,
-      pf: pts.pf, pa: pts.pa,
+      pf: pts.pf, pa: pts.pa, diff: pts.pf - pts.pa,
+      streak: st ? (st.res === 'W' ? st.n : st.res === 'L' ? -st.n : 0) : 0,
+      streakStr: st ? st.res + st.n : '-',
       medianWins: mr.w, medianStr: `${mr.w}-${mr.l}${mr.t ? '-'+mr.t : ''}`,
       allPlayWins: ap.w, allPlayStr: `${ap.w}-${ap.l}${ap.t ? '-'+ap.t : ''}`,
       topWeeklyScorer: highs,
       payout: payRules ? highs * (payRules.weeklyHigh || 0) + (final ? (endOfSeasonPay[lastNameOf(t.owner)] || 0) : 0) : 0,
     };
   };
-  const fullStats = { seasonPts, weeklyHighs, medianRecord, allPlayRecord };
   const standingsRows = s.standings.map((t,i) => {
     let move = null;
     if(showMoves){
@@ -1720,13 +1726,15 @@ function renderSeasonDetail(containerId){
     if(draftInfo) renderCountdown('season-draft-countdown', draftInfo.iso);
     renderDraftOrder('season-draft-order', year);
   }
-  renderSortableStandingsTable('season-standings-mount', standingsRows, showPayouts);
+  // From 2026 on, the T column only shows if a game that season ended in a tie.
+  const hideTies = Number(year) >= 2026 && !s.standings.some(t => t.t);
+  renderSortableStandingsTable('season-standings-mount', standingsRows, showPayouts, hideTies);
   el.querySelectorAll('.standings-wk-btn').forEach(btn => btn.addEventListener('click', () => {
     const wk = btn.getAttribute('data-swk');
     el.querySelectorAll('.standings-wk-btn').forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
     const h = el.querySelector('#standings');
     if(h) h.textContent = wk === latestStandWeek ? standingsHeading : `Standings After ${wk}`;
-    renderSortableStandingsTable('season-standings-mount', standingsRowsThrough(wk), showPayouts);
+    renderSortableStandingsTable('season-standings-mount', standingsRowsThrough(wk), showPayouts, hideTies);
   }));
   wirePlayoffBracket(el, s);
   el.querySelectorAll('.week-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -1766,7 +1774,7 @@ function renderSeasonDetail(containerId){
   }
 }
 
-function renderSortableStandingsTable(containerId, rows, showPayouts){
+function renderSortableStandingsTable(containerId, rows, showPayouts, hideTies){
   const el = document.getElementById(containerId);
   if(!el) return;
   const data = rows.slice();
@@ -1778,15 +1786,19 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
     { key: 'rank', label: '#', align: '' },
     ...(showMove ? [{ key: 'move', label: 'Chg', align: 'center', title: 'Change in rank from last week' }] : []),
     { key: 'teamName', label: 'Team', align: '' },
-    { key: 'wins', label: 'Record', align: 'center' },
-    { key: 'pct', label: 'Pct', align: 'center' },
-    { key: 'pf', label: 'PF', align: 'center' },
-    { key: 'pa', label: 'PA', align: 'center' },
-    { key: 'medianWins', label: 'Median Record', align: 'center' },
-    { key: 'allPlayWins', label: 'All-Play Record', align: 'center' },
-    { key: 'topWeeklyScorer', label: 'Top Weekly Scorer', align: 'center' },
+    { key: 'wins', label: 'W', align: 'r grp', title: 'Wins' },
+    { key: 'losses', label: 'L', align: 'r', title: 'Losses' },
+    ...(hideTies ? [] : [{ key: 'ties', label: 'T', align: 'r', title: 'Ties' }]),
+    { key: 'pct', label: 'Pct', align: 'r', title: 'Winning percentage' },
+    { key: 'medianWins', label: 'Median', align: 'r grp', title: "Record against each week's league median score" },
+    { key: 'allPlayWins', label: 'All-Play', align: 'r', title: 'Record if you played every team every week' },
+    { key: 'pf', label: 'PF', align: 'r grp', title: 'Points for' },
+    { key: 'pa', label: 'PA', align: 'r', title: 'Points against' },
+    { key: 'diff', label: 'Diff', align: 'r', title: 'Points for minus points against' },
+    { key: 'streak', label: 'Strk', align: 'r grp', title: 'Current streak' },
+    { key: 'topWeeklyScorer', label: 'Top Weekly Scorer', align: 'r', title: 'Weeks as the top scorer in the league' },
   ];
-  if(showPayouts) columns.push({ key: 'payout', label: 'Payouts', align: 'center' });
+  if(showPayouts) columns.push({ key: 'payout', label: 'Payouts', align: 'r' });
 
   function sortData(){
     data.sort((a,b) => {
@@ -1806,10 +1818,18 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
           : `<span class="rank-move same" title="No change from last week">&ndash;</span>`;
       }
       case 'teamName': return row.teamLink;
-      case 'wins': return row.recordStr;
-      case 'pct': return row.pct.toFixed(3);
+      case 'wins': return row.wins;
+      case 'losses': return row.losses;
+      case 'ties': return row.ties;
+      case 'pct': return row.pct.toFixed(3).replace(/^0/, '');
       case 'pf': return row.pf.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
       case 'pa': return row.pa.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      case 'diff': {
+        const d = Math.round(row.diff * 10) / 10;
+        const txt = Math.abs(d).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        return d > 0 ? `<span class="diff-up">+${txt}</span>` : d < 0 ? `<span class="diff-down">-${txt}</span>` : txt;
+      }
+      case 'streak': return row.streakStr;
       case 'medianWins': return row.medianStr;
       case 'allPlayWins': return row.allPlayStr;
       case 'topWeeklyScorer': return row.topWeeklyScorer > 0 ? row.topWeeklyScorer : '-';
@@ -1820,12 +1840,13 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
 
   function draw(){
     sortData();
-    el.innerHTML = `<div class="table-scroll"><table>
+    const tint = c => c.key === sortKey && c.key !== 'rank' ? ' sorted-col' : '';
+    el.innerHTML = `<div class="table-scroll"><table class="season-standings">
       <thead><tr>
         ${columns.map(c => `<th data-key="${c.key}" class="${c.align} sortable-th"${c.title ? ` title="${c.title}"` : ''}>${c.label}</th>`).join('')}
       </tr></thead>
       <tbody>${data.map(row => `<tr>
-        ${columns.map(c => `<td class="${c.key === 'teamName' ? 'name-cell' : 'pos ' + c.align}">${cellValue(row, c.key)}</td>`).join('')}
+        ${columns.map(c => `<td class="${c.key === 'teamName' ? 'name-cell' : 'pos ' + c.align}${tint(c)}">${cellValue(row, c.key)}</td>`).join('')}
       </tr>`).join('')}</tbody>
     </table></div>${(() => { const keys = [['topSeed','z','Clinched the No. 1 seed'],['clinched','x','Clinched a playoff spot'],['eliminated','e','Eliminated']].filter(([k]) => data.some(r => r[k])); return keys.length ? `<p class="muted" style="font-size:0.85rem; margin:10px 0 0;">${keys.map(([, m, label]) => `<span class="standings-mark standings-mark-${m}">${m}</span> ${label}`).join(' &nbsp;·&nbsp; ')}</p>` : ''; })()}`;
 
