@@ -14130,8 +14130,8 @@ const PLAYOFF_ELIMINATED = {
 
 const TEAM_SCHEDULE_YEARS = ["2026"];
 
-// In-progress scores for the current fantasy week, shown only on the homepage scoreboard
-// strip. Teams not listed show 0.0. Once the week's final scores go into the schedule, the
+// In-progress scores for the current fantasy week, shown on the homepage scoreboard
+// strip and, in the playoffs, in the bracket. Teams not listed show 0.0. Once the week's final scores go into the schedule, the
 // strip switches to finals on its own and these numbers are no longer used.
 const LIVE_SCORES = {
   "2026": {

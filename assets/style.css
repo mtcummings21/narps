@@ -1896,6 +1896,7 @@ button.bk-game.bk-active{ border-color: var(--red); box-shadow: 0 0 0 1px var(--
 .bk-seed{ font-family: var(--mono); font-size: 0.72rem; color: var(--text-soft); font-weight: 500; }
 .bk-name{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bk-score{ font-family: var(--mono); font-size: 0.82rem; }
+.bk-live{ padding: 4px 12px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.72rem; color: var(--red); }
 .bk-link{ position: relative; }
 .bk-link--straight::before{
   content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--line);
