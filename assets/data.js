@@ -14136,7 +14136,7 @@ const TEAM_SCHEDULE_YEARS = ["2026"];
 const LIVE_SCORES = {
   "2026": {
     "Week 16": {
-      "Fantasy Football Team": 100.6, "The Deplorables": 120.7
+      "Fantasy Football Team": 100.6, "The Deplorables": 131.6
     }
   }
 };
