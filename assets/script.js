@@ -1726,13 +1726,15 @@ function renderSeasonDetail(containerId){
     if(draftInfo) renderCountdown('season-draft-countdown', draftInfo.iso);
     renderDraftOrder('season-draft-order', year);
   }
-  renderSortableStandingsTable('season-standings-mount', standingsRows, showPayouts);
+  // From 2026 on, the T column only shows if a game that season ended in a tie.
+  const hideTies = Number(year) >= 2026 && !s.standings.some(t => t.t);
+  renderSortableStandingsTable('season-standings-mount', standingsRows, showPayouts, hideTies);
   el.querySelectorAll('.standings-wk-btn').forEach(btn => btn.addEventListener('click', () => {
     const wk = btn.getAttribute('data-swk');
     el.querySelectorAll('.standings-wk-btn').forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
     const h = el.querySelector('#standings');
     if(h) h.textContent = wk === latestStandWeek ? standingsHeading : `Standings After ${wk}`;
-    renderSortableStandingsTable('season-standings-mount', standingsRowsThrough(wk), showPayouts);
+    renderSortableStandingsTable('season-standings-mount', standingsRowsThrough(wk), showPayouts, hideTies);
   }));
   wirePlayoffBracket(el, s);
   el.querySelectorAll('.week-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -1772,7 +1774,7 @@ function renderSeasonDetail(containerId){
   }
 }
 
-function renderSortableStandingsTable(containerId, rows, showPayouts){
+function renderSortableStandingsTable(containerId, rows, showPayouts, hideTies){
   const el = document.getElementById(containerId);
   if(!el) return;
   const data = rows.slice();
@@ -1786,7 +1788,7 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
     { key: 'teamName', label: 'Team', align: '' },
     { key: 'wins', label: 'W', align: 'r grp', title: 'Wins' },
     { key: 'losses', label: 'L', align: 'r', title: 'Losses' },
-    { key: 'ties', label: 'T', align: 'r', title: 'Ties' },
+    ...(hideTies ? [] : [{ key: 'ties', label: 'T', align: 'r', title: 'Ties' }]),
     { key: 'pct', label: 'Pct', align: 'r', title: 'Winning percentage' },
     { key: 'medianWins', label: 'Median', align: 'r grp', title: "Record against each week's league median score" },
     { key: 'allPlayWins', label: 'All-Play', align: 'r', title: 'Record if you played every team every week' },
