@@ -990,6 +990,8 @@ function attachBoxscores(){
 // Clicking a game that has a box score shows it under the bracket.
 // Until round3 is in data.js, the championship and 3rd place games are drawn from the
 // Round 2 results, with TBD for any game that hasn't been played.
+// A game with no final yet shows its LIVE_SCORES for that round's week, marked "In progress";
+// it has no winner, so the next round stays TBD.
 // Pass link (a URL) to make every game a link there instead of a box score button.
 function renderPlayoffBracket(s, year, link){
   const p = { ...(s.playoffs || {}) };
@@ -1023,16 +1025,25 @@ function renderPlayoffBracket(s, year, link){
     p.round1.games.forEach(g1 => { if(!r1.includes(g1)) r1.push(g1); });
   }
 
+  const liveFor = (g, roundKey) => {
+    if(g.awayScore || g.homeScore || typeof LIVE_SCORES === 'undefined') return null;
+    const wk = ((p[roundKey].label || '').match(/Week \d+/) || [])[0];
+    const live = (LIVE_SCORES[year] || {})[wk];
+    return live && g.away in live && g.home in live ? live : null;
+  };
+
   const gameBox = (g, roundKey, extraCls = '') => {
     const idx = (p[roundKey].games || []).indexOf(g);
     const w = winnerOf(g);
     const played = g.awayScore > 0 || g.homeScore > 0;
+    const live = liveFor(g, roundKey);
     const side = (team, mgr, score) => `<div class="bk-team${team === w ? ' bk-win' : ''}">
         <span class="bk-seed">${seedOf(team, mgr)}</span>
         <span class="bk-name">${team}</span>
-        <span class="bk-score">${played ? Number(score).toFixed(1) : ''}</span>
+        <span class="bk-score">${played || live ? Number(live ? live[team] : score).toFixed(1) : ''}</span>
       </div>`;
-    const inner = side(g.away, g.awayMgr, g.awayScore) + side(g.home, g.homeMgr, g.homeScore);
+    const inner = side(g.away, g.awayMgr, g.awayScore) + side(g.home, g.homeMgr, g.homeScore)
+      + (live ? '<div class="bk-live">In progress</div>' : '');
     if(link) return `<a class="bk-game ${extraCls}" href="${link}">${inner}</a>`;
     return g.boxscore
       ? `<button type="button" class="bk-game ${extraCls}" data-bk="${roundKey}:${idx}" aria-label="${g.away} vs ${g.home} box score">${inner}</button>`
