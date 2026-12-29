@@ -81,9 +81,9 @@ const TEAMS = [
     "gamesT": 0,
     "winPct": 0.5455,
     "playoffApp": 12,
-    "playoffW": 11,
+    "playoffW": 12,
     "playoffL": 11,
-    "playoffWinPct": 0.5,
+    "playoffWinPct": 0.5217,
     "totalPF": 21054.5,
     "totalPA": 20779.8,
     "seasonAvgPF": 1315.91,
@@ -232,8 +232,8 @@ const TEAMS = [
     "winPct": 0.4767,
     "playoffApp": 5,
     "playoffW": 5,
-    "playoffL": 5,
-    "playoffWinPct": 0.5,
+    "playoffL": 6,
+    "playoffWinPct": 0.4545,
     "totalPF": 16929.9,
     "totalPA": 16976.4,
     "seasonAvgPF": 1302.3,
@@ -13375,10 +13375,36 @@ const SEASONS = {
           {
             "away": "Fantasy Football Team",
             "awayMgr": "Aaron Burns",
+            "awayScore": 100.6,
+            "homeScore": 139.3,
+            "homeMgr": "Zach Sizemore",
+            "home": "The Deplorables"
+          }
+        ]
+      },
+      "round3": {
+        "label": "Round 3 / Championship (Week 17)",
+        "games": [
+          {
+            "away": "Lincoln Legends",
+            "awayMgr": "Tyler Cummings",
             "awayScore": 0,
             "homeScore": 0,
             "homeMgr": "Zach Sizemore",
             "home": "The Deplorables"
+          }
+        ]
+      },
+      "thirdPlace": {
+        "label": "Round 3 / 3rd Place (Week 17)",
+        "games": [
+          {
+            "away": "Fantasy Football Team",
+            "awayMgr": "Aaron Burns",
+            "awayScore": 0,
+            "homeScore": 0,
+            "homeMgr": "Sonny Wright",
+            "home": "George's Gangstas"
           }
         ]
       }
@@ -14184,13 +14210,13 @@ const PAID_STATUS = {
 // Homepage "Top Headlines" widget — general NFL news, unrelated to league
 // history. Update this list periodically to keep it current.
 const NFL_HEADLINES = [
+  { title: "The championship is set (Week 17): No. 6 Lincoln Legends vs. No. 2 The Deplorables. Lincoln Legends won their Week 11 game 109.8-66.2, but The Deplorables knocked them out of the 2025 semifinals 133.0-104.5.", url: "season.html?year=2026#playoffs" },
+  { title: "No. 2 The Deplorables beat No. 4 Fantasy Football Team 139.3-100.6 to return to the championship game, led by Josh Allen (26.1), Jahmyr Gibbs (22.4), and Pat Bryant (22.1). They are the defending champions.", url: "season.html?year=2026#playoffs" },
   { title: "No. 6 Lincoln Legends rout No. 1 George's Gangstas 131.0-63.9 to reach the championship game, led by Samaje Perine (30.1), George Pickens (26.3), and D'Andre Swift (21.0).", url: "season.html?year=2026#playoffs" },
-  { title: "Lincoln Legends are in the championship game for the first time since 2014, when they were also the No. 6 seed. They will play the winner of Fantasy Football Team and The Deplorables in Week 17.", url: "season.html?year=2026#playoffs" },
-  { title: "Fantasy Football Team and The Deplorables meet in a rematch of the 2025 championship game, which The Deplorables won 142.5-93.1. The Deplorables also won both meetings this season, 131.3-98.2 in Week 3 and 148.4-111.8 in Week 14.", url: "season.html?year=2026#playoffs" },
+  { title: "Lincoln Legends are in the championship game for the first time since 2014, when they were also the No. 6 seed.", url: "season.html?year=2026#playoffs" },
+  { title: "George's Gangstas and Fantasy Football Team play for third place in Week 17. Fantasy Football Team won their Week 6 game 117.5-112.3.", url: "season.html?year=2026#playoffs" },
   { title: "George's Gangstas, the No. 1 seed at 10-4, drop to the third-place game after scoring 63.9, their second-lowest score of the season. Kenneth Walker III (15.6) was their top starter, and five of their eight starters scored 6.0 or less.", url: "season.html?year=2026#playoffs" },
-  { title: "Samaje Perine had 2.6 points on Lincoln Legends' bench in each of the previous two weeks. He started in the semifinal and scored 30.1, the most of any player in the game.", url: "season.html?year=2026#playoffs" },
-  { title: "No. 6 Lincoln Legends knock out No. 3 Prino's Powerhouse 116.6-86.3 behind Dak Prescott (28.0), Chuba Hubbard (24.5), and Ja'Marr Chase (22.6), their second win over Prino in two weeks.", url: "season.html?year=2026#playoffs" },
-  { title: "No. 4 Fantasy Football Team put all eight starters in double figures and roll past No. 5 Free Agents 142.2-107.3, led by Jordan Love (27.3), DJ Moore (26.3), and Sean Tucker (21.3).", url: "season.html?year=2026#playoffs" }
+  { title: "Samaje Perine had 2.6 points on Lincoln Legends' bench in each of the previous two weeks. He started in the semifinal and scored 30.1, the most of any player in the game.", url: "season.html?year=2026#playoffs" }
 ];
 
 const SURVIVOR = {
