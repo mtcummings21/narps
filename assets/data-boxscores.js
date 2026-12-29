@@ -15678,6 +15678,178 @@ const BOXSCORES = {
             "pts": 7
           }
         ]
+      },
+      {
+        "away": [
+          {
+            "slot": "QB",
+            "pos": "QB",
+            "player": "Jordan Love",
+            "pts": 15.2
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "James Cook III",
+            "pts": 11.6
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Travis Etienne Jr.",
+            "pts": 6.2
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Justin Jefferson",
+            "pts": 8.9
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "DJ Moore",
+            "pts": 12.5
+          },
+          {
+            "slot": "TE",
+            "pos": "TE",
+            "player": "George Kittle",
+            "pts": 3.7
+          },
+          {
+            "slot": "FLEX",
+            "pos": "WR",
+            "player": "Garrett Wilson",
+            "pts": 22.1
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Sean Tucker",
+            "pts": 20.4
+          }
+        ],
+        "home": [
+          {
+            "slot": "QB",
+            "pos": "QB",
+            "player": "Josh Allen",
+            "pts": 26.1
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Bhayshul Tuten",
+            "pts": 11.5
+          },
+          {
+            "slot": "RB",
+            "pos": "RB",
+            "player": "Kyle Monangai",
+            "pts": 7.3
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Pat Bryant",
+            "pts": 22.1
+          },
+          {
+            "slot": "WR",
+            "pos": "WR",
+            "player": "Khalil Shakir",
+            "pts": 19.8
+          },
+          {
+            "slot": "TE",
+            "pos": "TE",
+            "player": "Isaiah Likely",
+            "pts": 19.1
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Jahmyr Gibbs",
+            "pts": 22.4
+          },
+          {
+            "slot": "FLEX",
+            "pos": "RB",
+            "player": "Aaron Jones Sr.",
+            "pts": 11
+          }
+        ],
+        "awayBench": [
+          {
+            "slot": "BE",
+            "pos": "QB",
+            "player": "Cam Ward",
+            "pts": 8.5
+          },
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Jonathon Brooks",
+            "pts": 2.5
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Germie Bernard",
+            "pts": 6.8
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Stefon Diggs",
+            "pts": 1.2
+          },
+          {
+            "slot": "BE",
+            "pos": "TE",
+            "player": "T.J. Hockenson",
+            "pts": 6.4
+          },
+          {
+            "slot": "IR",
+            "pos": "RB",
+            "player": "Kenny Gainwell",
+            "pts": 0
+          }
+        ],
+        "homeBench": [
+          {
+            "slot": "BE",
+            "pos": "RB",
+            "player": "Rico Dowdle",
+            "pts": 3.6
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Drake London",
+            "pts": 0
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Davante Adams",
+            "pts": 0
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Deebo Samuel Sr.",
+            "pts": 0
+          },
+          {
+            "slot": "BE",
+            "pos": "WR",
+            "player": "Tank Dell",
+            "pts": 0
+          }
+        ]
       }
     ]
   },
