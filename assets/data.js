@@ -14137,18 +14137,13 @@ const PLAYOFF_ELIMINATED = {
 
 const TEAM_SCHEDULE_YEARS = ["2026"];
 
-// In-progress scores for the current fantasy week, shown only on the homepage scoreboard
-// strip. Teams not listed show 0.0. Once the week's final scores go into the schedule, the
+// In-progress scores for the current fantasy week, shown on the homepage scoreboard
+// strip and, in the playoffs, in the bracket. Teams not listed show 0.0. Once the week's final scores go into the schedule, the
 // strip switches to finals on its own and these numbers are no longer used.
 const LIVE_SCORES = {
   "2026": {
-    "Week 7": {
-      "Kareem Pie": 73.5, "Fantasy Football Team": 60.9,
-      "Lincoln Legends": 76.7, "ACLiens": 86.6,
-      "George's Gangstas": 58.4, "The Deplorables": 60.8,
-      "Route 2 Ravers": 69.3, "Prino's Powerhouse": 103.5,
-      "Business as Usual": 87.5, "Arabian Stallions": 88.7,
-      "Money Badgers": 99.2, "Free Agents": 120.9
+    "Week 16": {
+      "Fantasy Football Team": 100.6, "The Deplorables": 131.6
     }
   }
 };
@@ -14156,7 +14151,7 @@ const LIVE_SCORES = {
 // Matchups in the live week that are already final (list either team). The homepage strip
 // bolds the winner and puts them on top for these games; the rest stay "in progress".
 const LIVE_FINAL = {
-  "2026": { "Week 7": [] }
+  "2026": { "Week 16": [] }
 };
 
 // Short team names for the phone-size standings race chart on the season page. Any team not listed
@@ -17280,7 +17275,8 @@ const PREMIER_LEAGUE = {
         { week: 14, team: "Newcastle United", opponent: "Sunderland",     venue: "H", score: "0–1", result: "L" },
         { week: 15, team: "Brighton",          opponent: "Everton",        venue: "H", score: "2–1", result: "W" },
         { week: 16, team: "Arsenal",           opponent: "Manchester United", venue: "H", score: "3–2", result: "W" },
-        { week: 17, team: "Bournemouth",       opponent: "Tottenham",      venue: "A", score: "0–1", result: "L" }
+        { week: 17, team: "Bournemouth",       opponent: "Tottenham",      venue: "A", score: "0–1", result: "L" },
+        { week: 18, team: "Sunderland",        opponent: "Manchester United", venue: "A" }
       ]}
     ]
   }

@@ -1896,6 +1896,7 @@ button.bk-game.bk-active{ border-color: var(--red); box-shadow: 0 0 0 1px var(--
 .bk-seed{ font-family: var(--mono); font-size: 0.72rem; color: var(--text-soft); font-weight: 500; }
 .bk-name{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bk-score{ font-family: var(--mono); font-size: 0.82rem; }
+.bk-live{ padding: 4px 12px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.72rem; color: var(--red); }
 .bk-link{ position: relative; }
 .bk-link--straight::before{
   content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--line);
@@ -2266,6 +2267,9 @@ tbody tr.my-team > .pin-col:first-child{ box-shadow: inset 3px 0 0 var(--my-team
 @media (max-width: 560px){
   .pl-usage thead th, .pl-usage tbody td{ padding-left:6px; padding-right:6px; }
   .pl-usage td.name-cell{ padding-right:8px; }
+  /* Premier Pick 2 page: the table fills the phone's width */
+  .table-scroll:has(.pl-usage.pl-sortable){ width:100%; }
+  .pl-usage.pl-sortable{ width:100%; }
 }
 /* Club Usage: sortable headers */
 .pl-sort-hint{ font-size:0.8rem; margin:-4px 0 8px; }
