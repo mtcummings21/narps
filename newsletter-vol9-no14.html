@@ -90,16 +90,18 @@
   .nl-race-legends text, .nl-race-deplorables text{ font-weight:700; }
   table.nl-champs{ width:100%; table-layout:fixed; border-collapse:collapse; }
   table.nl-champs th, table.nl-champs td{ padding:9px 8px; vertical-align:middle; white-space:normal; font-size:0.93rem; line-height:1.3; }
-  table.nl-champs .nl-ch-year{ width:64px; text-align:left; color:var(--text-soft); }
-  table.nl-champs .nl-ch-win{ text-align:right; font-weight:700; color:var(--navy); }
+  table.nl-champs .nl-ch-year{ width:64px; text-align:left; }
+  table.nl-champs td.nl-ch-year{ color:var(--text-soft); }
+  table.nl-champs .nl-ch-win{ text-align:right; }
+  table.nl-champs td.nl-ch-win{ font-weight:700; color:var(--navy); }
   table.nl-champs .nl-ch-score{ width:130px; text-align:center; white-space:nowrap; font-family:var(--mono); }
   table.nl-champs .nl-ch-lose{ text-align:left; }
-  table.nl-champs th.nl-ch-win{ color:inherit; }
   table.nl-champs small{ display:block; font-size:0.8rem; font-weight:400; color:var(--text-soft); }
   @media (max-width: 600px){
     table.nl-champs th, table.nl-champs td{ padding:8px 4px; font-size:0.82rem; }
     table.nl-champs .nl-ch-year{ width:42px; }
-    table.nl-champs .nl-ch-score{ width:98px; font-size:0.78rem; }
+    table.nl-champs .nl-ch-score{ width:98px; }
+    table.nl-champs td.nl-ch-score{ font-size:0.78rem; }
   }
 </style>
 </head>
