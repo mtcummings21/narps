@@ -14135,13 +14135,8 @@ const TEAM_SCHEDULE_YEARS = ["2026"];
 // strip switches to finals on its own and these numbers are no longer used.
 const LIVE_SCORES = {
   "2026": {
-    "Week 7": {
-      "Kareem Pie": 73.5, "Fantasy Football Team": 60.9,
-      "Lincoln Legends": 76.7, "ACLiens": 86.6,
-      "George's Gangstas": 58.4, "The Deplorables": 60.8,
-      "Route 2 Ravers": 69.3, "Prino's Powerhouse": 103.5,
-      "Business as Usual": 87.5, "Arabian Stallions": 88.7,
-      "Money Badgers": 99.2, "Free Agents": 120.9
+    "Week 16": {
+      "Fantasy Football Team": 100.6, "The Deplorables": 120.7
     }
   }
 };
@@ -14149,7 +14144,7 @@ const LIVE_SCORES = {
 // Matchups in the live week that are already final (list either team). The homepage strip
 // bolds the winner and puts them on top for these games; the rest stay "in progress".
 const LIVE_FINAL = {
-  "2026": { "Week 7": [] }
+  "2026": { "Week 16": [] }
 };
 
 // Short team names for the phone-size standings race chart on the season page. Any team not listed
