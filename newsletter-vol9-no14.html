@@ -94,13 +94,14 @@
   table.nl-champs td.nl-ch-year{ color:var(--text-soft); }
   table.nl-champs .nl-ch-win{ text-align:right; }
   table.nl-champs td.nl-ch-win{ font-weight:700; color:var(--navy); }
-  table.nl-champs .nl-ch-score{ width:130px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; font-family:var(--mono); }
+  table.nl-champs th.nl-ch-score{ width:140px; text-align:center; }
+  table.nl-champs td.nl-ch-score{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; font-family:var(--mono); }
   table.nl-champs .nl-ch-lose{ text-align:left; }
   table.nl-champs small{ display:block; font-size:0.8rem; font-weight:400; color:var(--text-soft); }
   @media (max-width: 600px){
     table.nl-champs th, table.nl-champs td{ padding:8px 4px; font-size:0.82rem; }
     table.nl-champs .nl-ch-year{ width:42px; }
-    table.nl-champs .nl-ch-score{ width:98px; }
+    table.nl-champs th.nl-ch-score{ width:100px; }
     table.nl-champs td.nl-ch-score{ font-size:0.78rem; }
   }
 </style>
@@ -221,23 +222,23 @@
   <div class="nl-section">
     <h2 id="championship-history">Championship Matchups</h2>
     <table class="nl-champs">
-      <thead><tr><th class="nl-ch-year">Year</th><th class="nl-ch-win">Champion</th><th class="nl-ch-score">Score</th><th class="nl-ch-lose">Runner-Up</th></tr></thead>
+      <thead><tr><th class="nl-ch-year">Year</th><th class="nl-ch-win">Champion</th><th class="nl-ch-score" colspan="2">Score</th><th class="nl-ch-lose">Runner-Up</th></tr></thead>
       <tbody>
-        <tr><td class="nl-ch-year">2011</td><td class="nl-ch-win">Rookie Sensations<small>Wright</small></td><td class="nl-ch-score"><b>153.0</b> - 129.0</td><td class="nl-ch-lose">The Last of the Mehicans<small>Rapp</small></td></tr>
-        <tr><td class="nl-ch-year">2012</td><td class="nl-ch-win">Prino’s Powerhouse<small>Prino</small></td><td class="nl-ch-score"><b>100.0</b> - 94.0</td><td class="nl-ch-lose">Rookie Sensations<small>Wright</small></td></tr>
-        <tr><td class="nl-ch-year">2013</td><td class="nl-ch-win">Money Badgers<small>Clay</small></td><td class="nl-ch-score"><b>157.7</b> - 100.9</td><td class="nl-ch-lose">ACLiens<small>Rapp</small></td></tr>
-        <tr><td class="nl-ch-year">2014*</td><td class="nl-ch-win">ACLiens<small>Rapp</small></td><td class="nl-ch-score"><b>236.9</b> - 216.1</td><td class="nl-ch-lose">Commish’s Crusaders<small>Cummings</small></td></tr>
-        <tr><td class="nl-ch-year">2015</td><td class="nl-ch-win">Prino’s Powerhouse<small>Prino</small></td><td class="nl-ch-score"><b>124.0</b> - 82.3</td><td class="nl-ch-lose">George’s Gangstas<small>Wright</small></td></tr>
-        <tr><td class="nl-ch-year">2016</td><td class="nl-ch-win">ACLiens<small>Rapp</small></td><td class="nl-ch-score"><b>114.5</b> - 108.0</td><td class="nl-ch-lose">King of the NARPS<small>Sizemore</small></td></tr>
-        <tr><td class="nl-ch-year">2017</td><td class="nl-ch-win">Prino’s Powerhouse<small>Prino</small></td><td class="nl-ch-score"><b>97.3</b> - 91.8</td><td class="nl-ch-lose">Money Badgers<small>Clay</small></td></tr>
-        <tr><td class="nl-ch-year">2018</td><td class="nl-ch-win">Prino’s Powerhouse<small>Prino</small></td><td class="nl-ch-score"><b>153.0</b> - 131.7</td><td class="nl-ch-lose">The Deplorables<small>Sizemore</small></td></tr>
-        <tr><td class="nl-ch-year">2019</td><td class="nl-ch-win">Business as Usual<small>West</small></td><td class="nl-ch-score"><b>90.9</b> - 79.8</td><td class="nl-ch-lose">George’s Gangstas<small>Wright</small></td></tr>
-        <tr><td class="nl-ch-year">2020</td><td class="nl-ch-win">Free Agents<small>Hickman</small></td><td class="nl-ch-score"><b>186.2</b> - 96.7</td><td class="nl-ch-lose">Prino’s Powerhouse<small>Prino</small></td></tr>
-        <tr><td class="nl-ch-year">2021</td><td class="nl-ch-win">Business as Usual<small>West</small></td><td class="nl-ch-score"><b>147.7</b> - 92.8</td><td class="nl-ch-lose">Money Badgers<small>Clay</small></td></tr>
-        <tr><td class="nl-ch-year">2022</td><td class="nl-ch-win">Arabian Stallions<small>Salameh</small></td><td class="nl-ch-score"><b>100.3</b> - 51.0</td><td class="nl-ch-lose">George’s Gangstas<small>Wright</small></td></tr>
-        <tr><td class="nl-ch-year">2023</td><td class="nl-ch-win">Money Badgers<small>Clay</small></td><td class="nl-ch-score"><b>81.3</b> - 69.5</td><td class="nl-ch-lose">Fantasy Football Team<small>Burns</small></td></tr>
-        <tr><td class="nl-ch-year">2024</td><td class="nl-ch-win">ACLiens<small>Rapp</small></td><td class="nl-ch-score"><b>139.0</b> - 81.8</td><td class="nl-ch-lose">Prino’s Powerhouse<small>Prino</small></td></tr>
-        <tr><td class="nl-ch-year">2025</td><td class="nl-ch-win">The Deplorables<small>Sizemore</small></td><td class="nl-ch-score"><b>142.5</b> - 93.1</td><td class="nl-ch-lose">Fantasy Football Team<small>Burns</small></td></tr>
+        <tr><td class="nl-ch-year">2011</td><td class="nl-ch-win">Rookie Sensations<small>Wright</small></td><td class="nl-ch-score"><b>153.0</b></td><td class="nl-ch-score">129.0</td><td class="nl-ch-lose">The Last of the Mehicans<small>Rapp</small></td></tr>
+        <tr><td class="nl-ch-year">2012</td><td class="nl-ch-win">Prino’s Powerhouse<small>Prino</small></td><td class="nl-ch-score"><b>100.0</b></td><td class="nl-ch-score">94.0</td><td class="nl-ch-lose">Rookie Sensations<small>Wright</small></td></tr>
+        <tr><td class="nl-ch-year">2013</td><td class="nl-ch-win">Money Badgers<small>Clay</small></td><td class="nl-ch-score"><b>157.7</b></td><td class="nl-ch-score">100.9</td><td class="nl-ch-lose">ACLiens<small>Rapp</small></td></tr>
+        <tr><td class="nl-ch-year">2014*</td><td class="nl-ch-win">ACLiens<small>Rapp</small></td><td class="nl-ch-score"><b>236.9</b></td><td class="nl-ch-score">216.1</td><td class="nl-ch-lose">Commish’s Crusaders<small>Cummings</small></td></tr>
+        <tr><td class="nl-ch-year">2015</td><td class="nl-ch-win">Prino’s Powerhouse<small>Prino</small></td><td class="nl-ch-score"><b>124.0</b></td><td class="nl-ch-score">82.3</td><td class="nl-ch-lose">George’s Gangstas<small>Wright</small></td></tr>
+        <tr><td class="nl-ch-year">2016</td><td class="nl-ch-win">ACLiens<small>Rapp</small></td><td class="nl-ch-score"><b>114.5</b></td><td class="nl-ch-score">108.0</td><td class="nl-ch-lose">King of the NARPS<small>Sizemore</small></td></tr>
+        <tr><td class="nl-ch-year">2017</td><td class="nl-ch-win">Prino’s Powerhouse<small>Prino</small></td><td class="nl-ch-score"><b>97.3</b></td><td class="nl-ch-score">91.8</td><td class="nl-ch-lose">Money Badgers<small>Clay</small></td></tr>
+        <tr><td class="nl-ch-year">2018</td><td class="nl-ch-win">Prino’s Powerhouse<small>Prino</small></td><td class="nl-ch-score"><b>153.0</b></td><td class="nl-ch-score">131.7</td><td class="nl-ch-lose">The Deplorables<small>Sizemore</small></td></tr>
+        <tr><td class="nl-ch-year">2019</td><td class="nl-ch-win">Business as Usual<small>West</small></td><td class="nl-ch-score"><b>90.9</b></td><td class="nl-ch-score">79.8</td><td class="nl-ch-lose">George’s Gangstas<small>Wright</small></td></tr>
+        <tr><td class="nl-ch-year">2020</td><td class="nl-ch-win">Free Agents<small>Hickman</small></td><td class="nl-ch-score"><b>186.2</b></td><td class="nl-ch-score">96.7</td><td class="nl-ch-lose">Prino’s Powerhouse<small>Prino</small></td></tr>
+        <tr><td class="nl-ch-year">2021</td><td class="nl-ch-win">Business as Usual<small>West</small></td><td class="nl-ch-score"><b>147.7</b></td><td class="nl-ch-score">92.8</td><td class="nl-ch-lose">Money Badgers<small>Clay</small></td></tr>
+        <tr><td class="nl-ch-year">2022</td><td class="nl-ch-win">Arabian Stallions<small>Salameh</small></td><td class="nl-ch-score"><b>100.3</b></td><td class="nl-ch-score">51.0</td><td class="nl-ch-lose">George’s Gangstas<small>Wright</small></td></tr>
+        <tr><td class="nl-ch-year">2023</td><td class="nl-ch-win">Money Badgers<small>Clay</small></td><td class="nl-ch-score"><b>81.3</b></td><td class="nl-ch-score">69.5</td><td class="nl-ch-lose">Fantasy Football Team<small>Burns</small></td></tr>
+        <tr><td class="nl-ch-year">2024</td><td class="nl-ch-win">ACLiens<small>Rapp</small></td><td class="nl-ch-score"><b>139.0</b></td><td class="nl-ch-score">81.8</td><td class="nl-ch-lose">Prino’s Powerhouse<small>Prino</small></td></tr>
+        <tr><td class="nl-ch-year">2025</td><td class="nl-ch-win">The Deplorables<small>Sizemore</small></td><td class="nl-ch-score"><b>142.5</b></td><td class="nl-ch-score">93.1</td><td class="nl-ch-lose">Fantasy Football Team<small>Burns</small></td></tr>
       </tbody>
     </table>
     <p class="nl-lede" style="margin:16px 0 6px;"><strong>Average championship score:</strong> <span style="white-space:nowrap;">126.5 - 94.9</span></p>
