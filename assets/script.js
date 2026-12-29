@@ -1122,13 +1122,13 @@ function renderHomeBracket(sectionId){
   const link = `season.html?year=${year}#playoffs`;
   const bracket = renderPlayoffBracket(SEASONS[year], year, link);
   if(!bracket) return;
-  el.innerHTML = `<div class="wrap">
+  el.innerHTML = `<div class="wrap"><div class="home-bracket-card">
     <div class="section-head">
       <h2 class="section-title">${year} Playoffs</h2>
     </div>
     ${bracket}
     <p class="home-bracket-more"><a href="${link}">Playoff box scores</a></p>
-  </div>`;
+  </div></div>`;
   el.hidden = false;
 }
 

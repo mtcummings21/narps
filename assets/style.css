@@ -1914,6 +1914,9 @@ button.bk-game.bk-active{ border-color: var(--red); box-shadow: 0 0 0 1px var(--
 .bk-hint{ font-size: 0.85rem; margin: 6px 0 0; }
 .home-bracket{ padding: 20px 0 24px; border-top: none; }
 .home-bracket[hidden]{ display: none; }
+.home-bracket-card{ border: 2px solid var(--navy); border-radius: var(--radius); padding: 20px 24px; }
+.home-bracket-card .section-head{ margin-top: 0; margin-bottom: 10px; }
+@media (max-width: 899px){ .home-bracket-card{ padding: 16px; } }
 .home-bracket-more{ margin: 10px 0 0; }
 .home-bracket-more a{ font-size: 0.95rem; text-decoration: underline; color: var(--blue); }
 .bk-box-title{ font-family: var(--display); font-size: 1.1rem; margin: 18px 0 10px; color: var(--navy); }
