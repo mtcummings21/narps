@@ -987,6 +987,7 @@ function attachBoxscores(){
 // Columns for each round present (Round 1, Round 2, Championship), with connector
 // lines between them and the 3rd place game under the championship. Round 1 games
 // are reordered so each lines up with the Round 2 game its winner played in.
+// The better seed is on the top line of every game.
 // Clicking a game that has a box score shows it under the bracket.
 // Until round3 is in data.js, the championship and 3rd place games are drawn from the
 // Round 2 results, with TBD for any game that hasn't been played.
@@ -1042,7 +1043,9 @@ function renderPlayoffBracket(s, year, link){
         <span class="bk-name">${team}</span>
         <span class="bk-score">${played || live ? Number(live ? live[team] : score).toFixed(1) : ''}</span>
       </div>`;
-    const inner = side(g.away, g.awayMgr, g.awayScore) + side(g.home, g.homeMgr, g.homeScore)
+    const away = side(g.away, g.awayMgr, g.awayScore), home = side(g.home, g.homeMgr, g.homeScore);
+    const awayOnTop = seedOf(g.away, g.awayMgr) < seedOf(g.home, g.homeMgr);
+    const inner = (awayOnTop ? away + home : home + away)
       + (live ? '<div class="bk-live">In progress</div>' : '');
     if(link) return `<a class="bk-game ${extraCls}" href="${link}">${inner}</a>`;
     return g.boxscore
