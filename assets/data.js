@@ -17081,7 +17081,7 @@ const PREMIER_LEAGUE = {
         "Everton": "H", "Coventry City": "A", "Leeds United": "H", "Tottenham": "T",
         "Arsenal": "H", "Hull City": "T", "Fulham": "H", "Newcastle United": "A",
         "Nottingham Forest": "H", "Manchester City": "T", "Brighton": "H", "Brentford": "H",
-        "Crystal Palace": "H?", "Liverpool": "H", "Ipswich Town": "H", "Bournemouth": "T",
+        "Crystal Palace": "H", "Liverpool": "H", "Ipswich Town": "H", "Bournemouth": "T",
         "Sunderland": "H", "Chelsea": "A", "Manchester United": "H", "Aston Villa": "T"
       }
     },
