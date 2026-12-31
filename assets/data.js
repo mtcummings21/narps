@@ -17002,6 +17002,32 @@ const PL_TABLE_SHORT_NAME = {
   "Bournemouth": "B'mouth", "Manchester United": "Man Utd", "Nottingham Forest": "Forest"
 };
 
+// 2026-27 shirt colors for the schedule's kit swatches: [main color, second color, pattern].
+// Pattern: 'stripes' (vertical), 'pinstripes' or 'sash'; left out = plain shirt, one color.
+// H = home, A = away, T = third. Only kits that appear in PREMIER_LEAGUE[year].kits need an entry.
+const PL_KITS = {
+  "Arsenal": { H: ["#DB0007"] },
+  "Aston Villa": { T: ["#BFE3F2"] },
+  "Bournemouth": { T: ["#F3EEDF"] },
+  "Brentford": { H: ["#D20000", "#FFFFFF", "stripes"] },
+  "Brighton": { H: ["#0057B8", "#FFFFFF", "pinstripes"] },
+  "Chelsea": { A: ["#141414"] },
+  "Coventry City": { A: ["#F3EEDF"] },
+  "Crystal Palace": { H: ["#FFFFFF", "#1B458F", "sash"] },
+  "Everton": { H: ["#003399"] },
+  "Fulham": { H: ["#FFFFFF"] },
+  "Hull City": { T: ["#2350C4"] },
+  "Ipswich Town": { H: ["#0044A9"] },
+  "Leeds United": { H: ["#FFFFFF"] },
+  "Liverpool": { H: ["#C8102E"] },
+  "Manchester City": { T: ["#FFFFFF"] },
+  "Manchester United": { H: ["#DA291C"] },
+  "Newcastle United": { A: ["#1B2440"] },
+  "Nottingham Forest": { H: ["#DD0000"] },
+  "Sunderland": { H: ["#E0001B", "#FFFFFF", "stripes"] },
+  "Tottenham": { T: ["#6A3FA0"] }
+};
+
 const PREMIER_LEAGUE = {
   "2026": {
     season: "2026–27",
@@ -17047,6 +17073,17 @@ const PREMIER_LEAGUE = {
       36: [["2027-05-15T14:00Z", "Arsenal", "Nottingham Forest"], ["2027-05-15T14:00Z", "Aston Villa", "Newcastle United"], ["2027-05-15T14:00Z", "Chelsea", "Everton"], ["2027-05-15T14:00Z", "Coventry City", "Tottenham"], ["2027-05-15T14:00Z", "Crystal Palace", "Brighton"], ["2027-05-15T14:00Z", "Hull City", "Fulham"], ["2027-05-15T14:00Z", "Ipswich Town", "Manchester City"], ["2027-05-15T14:00Z", "Liverpool", "Brentford"], ["2027-05-15T14:00Z", "Manchester United", "Leeds United"], ["2027-05-15T14:00Z", "Sunderland", "Bournemouth"]],
       37: [["2027-05-23T14:00Z", "Bournemouth", "Chelsea"], ["2027-05-23T14:00Z", "Brentford", "Hull City"], ["2027-05-23T14:00Z", "Brighton", "Liverpool"], ["2027-05-23T14:00Z", "Everton", "Arsenal"], ["2027-05-23T14:00Z", "Fulham", "Coventry City"], ["2027-05-23T14:00Z", "Leeds United", "Sunderland"], ["2027-05-23T14:00Z", "Manchester City", "Aston Villa"], ["2027-05-23T14:00Z", "Newcastle United", "Crystal Palace"], ["2027-05-23T14:00Z", "Nottingham Forest", "Ipswich Town"], ["2027-05-23T14:00Z", "Tottenham", "Manchester United"]],
       38: [["2027-05-30T15:00Z", "Arsenal", "Brighton"], ["2027-05-30T15:00Z", "Aston Villa", "Tottenham"], ["2027-05-30T15:00Z", "Chelsea", "Brentford"], ["2027-05-30T15:00Z", "Coventry City", "Nottingham Forest"], ["2027-05-30T15:00Z", "Crystal Palace", "Leeds United"], ["2027-05-30T15:00Z", "Hull City", "Newcastle United"], ["2027-05-30T15:00Z", "Ipswich Town", "Everton"], ["2027-05-30T15:00Z", "Liverpool", "Bournemouth"], ["2027-05-30T15:00Z", "Manchester United", "Fulham"], ["2027-05-30T15:00Z", "Sunderland", "Manchester City"]]
+    },
+    // Kits by matchweek: { club: "H" | "A" | "T" }. A "?" after the letter = expected, not confirmed as worn.
+    // Weeks left out show no kit labels. Colors are in PL_KITS.
+    kits: {
+      10: {
+        "Everton": "H", "Coventry City": "A", "Leeds United": "H", "Tottenham": "T",
+        "Arsenal": "H", "Hull City": "T", "Fulham": "H", "Newcastle United": "A",
+        "Nottingham Forest": "H", "Manchester City": "T", "Brighton": "H", "Brentford": "H",
+        "Crystal Palace": "H?", "Liverpool": "H", "Ipswich Town": "H", "Bournemouth": "T",
+        "Sunderland": "H", "Chelsea": "A", "Manchester United": "H", "Aston Villa": "T"
+      }
     },
     // Actual Premier League results by matchweek: [home, homeGoals, awayGoals, away].
     // The league table and its race chart are computed from these; add each completed matchweek.
