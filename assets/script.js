@@ -2616,17 +2616,21 @@ function plLogo(team, size = 20){
   if(!id) return '';
   return `<img class="pl-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png" alt="" width="${size}" height="${size}" loading="lazy">`;
 }
-// Kit label for the schedule: shirt swatch plus Home / Away / Third. code = "H", "A", "T", or with "?" when expected.
-function plKitTag(team, code){
-  if(!code) return '';
-  const type = code[0], expected = code.endsWith('?');
-  const label = { H: 'Home', A: 'Away', T: 'Third' }[type];
-  if(!label) return '';
+// Kits on the schedule. code = "H", "A", "T", or with "?" when expected.
+const PL_KIT_LABEL = { H: 'Home', A: 'Away', T: 'Third' };
+// Shirt-color box shown in place of the crest; '' when the kit or its colors aren't known.
+function plKitSwatch(team, code){
+  const type = (code || '')[0];
   const [c1, c2, pattern] = (typeof PL_KITS !== 'undefined' && PL_KITS[team] && PL_KITS[team][type]) || [];
-  const bg = !c1 ? '' : pattern === 'stripes' ? `repeating-linear-gradient(90deg, ${c1} 0 3px, ${c2} 3px 6px)`
-    : pattern === 'pinstripes' ? `repeating-linear-gradient(90deg, ${c1} 0 3px, ${c2} 3px 4px)`
-    : pattern === 'sash' ? `linear-gradient(135deg, ${c1} 36%, ${c2} 36% 64%, ${c1} 64%)` : c1;
-  return `<span class="pl-kit${expected ? ' pl-kit--expected' : ''}" title="${team}: ${label.toLowerCase()} kit${expected ? ' (expected)' : ''}">${bg ? `<span class="pl-kit-swatch" style="background:${bg}"></span>` : ''}${label}${expected ? ' (exp.)' : ''}</span>`;
+  if(!c1) return '';
+  const bg = pattern === 'stripes' ? `repeating-linear-gradient(90deg, ${c1} 0 4px, ${c2} 4px 8px)`
+    : pattern === 'pinstripes' ? `repeating-linear-gradient(90deg, ${c1} 0 4px, ${c2} 4px 5px)`
+    : pattern === 'sash' ? `linear-gradient(135deg, ${c1} 38%, ${c2} 38% 62%, ${c1} 62%)` : c1;
+  return `<span class="pl-kit-swatch" style="background:${bg}"></span>`;
+}
+function plKitTag(code){
+  const label = PL_KIT_LABEL[(code || '')[0]];
+  return label ? `<span class="pl-kit">${label}${code.endsWith('?') ? ' (exp.)' : ''}</span>` : '';
 }
 function plClubUrl(club){ return `premier-league-club.html?club=${encodeURIComponent(club)}`; }
 function plClubLink(club, html = club){ return `<a class="pl-club-link" href="${plClubUrl(club)}">${html}</a>`; }
@@ -2937,16 +2941,16 @@ function renderPremierLeagueSchedule(containerId){
       const r = scoreOf(h, a);
       const mid = r ? `<span class="pl-sched-score">${r[1]} – ${r[2]}</span>` : `<span class="pl-sched-time">${timeFmt.format(d)}</span>`;
       return `${head}<div class="pl-sched-row">
-          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plLogo(h, 20)}</a>${plKitTag(h, kits[h])}${chips(h)}</span>
+          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plKitSwatch(h, kits[h]) || plLogo(h, 20)}</a>${plKitTag(kits[h])}${chips(h)}</span>
           ${mid}
-          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${plKitTag(a, kits[a])}${chips(a)}</span>
+          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plKitSwatch(a, kits[a]) || plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${plKitTag(kits[a])}${chips(a)}</span>
         </div>`;
     }).join('');
     const lastPlayed = Math.max(0, ...Object.keys(s.results || {}).map(Number));
     const posNote = !lastPlayed || week === weeks[0] ? ''
       : ` Places in parentheses are each club's ${week > lastPlayed + 1 ? 'current table position' : 'table position going into the matchweek'}.`;
     const kitNote = !Object.keys(kits).length ? ''
-      : ` Home, Away and Third are the kit each club wore, with its shirt color.${Object.values(kits).some(k => k.endsWith('?')) ? ' (exp.) means expected, not confirmed.' : ''}`;
+      : ` The box beside each club is the shirt color it wore; Home, Away or Third is which kit.${Object.values(kits).some(k => k.endsWith('?')) ? ' (exp.) means expected, not confirmed.' : ''}`;
     const opts = weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w} · ${range(w)}${w === current ? ' · Current' : ''}</option>`).join('');
     el.innerHTML = `
       <div class="pl-sched-nav">
