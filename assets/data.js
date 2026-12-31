@@ -1015,7 +1015,7 @@ const NEWSLETTERS = [
     "vol": 9,
     "no": 14,
     "year": 2026,
-    "title": "Championship",
+    "title": "The Final Showdown",
     "url": "newsletter-vol9-no14.html"
   }
 ];
