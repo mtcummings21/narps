@@ -17002,6 +17002,32 @@ const PL_TABLE_SHORT_NAME = {
   "Bournemouth": "B'mouth", "Manchester United": "Man Utd", "Nottingham Forest": "Forest"
 };
 
+// 2026-27 shirt colors for the schedule's kit swatches: [main color, second color, pattern].
+// Pattern: 'stripes' (vertical), 'pinstripes', 'checks', 'band' (one center stripe) or 'sash'; left out = plain shirt.
+// H = home, A = away, T = third, S = special one-off.
+const PL_KITS = {
+  "Arsenal": { H: ["#DB0007"], A: ["#1B2C50"], T: ["#FBF3A0"] },
+  "Aston Villa": { H: ["#670E36"], A: ["#141414"], T: ["#BFE3F2"] },
+  "Bournemouth": { H: ["#DA291C", "#141414", "stripes"], A: ["#9B6BE8"], T: ["#F3EEDF"] },
+  "Brentford": { H: ["#D20000", "#FFFFFF", "stripes"], A: ["#15173F"], T: ["#FFE600"] },
+  "Brighton": { H: ["#0057B8", "#FFFFFF", "pinstripes"], A: ["#FFFFFF", "#6FA8E8", "pinstripes"], T: ["#0E5A57"], S: ["#2E9BEF"] },
+  "Chelsea": { H: ["#034694"], A: ["#141414"], T: ["#FFFFFF", "#E07A80", "pinstripes"] },
+  "Coventry City": { H: ["#6CB4EE", "#FFFFFF", "stripes"], A: ["#F3EEDF"], T: ["#C58BE0"] },
+  "Crystal Palace": { H: ["#FFFFFF", "#1B458F", "sash"], A: ["#141414"], T: ["#C4122E", "#1B458F", "stripes"] },
+  "Everton": { H: ["#003399"], A: ["#FFFFFF", "#5B6B9A", "pinstripes"], T: ["#0B6B66"] },
+  "Fulham": { H: ["#FFFFFF"], A: ["#CC0000", "#141414", "checks"], T: ["#4FC3F7"] },
+  "Hull City": { H: ["#F5971D", "#141414", "stripes"], A: ["#FFFFFF"], T: ["#2350C4"] },
+  "Ipswich Town": { H: ["#0044A9"], A: ["#F7E9BC"], T: ["#141414"] },
+  "Leeds United": { H: ["#FFFFFF"], A: ["#FFDD00"], T: ["#141414"] },
+  "Liverpool": { H: ["#C8102E"], A: ["#FFFFFF"], T: ["#141414"] },
+  "Manchester City": { H: ["#9AD3F5"], A: ["#141414"], T: ["#FFFFFF", "#1C2C5B", "band"] },
+  "Manchester United": { H: ["#DA291C"], A: ["#1F3FBF"], T: ["#F6EFDC"] },
+  "Newcastle United": { H: ["#141414", "#FFFFFF", "stripes"], A: ["#1B2440"], T: ["#CDC4F0"] },
+  "Nottingham Forest": { H: ["#DD0000"], A: ["#0B3B1E"], T: ["#5BC4F1"] },
+  "Sunderland": { H: ["#E0001B", "#FFFFFF", "stripes"], A: ["#F9B9D4"], T: ["#1F3F8F"] },
+  "Tottenham": { H: ["#FFFFFF"], A: ["#17204D"], T: ["#6A3FA0"] }
+};
+
 const PREMIER_LEAGUE = {
   "2026": {
     season: "2026–27",
@@ -17047,6 +17073,30 @@ const PREMIER_LEAGUE = {
       36: [["2027-05-15T14:00Z", "Arsenal", "Nottingham Forest"], ["2027-05-15T14:00Z", "Aston Villa", "Newcastle United"], ["2027-05-15T14:00Z", "Chelsea", "Everton"], ["2027-05-15T14:00Z", "Coventry City", "Tottenham"], ["2027-05-15T14:00Z", "Crystal Palace", "Brighton"], ["2027-05-15T14:00Z", "Hull City", "Fulham"], ["2027-05-15T14:00Z", "Ipswich Town", "Manchester City"], ["2027-05-15T14:00Z", "Liverpool", "Brentford"], ["2027-05-15T14:00Z", "Manchester United", "Leeds United"], ["2027-05-15T14:00Z", "Sunderland", "Bournemouth"]],
       37: [["2027-05-23T14:00Z", "Bournemouth", "Chelsea"], ["2027-05-23T14:00Z", "Brentford", "Hull City"], ["2027-05-23T14:00Z", "Brighton", "Liverpool"], ["2027-05-23T14:00Z", "Everton", "Arsenal"], ["2027-05-23T14:00Z", "Fulham", "Coventry City"], ["2027-05-23T14:00Z", "Leeds United", "Sunderland"], ["2027-05-23T14:00Z", "Manchester City", "Aston Villa"], ["2027-05-23T14:00Z", "Newcastle United", "Crystal Palace"], ["2027-05-23T14:00Z", "Nottingham Forest", "Ipswich Town"], ["2027-05-23T14:00Z", "Tottenham", "Manchester United"]],
       38: [["2027-05-30T15:00Z", "Arsenal", "Brighton"], ["2027-05-30T15:00Z", "Aston Villa", "Tottenham"], ["2027-05-30T15:00Z", "Chelsea", "Brentford"], ["2027-05-30T15:00Z", "Coventry City", "Nottingham Forest"], ["2027-05-30T15:00Z", "Crystal Palace", "Leeds United"], ["2027-05-30T15:00Z", "Hull City", "Newcastle United"], ["2027-05-30T15:00Z", "Ipswich Town", "Everton"], ["2027-05-30T15:00Z", "Liverpool", "Bournemouth"], ["2027-05-30T15:00Z", "Manchester United", "Fulham"], ["2027-05-30T15:00Z", "Sunderland", "Manchester City"]]
+    },
+    // Kits by matchweek: { club: "H" | "A" | "T" | "S" }. A "?" after the letter = expected; drop it (or fix the letter)
+    // once the match is played. Weeks left out show crests instead. Colors are in PL_KITS.
+    // Source: the season "Kit Grid" pictures in kitgeek.co.uk's weekly kit reviews.
+    kits: {
+      1: { "Arsenal": "H", "Coventry City": "H", "Hull City": "H", "Manchester United": "T", "Everton": "H", "Crystal Palace": "H", "Ipswich Town": "H", "Sunderland": "A", "Nottingham Forest": "H", "Leeds United": "A", "Brentford": "H", "Tottenham": "A", "Brighton": "H", "Aston Villa": "A", "Manchester City": "H", "Bournemouth": "H", "Newcastle United": "H", "Liverpool": "H", "Fulham": "H", "Chelsea": "H" },
+      2: { "Crystal Palace": "H", "Manchester City": "A", "Liverpool": "H", "Nottingham Forest": "T", "Bournemouth": "H", "Everton": "A", "Coventry City": "H", "Hull City": "H", "Tottenham": "H", "Newcastle United": "A", "Chelsea": "H", "Brighton": "A", "Leeds United": "H", "Brentford": "A", "Sunderland": "H", "Fulham": "T", "Manchester United": "H", "Ipswich Town": "A", "Aston Villa": "H", "Arsenal": "T" },
+      3: { "Ipswich Town": "H", "Liverpool": "H", "Newcastle United": "H", "Bournemouth": "A", "Brentford": "H", "Sunderland": "T", "Brighton": "H", "Leeds United": "H", "Fulham": "H", "Crystal Palace": "T", "Manchester City": "H", "Coventry City": "A", "Nottingham Forest": "H", "Tottenham": "H", "Hull City": "H", "Aston Villa": "T", "Everton": "H", "Manchester United": "H", "Arsenal": "H", "Chelsea": "H" },
+      4: { "Bournemouth": "H", "Brentford": "T", "Aston Villa": "H", "Nottingham Forest": "T", "Chelsea": "H", "Hull City": "H", "Crystal Palace": "H", "Ipswich Town": "H", "Liverpool": "H", "Fulham": "H", "Tottenham": "H", "Everton": "T", "Sunderland": "H", "Arsenal": "T", "Coventry City": "H", "Brighton": "T", "Manchester United": "H", "Manchester City": "H", "Leeds United": "H", "Newcastle United": "A" },
+      5: { "Brentford": "H", "Chelsea": "A", "Tottenham": "H", "Aston Villa": "H", "Brighton": "S", "Arsenal": "H", "Everton": "H", "Ipswich Town": "A", "Newcastle United": "H", "Hull City": "T", "Nottingham Forest": "H", "Coventry City": "H", "Bournemouth": "H", "Liverpool": "A", "Leeds United": "H", "Crystal Palace": "T", "Manchester City": "H", "Sunderland": "H", "Fulham": "H", "Manchester United": "A" },
+      6: { "Arsenal": "H", "Leeds United": "A", "Aston Villa": "H", "Brentford": "T", "Chelsea": "H", "Bournemouth": "H", "Ipswich Town": "H", "Fulham": "A", "Sunderland": "H", "Brighton": "H", "Manchester United": "H", "Tottenham": "A", "Crystal Palace": "H", "Nottingham Forest": "A", "Hull City": "H", "Everton": "A", "Liverpool": "H", "Manchester City": "H", "Coventry City": "H", "Newcastle United": "T" },
+      7: { "Everton": "H", "Chelsea": "T", "Brentford": "H", "Liverpool": "T", "Fulham": "H", "Hull City": "H", "Manchester City": "H", "Ipswich Town": "T", "Newcastle United": "H", "Aston Villa": "H", "Bournemouth": "H", "Sunderland": "A", "Brighton": "H", "Crystal Palace": "H", "Leeds United": "H", "Manchester United": "H", "Nottingham Forest": "H", "Arsenal": "T", "Tottenham": "H", "Coventry City": "T" },
+      8: { "Ipswich Town": "H", "Nottingham Forest": "H", "Aston Villa": "H", "Manchester City": "T", "Arsenal": "H", "Everton": "H", "Coventry City": "H", "Fulham": "A", "Chelsea": "H", "Tottenham": "H", "Crystal Palace": "H", "Newcastle United": "A", "Hull City": "H", "Brentford": "H", "Liverpool": "H", "Brighton": "H", "Manchester United": "H", "Bournemouth": "T", "Sunderland": "H", "Leeds United": "A" },
+      9: { "Chelsea": "H", "Manchester United": "H", "Bournemouth": "H", "Leeds United": "H", "Brentford": "H", "Nottingham Forest": "A", "Coventry City": "H", "Sunderland": "A", "Hull City": "H", "Ipswich Town": "H", "Manchester City": "H", "Brighton": "T", "Tottenham": "H", "Crystal Palace": "T", "Aston Villa": "H", "Fulham": "H", "Liverpool": "H", "Arsenal": "T", "Newcastle United": "H", "Everton": "H" },
+      10: { "Everton": "H", "Coventry City": "A", "Leeds United": "H", "Tottenham": "T", "Arsenal": "H", "Hull City": "T", "Fulham": "H", "Newcastle United": "A", "Nottingham Forest": "H", "Manchester City": "T", "Brighton": "H", "Brentford": "H", "Crystal Palace": "H", "Liverpool": "H", "Ipswich Town": "H", "Bournemouth": "T", "Sunderland": "H", "Chelsea": "A", "Manchester United": "H", "Aston Villa": "T" },
+      11: { "Manchester City": "H", "Fulham": "A", "Bournemouth": "H", "Nottingham Forest": "T", "Aston Villa": "H", "Sunderland": "A", "Chelsea": "H", "Leeds United": "A", "Coventry City": "H", "Crystal Palace": "A", "Tottenham": "H", "Ipswich Town": "H", "Newcastle United": "H", "Arsenal": "H", "Hull City": "H", "Brighton": "H", "Liverpool": "H", "Manchester United": "T", "Brentford": "H", "Everton": "H" },
+      12: { "Nottingham Forest": "H", "Chelsea": "T", "Leeds United": "H", "Coventry City": "T", "Manchester United": "H", "Brentford": "A", "Ipswich Town": "H", "Aston Villa": "H", "Everton": "H", "Liverpool": "H", "Brighton": "H", "Newcastle United": "T", "Crystal Palace": "H", "Hull City": "H", "Fulham": "H", "Bournemouth": "H", "Sunderland": "H", "Tottenham": "A", "Arsenal": "H", "Manchester City": "H" },
+      13: { "Bournemouth": "H", "Brighton": "A", "Aston Villa": "H", "Everton": "H", "Brentford": "H", "Arsenal": "T", "Chelsea": "H", "Crystal Palace": "H", "Coventry City": "H", "Ipswich Town": "T", "Hull City": "H", "Nottingham Forest": "H", "Liverpool": "H", "Sunderland": "T", "Manchester City": "H", "Leeds United": "T", "Newcastle United": "H", "Manchester United": "H", "Tottenham": "H", "Fulham": "A" },
+      14: { "Bournemouth": "H", "Hull City": "A", "Aston Villa": "H", "Crystal Palace": "H", "Brentford": "H", "Manchester City": "A", "Chelsea": "H", "Liverpool": "H", "Everton": "H", "Fulham": "A", "Leeds United": "H", "Ipswich Town": "H", "Manchester United": "H", "Coventry City": "H", "Newcastle United": "H", "Sunderland": "A", "Nottingham Forest": "H", "Brighton": "H", "Tottenham": "H", "Arsenal": "H" },
+      15: { "Arsenal": "H", "Bournemouth": "A", "Brighton": "H", "Everton": "A", "Coventry City": "H", "Aston Villa": "A", "Crystal Palace": "H", "Manchester United": "A", "Fulham": "H", "Brentford": "A", "Hull City": "H", "Tottenham": "T", "Ipswich Town": "H", "Newcastle United": "T", "Liverpool": "H", "Leeds United": "H", "Manchester City": "H", "Chelsea": "A", "Sunderland": "H", "Nottingham Forest": "A" },
+      16: { "Bournemouth": "H", "Coventry City": "A", "Arsenal": "H", "Manchester United": "A", "Brentford": "H", "Newcastle United": "A", "Brighton": "H", "Ipswich Town": "A", "Chelsea": "H", "Aston Villa": "T", "Leeds United": "H", "Fulham": "A", "Liverpool": "H", "Tottenham": "H", "Manchester City": "H", "Hull City": "H", "Nottingham Forest": "H", "Everton": "H", "Sunderland": "H", "Crystal Palace": "A" },
+      17: { "Aston Villa": "H", "Leeds United": "A", "Everton": "H", "Sunderland": "A", "Fulham": "H", "Brighton": "T", "Ipswich Town": "H", "Brentford": "H", "Tottenham": "H", "Bournemouth": "H", "Hull City": "H", "Liverpool": "A", "Newcastle United": "H", "Manchester City": "H", "Coventry City": "H", "Chelsea": "A", "Manchester United": "H", "Nottingham Forest": "T", "Crystal Palace": "H", "Arsenal": "H" },
+      18: { "Hull City": "H", "Leeds United": "H", "Tottenham": "H", "Brighton": "H", "Everton": "H", "Manchester City": "A", "Coventry City": "H", "Brentford": "T", "Crystal Palace": "H", "Bournemouth": "H", "Fulham": "H", "Arsenal": "H", "Manchester United": "H", "Sunderland": "T", "Newcastle United": "H", "Nottingham Forest": "H", "Aston Villa": "H", "Liverpool": "A", "Ipswich Town": "H", "Chelsea": "T" },
+      19: { "Leeds United": "H?", "Everton": "H?", "Brighton": "H?", "Manchester United": "H?", "Arsenal": "H?", "Ipswich Town": "H?", "Brentford": "H?", "Crystal Palace": "A?", "Liverpool": "H?", "Coventry City": "H?", "Nottingham Forest": "H?", "Fulham": "H?", "Sunderland": "H?", "Hull City": "T?", "Bournemouth": "H?", "Aston Villa": "T?", "Chelsea": "H?", "Newcastle United": "T?", "Manchester City": "H?", "Tottenham": "A?" }
     },
     // Actual Premier League results by matchweek: [home, homeGoals, awayGoals, away].
     // The league table and its race chart are computed from these; add each completed matchweek.

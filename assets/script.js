@@ -2616,6 +2616,24 @@ function plLogo(team, size = 20){
   if(!id) return '';
   return `<img class="pl-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png" alt="" width="${size}" height="${size}" loading="lazy">`;
 }
+// Kits on the schedule. code = "H", "A", "T", "S", or with "?" when expected.
+const PL_KIT_LABEL = { H: 'Home', A: 'Away', T: 'Third', S: 'Special' };
+// Shirt-color box shown in place of the crest; '' when the kit or its colors aren't known.
+function plKitSwatch(team, code){
+  const type = (code || '')[0];
+  const [c1, c2, pattern] = (typeof PL_KITS !== 'undefined' && PL_KITS[team] && PL_KITS[team][type]) || [];
+  if(!c1) return '';
+  const bg = pattern === 'stripes' ? `repeating-linear-gradient(90deg, ${c1} 0 4px, ${c2} 4px 8px)`
+    : pattern === 'pinstripes' ? `repeating-linear-gradient(90deg, ${c1} 0 4px, ${c2} 4px 5px)`
+    : pattern === 'checks' ? `repeating-conic-gradient(${c1} 0 25%, ${c2} 0 50%) 0 0 / 10px 10px`
+    : pattern === 'band' ? `linear-gradient(90deg, ${c1} 38%, ${c2} 38% 62%, ${c1} 62%)`
+    : pattern === 'sash' ? `linear-gradient(135deg, ${c1} 38%, ${c2} 38% 62%, ${c1} 62%)` : c1;
+  return `<span class="pl-kit-swatch" style="background:${bg}"></span>`;
+}
+function plKitTag(code){
+  const label = PL_KIT_LABEL[(code || '')[0]];
+  return label ? `<span class="pl-kit">${label}${code.endsWith('?') ? ' (exp.)' : ''}</span>` : '';
+}
 function plClubUrl(club){ return `premier-league-club.html?club=${encodeURIComponent(club)}`; }
 function plClubLink(club, html = club){ return `<a class="pl-club-link" href="${plClubUrl(club)}">${html}</a>`; }
 
@@ -2910,6 +2928,7 @@ function renderPremierLeagueSchedule(containerId){
       const short = (typeof PL_SHORT_NAME !== 'undefined') ? PL_SHORT_NAME[team] : null;
       return short ? `<span class="pl-name-full">${team}</span><span class="pl-name-short">${short}</span>` : team;
     };
+    const kits = (s.kits && s.kits[week]) || {};
     const chips = team => {
       const u = usage(team, week);
       const pos = posTag(team, week); // phones show the position here, under the name
@@ -2924,14 +2943,17 @@ function renderPremierLeagueSchedule(containerId){
       const r = scoreOf(h, a);
       const mid = r ? `<span class="pl-sched-score">${r[1]} – ${r[2]}</span>` : `<span class="pl-sched-time">${timeFmt.format(d)}</span>`;
       return `${head}<div class="pl-sched-row">
-          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plLogo(h, 20)}</a>${chips(h)}</span>
+          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plKitSwatch(h, kits[h]) || plLogo(h, 20)}</a>${plKitTag(kits[h])}${chips(h)}</span>
           ${mid}
-          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${chips(a)}</span>
+          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plKitSwatch(a, kits[a]) || plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${plKitTag(kits[a])}${chips(a)}</span>
         </div>`;
     }).join('');
     const lastPlayed = Math.max(0, ...Object.keys(s.results || {}).map(Number));
     const posNote = !lastPlayed || week === weeks[0] ? ''
       : ` Places in parentheses are each club's ${week > lastPlayed + 1 ? 'current table position' : 'table position going into the matchweek'}.`;
+    const codes = Object.values(kits);
+    const kitNote = !codes.length ? ''
+      : ` The box beside each club is its shirt color; the label under the name is which kit it is.${codes.some(k => k.endsWith('?')) ? ' (exp.) is our best guess until the match is played.' : ''}`;
     const opts = weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w} · ${range(w)}${w === current ? ' · Current' : ''}</option>`).join('');
     el.innerHTML = `
       <div class="pl-sched-nav">
@@ -2940,7 +2962,7 @@ function renderPremierLeagueSchedule(containerId){
         <button type="button" class="pl-sched-step" data-step="1" ${week === weeks[weeks.length - 1] ? 'disabled' : ''} aria-label="Next matchweek">&rarr;</button>
       </div>
       <div class="pl-sched">${rows}</div>
-      <p class="muted" style="font-size:0.8rem; margin-top:14px;">Times shown in your local time zone${tzName ? ` (${tzName})` : ''}. Kickoff times for later matchweeks are provisional and may move for TV.${posNote}<br>${plPickChip('TC', 1, { now: true })} ${plPickChip('BD', 1, { now: true })} picked this week &nbsp; ${plPickChip('TC', 1)} ${plPickChip('BD', 1)} picked in another week &nbsp; ${plPickChip('', 2)} used up</p>`;
+      <p class="muted" style="font-size:0.8rem; margin-top:14px;">Times shown in your local time zone${tzName ? ` (${tzName})` : ''}. Kickoff times for later matchweeks are provisional and may move for TV.${posNote}${kitNote}<br>${plPickChip('TC', 1, { now: true })} ${plPickChip('BD', 1, { now: true })} picked this week &nbsp; ${plPickChip('TC', 1)} ${plPickChip('BD', 1)} picked in another week &nbsp; ${plPickChip('', 2)} used up</p>`;
     el.querySelector('#pl-week-select').addEventListener('change', e => go(parseInt(e.target.value, 10)));
     el.querySelectorAll('.pl-sched-step').forEach(b => b.addEventListener('click', () => go(week + parseInt(b.dataset.step, 10))));
   }
