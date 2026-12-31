@@ -17315,7 +17315,14 @@ const PREMIER_LEAGUE = {
       18: [
         ["Hull City", 0, 5, "Leeds United"],
         ["Tottenham", 1, 1, "Brighton"],
-        ["Everton", 0, 0, "Manchester City"]
+        ["Everton", 0, 0, "Manchester City"],
+        ["Coventry City", 1, 3, "Brentford"],
+        ["Crystal Palace", 0, 2, "Bournemouth"],
+        ["Fulham", 1, 2, "Arsenal"],
+        ["Manchester United", 2, 0, "Sunderland"],
+        ["Newcastle United", 2, 2, "Nottingham Forest"],
+        ["Aston Villa", 2, 5, "Liverpool"],
+        ["Ipswich Town", 0, 4, "Chelsea"]
       ]
     },
     players: [
@@ -17337,7 +17344,7 @@ const PREMIER_LEAGUE = {
         { week: 15, team: "Brentford",        opponent: "Fulham",         venue: "A", score: "2–0", result: "W" },
         { week: 16, team: "Brighton",         opponent: "Ipswich Town",   venue: "H", score: "4–0", result: "W" },
         { week: 17, team: "Everton",          opponent: "Sunderland",     venue: "H", score: "0–2", result: "L" },
-        { week: 18, team: "Chelsea",          opponent: "Ipswich Town",   venue: "A" }
+        { week: 18, team: "Chelsea",          opponent: "Ipswich Town",   venue: "A", score: "4–0", result: "W" }
       ]},
       { name: "BD", picks: [
         { week: 1, team: "Tottenham",         opponent: "Brentford",      venue: "A", score: "0–3", result: "L" },
@@ -17357,7 +17364,7 @@ const PREMIER_LEAGUE = {
         { week: 15, team: "Brighton",          opponent: "Everton",        venue: "H", score: "2–1", result: "W" },
         { week: 16, team: "Arsenal",           opponent: "Manchester United", venue: "H", score: "3–2", result: "W" },
         { week: 17, team: "Bournemouth",       opponent: "Tottenham",      venue: "A", score: "0–1", result: "L" },
-        { week: 18, team: "Sunderland",        opponent: "Manchester United", venue: "A" }
+        { week: 18, team: "Sunderland",        opponent: "Manchester United", venue: "A", score: "0–2", result: "L" }
       ]}
     ]
   }
