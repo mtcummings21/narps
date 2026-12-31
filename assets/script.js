@@ -987,6 +987,7 @@ function attachBoxscores(){
 // Columns for each round present (Round 1, Round 2, Championship), with connector
 // lines between them and the 3rd place game under the championship. Round 1 games
 // are reordered so each lines up with the Round 2 game its winner played in.
+// The better seed is on the top line of every game.
 // Clicking a game that has a box score shows it under the bracket.
 // Until round3 is in data.js, the championship and 3rd place games are drawn from the
 // Round 2 results, with TBD for any game that hasn't been played.
@@ -1042,7 +1043,9 @@ function renderPlayoffBracket(s, year, link){
         <span class="bk-name">${team}</span>
         <span class="bk-score">${played || live ? Number(live ? live[team] : score).toFixed(1) : ''}</span>
       </div>`;
-    const inner = side(g.away, g.awayMgr, g.awayScore) + side(g.home, g.homeMgr, g.homeScore)
+    const away = side(g.away, g.awayMgr, g.awayScore), home = side(g.home, g.homeMgr, g.homeScore);
+    const awayOnTop = seedOf(g.away, g.awayMgr) < seedOf(g.home, g.homeMgr);
+    const inner = (awayOnTop ? away + home : home + away)
       + (live ? '<div class="bk-live">In progress</div>' : '');
     if(link) return `<a class="bk-game ${extraCls}" href="${link}">${inner}</a>`;
     return g.boxscore
@@ -1119,13 +1122,13 @@ function renderHomeBracket(sectionId){
   const link = `season.html?year=${year}#playoffs`;
   const bracket = renderPlayoffBracket(SEASONS[year], year, link);
   if(!bracket) return;
-  el.innerHTML = `<div class="wrap">
+  el.innerHTML = `<div class="wrap"><div class="home-bracket-card">
     <div class="section-head">
       <h2 class="section-title">${year} Playoffs</h2>
     </div>
     ${bracket}
     <p class="home-bracket-more"><a href="${link}">Playoff box scores</a></p>
-  </div>`;
+  </div></div>`;
   el.hidden = false;
 }
 
@@ -1296,7 +1299,9 @@ function renderSeasonDetail(containerId){
   const medianRecord = {};
   const allPlayRecord = {};
   const record = {};
-  const weeksThrough = Object.keys(s.schedule || {}).filter(wk => wkNo(wk) <= maxWk).map(wk => s.schedule[wk]);
+  const streak = {}; // current run after the last week counted: { res: 'W' | 'L' | 'T', n }
+  const addResult = (k, res) => { streak[k] = streak[k] && streak[k].res === res ? { res, n: streak[k].n + 1 } : { res, n: 1 }; };
+  const weeksThrough = Object.keys(s.schedule || {}).filter(wk => wkNo(wk) <= maxWk).sort((a, b) => wkNo(a) - wkNo(b)).map(wk => s.schedule[wk]);
   weeksThrough.forEach(games => games.forEach(g => {
     const ak = lastNameOf(g.awayMgr), hk = lastNameOf(g.homeMgr);
     if(!seasonPts[ak]) seasonPts[ak] = { pf: 0, pa: 0 };
@@ -1309,6 +1314,8 @@ function renderSeasonDetail(containerId){
     if(g.awayScore > g.homeScore){ record[ak].w++; record[hk].l++; }
     else if(g.homeScore > g.awayScore){ record[hk].w++; record[ak].l++; }
     else { record[ak].t++; record[hk].t++; }
+    addResult(ak, g.awayScore > g.homeScore ? 'W' : g.awayScore < g.homeScore ? 'L' : 'T');
+    addResult(hk, g.homeScore > g.awayScore ? 'W' : g.homeScore < g.awayScore ? 'L' : 'T');
   }));
   weeksThrough.forEach(games => {
     const weekScores = [];
@@ -1345,9 +1352,10 @@ function renderSeasonDetail(containerId){
       });
     });
   });
-  return { seasonPts, weeklyHighs, medianRecord, allPlayRecord, record };
+  return { seasonPts, weeklyHighs, medianRecord, allPlayRecord, record, streak };
   }
-  const { seasonPts, weeklyHighs, medianRecord, allPlayRecord } = standingStatsThrough(Infinity);
+  const fullStats = standingStatsThrough(Infinity);
+  const { seasonPts, weeklyHighs, medianRecord, allPlayRecord } = fullStats;
 
   const keyByLastName = {};
   TEAMS.forEach(team => { keyByLastName[lastNameOf(team.owner)] = team.key; });
@@ -1491,6 +1499,7 @@ function renderSeasonDetail(containerId){
     const highs = stats.weeklyHighs[lastNameOf(t.owner)] || 0;
     const mr = stats.medianRecord[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
     const ap = stats.allPlayRecord[lastNameOf(t.owner)] || { w: 0, l: 0, t: 0 };
+    const st = stats.streak[lastNameOf(t.owner)];
     const teamKey = keyByLastName[lastNameOf(t.owner)];
     const markFrom = (map) => { const w = teamKey && map[teamKey]; return !!w && wkNo(w) <= throughWk; };
     const topSeed = markFrom(topSeedThisYear);
@@ -1504,17 +1513,17 @@ function renderSeasonDetail(containerId){
       clinched, topSeed, eliminated,
       teamName: t.team,
       teamLink,
-      wins: t.w, losses: t.l, ties: t.t,
-      recordStr: `${t.w}-${t.l}${t.t ? '-'+t.t : ''}`,
+      wins: t.w, losses: t.l, ties: t.t || 0,
       pct: t.pct,
-      pf: pts.pf, pa: pts.pa,
+      pf: pts.pf, pa: pts.pa, diff: pts.pf - pts.pa,
+      streak: st ? (st.res === 'W' ? st.n : st.res === 'L' ? -st.n : 0) : 0,
+      streakStr: st ? st.res + st.n : '-',
       medianWins: mr.w, medianStr: `${mr.w}-${mr.l}${mr.t ? '-'+mr.t : ''}`,
       allPlayWins: ap.w, allPlayStr: `${ap.w}-${ap.l}${ap.t ? '-'+ap.t : ''}`,
       topWeeklyScorer: highs,
       payout: payRules ? highs * (payRules.weeklyHigh || 0) + (final ? (endOfSeasonPay[lastNameOf(t.owner)] || 0) : 0) : 0,
     };
   };
-  const fullStats = { seasonPts, weeklyHighs, medianRecord, allPlayRecord };
   const standingsRows = s.standings.map((t,i) => {
     let move = null;
     if(showMoves){
@@ -1717,13 +1726,15 @@ function renderSeasonDetail(containerId){
     if(draftInfo) renderCountdown('season-draft-countdown', draftInfo.iso);
     renderDraftOrder('season-draft-order', year);
   }
-  renderSortableStandingsTable('season-standings-mount', standingsRows, showPayouts);
+  // From 2026 on, the T column only shows if a game that season ended in a tie.
+  const hideTies = Number(year) >= 2026 && !s.standings.some(t => t.t);
+  renderSortableStandingsTable('season-standings-mount', standingsRows, showPayouts, hideTies);
   el.querySelectorAll('.standings-wk-btn').forEach(btn => btn.addEventListener('click', () => {
     const wk = btn.getAttribute('data-swk');
     el.querySelectorAll('.standings-wk-btn').forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
     const h = el.querySelector('#standings');
     if(h) h.textContent = wk === latestStandWeek ? standingsHeading : `Standings After ${wk}`;
-    renderSortableStandingsTable('season-standings-mount', standingsRowsThrough(wk), showPayouts);
+    renderSortableStandingsTable('season-standings-mount', standingsRowsThrough(wk), showPayouts, hideTies);
   }));
   wirePlayoffBracket(el, s);
   el.querySelectorAll('.week-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -1763,7 +1774,7 @@ function renderSeasonDetail(containerId){
   }
 }
 
-function renderSortableStandingsTable(containerId, rows, showPayouts){
+function renderSortableStandingsTable(containerId, rows, showPayouts, hideTies){
   const el = document.getElementById(containerId);
   if(!el) return;
   const data = rows.slice();
@@ -1775,15 +1786,19 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
     { key: 'rank', label: '#', align: '' },
     ...(showMove ? [{ key: 'move', label: 'Chg', align: 'center', title: 'Change in rank from last week' }] : []),
     { key: 'teamName', label: 'Team', align: '' },
-    { key: 'wins', label: 'Record', align: 'center' },
-    { key: 'pct', label: 'Pct', align: 'center' },
-    { key: 'pf', label: 'PF', align: 'center' },
-    { key: 'pa', label: 'PA', align: 'center' },
-    { key: 'medianWins', label: 'Median Record', align: 'center' },
-    { key: 'allPlayWins', label: 'All-Play Record', align: 'center' },
-    { key: 'topWeeklyScorer', label: 'Top Weekly Scorer', align: 'center' },
+    { key: 'wins', label: 'W', align: 'r grp', title: 'Wins' },
+    { key: 'losses', label: 'L', align: 'r', title: 'Losses' },
+    ...(hideTies ? [] : [{ key: 'ties', label: 'T', align: 'r', title: 'Ties' }]),
+    { key: 'pct', label: 'Pct', align: 'r', title: 'Winning percentage' },
+    { key: 'medianWins', label: 'Median', align: 'r grp', title: "Record against each week's league median score" },
+    { key: 'allPlayWins', label: 'All-Play', align: 'r', title: 'Record if you played every team every week' },
+    { key: 'pf', label: 'PF', align: 'r grp', title: 'Points for' },
+    { key: 'pa', label: 'PA', align: 'r', title: 'Points against' },
+    { key: 'diff', label: 'Diff', align: 'r', title: 'Points for minus points against' },
+    { key: 'streak', label: 'Strk', align: 'r grp', title: 'Current streak' },
+    { key: 'topWeeklyScorer', label: 'Top Weekly Scorer', align: 'r', title: 'Weeks as the top scorer in the league' },
   ];
-  if(showPayouts) columns.push({ key: 'payout', label: 'Payouts', align: 'center' });
+  if(showPayouts) columns.push({ key: 'payout', label: 'Payouts', align: 'r' });
 
   function sortData(){
     data.sort((a,b) => {
@@ -1803,10 +1818,18 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
           : `<span class="rank-move same" title="No change from last week">&ndash;</span>`;
       }
       case 'teamName': return row.teamLink;
-      case 'wins': return row.recordStr;
-      case 'pct': return row.pct.toFixed(3);
+      case 'wins': return row.wins;
+      case 'losses': return row.losses;
+      case 'ties': return row.ties;
+      case 'pct': return row.pct.toFixed(3).replace(/^0/, '');
       case 'pf': return row.pf.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
       case 'pa': return row.pa.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      case 'diff': {
+        const d = Math.round(row.diff * 10) / 10;
+        const txt = Math.abs(d).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        return d > 0 ? `<span class="diff-up">+${txt}</span>` : d < 0 ? `<span class="diff-down">-${txt}</span>` : txt;
+      }
+      case 'streak': return row.streakStr;
       case 'medianWins': return row.medianStr;
       case 'allPlayWins': return row.allPlayStr;
       case 'topWeeklyScorer': return row.topWeeklyScorer > 0 ? row.topWeeklyScorer : '-';
@@ -1817,12 +1840,13 @@ function renderSortableStandingsTable(containerId, rows, showPayouts){
 
   function draw(){
     sortData();
-    el.innerHTML = `<div class="table-scroll"><table>
+    const tint = c => c.key === sortKey && c.key !== 'rank' ? ' sorted-col' : '';
+    el.innerHTML = `<div class="table-scroll"><table class="season-standings">
       <thead><tr>
         ${columns.map(c => `<th data-key="${c.key}" class="${c.align} sortable-th"${c.title ? ` title="${c.title}"` : ''}>${c.label}</th>`).join('')}
       </tr></thead>
       <tbody>${data.map(row => `<tr>
-        ${columns.map(c => `<td class="${c.key === 'teamName' ? 'name-cell' : 'pos ' + c.align}">${cellValue(row, c.key)}</td>`).join('')}
+        ${columns.map(c => `<td class="${c.key === 'teamName' ? 'name-cell' : 'pos ' + c.align}${tint(c)}">${cellValue(row, c.key)}</td>`).join('')}
       </tr>`).join('')}</tbody>
     </table></div>${(() => { const keys = [['topSeed','z','Clinched the No. 1 seed'],['clinched','x','Clinched a playoff spot'],['eliminated','e','Eliminated']].filter(([k]) => data.some(r => r[k])); return keys.length ? `<p class="muted" style="font-size:0.85rem; margin:10px 0 0;">${keys.map(([, m, label]) => `<span class="standings-mark standings-mark-${m}">${m}</span> ${label}`).join(' &nbsp;·&nbsp; ')}</p>` : ''; })()}`;
 
@@ -2592,6 +2616,24 @@ function plLogo(team, size = 20){
   if(!id) return '';
   return `<img class="pl-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png" alt="" width="${size}" height="${size}" loading="lazy">`;
 }
+// Kits on the schedule. code = "H", "A", "T", "S", or with "?" when expected.
+const PL_KIT_LABEL = { H: 'Home', A: 'Away', T: 'Third', S: 'Special' };
+// Shirt-color box shown in place of the crest; '' when the kit or its colors aren't known.
+function plKitSwatch(team, code){
+  const type = (code || '')[0];
+  const [c1, c2, pattern] = (typeof PL_KITS !== 'undefined' && PL_KITS[team] && PL_KITS[team][type]) || [];
+  if(!c1) return '';
+  const bg = pattern === 'stripes' ? `repeating-linear-gradient(90deg, ${c1} 0 4px, ${c2} 4px 8px)`
+    : pattern === 'pinstripes' ? `repeating-linear-gradient(90deg, ${c1} 0 4px, ${c2} 4px 5px)`
+    : pattern === 'checks' ? `repeating-conic-gradient(${c1} 0 25%, ${c2} 0 50%) 0 0 / 10px 10px`
+    : pattern === 'band' ? `linear-gradient(90deg, ${c1} 38%, ${c2} 38% 62%, ${c1} 62%)`
+    : pattern === 'sash' ? `linear-gradient(135deg, ${c1} 38%, ${c2} 38% 62%, ${c1} 62%)` : c1;
+  return `<span class="pl-kit-swatch" style="background:${bg}"></span>`;
+}
+function plKitTag(code){
+  const label = PL_KIT_LABEL[(code || '')[0]];
+  return label ? `<span class="pl-kit">${label}${code.endsWith('?') ? ' (exp.)' : ''}</span>` : '';
+}
 function plClubUrl(club){ return `premier-league-club.html?club=${encodeURIComponent(club)}`; }
 function plClubLink(club, html = club){ return `<a class="pl-club-link" href="${plClubUrl(club)}">${html}</a>`; }
 
@@ -2886,6 +2928,7 @@ function renderPremierLeagueSchedule(containerId){
       const short = (typeof PL_SHORT_NAME !== 'undefined') ? PL_SHORT_NAME[team] : null;
       return short ? `<span class="pl-name-full">${team}</span><span class="pl-name-short">${short}</span>` : team;
     };
+    const kits = (s.kits && s.kits[week]) || {};
     const chips = team => {
       const u = usage(team, week);
       const pos = posTag(team, week); // phones show the position here, under the name
@@ -2900,14 +2943,17 @@ function renderPremierLeagueSchedule(containerId){
       const r = scoreOf(h, a);
       const mid = r ? `<span class="pl-sched-score">${r[1]} – ${r[2]}</span>` : `<span class="pl-sched-time">${timeFmt.format(d)}</span>`;
       return `${head}<div class="pl-sched-row">
-          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plLogo(h, 20)}</a>${chips(h)}</span>
+          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plKitSwatch(h, kits[h]) || plLogo(h, 20)}</a>${plKitTag(kits[h])}${chips(h)}</span>
           ${mid}
-          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${chips(a)}</span>
+          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plKitSwatch(a, kits[a]) || plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${plKitTag(kits[a])}${chips(a)}</span>
         </div>`;
     }).join('');
     const lastPlayed = Math.max(0, ...Object.keys(s.results || {}).map(Number));
     const posNote = !lastPlayed || week === weeks[0] ? ''
       : ` Places in parentheses are each club's ${week > lastPlayed + 1 ? 'current table position' : 'table position going into the matchweek'}.`;
+    const codes = Object.values(kits);
+    const kitNote = !codes.length ? ''
+      : ` The box beside each club is its shirt color; the label under the name is which kit it is.${codes.some(k => k.endsWith('?')) ? ' (exp.) is our best guess until the match is played.' : ''}`;
     const opts = weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w} · ${range(w)}${w === current ? ' · Current' : ''}</option>`).join('');
     el.innerHTML = `
       <div class="pl-sched-nav">
@@ -2916,7 +2962,7 @@ function renderPremierLeagueSchedule(containerId){
         <button type="button" class="pl-sched-step" data-step="1" ${week === weeks[weeks.length - 1] ? 'disabled' : ''} aria-label="Next matchweek">&rarr;</button>
       </div>
       <div class="pl-sched">${rows}</div>
-      <p class="muted" style="font-size:0.8rem; margin-top:14px;">Times shown in your local time zone${tzName ? ` (${tzName})` : ''}. Kickoff times for later matchweeks are provisional and may move for TV.${posNote}<br>${plPickChip('TC', 1, { now: true })} ${plPickChip('BD', 1, { now: true })} picked this week &nbsp; ${plPickChip('TC', 1)} ${plPickChip('BD', 1)} picked in another week &nbsp; ${plPickChip('', 2)} used up</p>`;
+      <p class="muted" style="font-size:0.8rem; margin-top:14px;">Times shown in your local time zone${tzName ? ` (${tzName})` : ''}. Kickoff times for later matchweeks are provisional and may move for TV.${posNote}${kitNote}<br>${plPickChip('TC', 1, { now: true })} ${plPickChip('BD', 1, { now: true })} picked this week &nbsp; ${plPickChip('TC', 1)} ${plPickChip('BD', 1)} picked in another week &nbsp; ${plPickChip('', 2)} used up</p>`;
     el.querySelector('#pl-week-select').addEventListener('change', e => go(parseInt(e.target.value, 10)));
     el.querySelectorAll('.pl-sched-step').forEach(b => b.addEventListener('click', () => go(week + parseInt(b.dataset.step, 10))));
   }

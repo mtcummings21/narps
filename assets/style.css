@@ -839,7 +839,7 @@ tbody tr:hover .picks-name-cell{ background: rgba(214,40,57,0.06); }
   border-bottom: 1px solid var(--line);
 }
 .standings-mini-headers span:nth-child(1){ text-align: left; }
-.standings-mini-headers span:nth-child(2){ text-align: center; }
+.standings-mini-headers span:nth-child(2){ text-align: right; }
 .standings-mini-headers span:nth-child(3){ text-align: right; }
 .standings-mini-list{ list-style: none; margin: 0; padding: 0; }
 .standings-mini-list li{
@@ -854,8 +854,8 @@ tbody tr:hover .picks-name-cell{ background: rgba(214,40,57,0.06); }
 }
 .standings-mini-list li:last-child{ border-bottom: none; }
 .standings-mini-list li span:nth-child(1){ font-weight: 600; text-align: left; }
-.standings-mini-list li span:nth-child(2){ text-align: center; font-family: var(--mono); color: var(--text-soft); }
-.standings-mini-list li span:nth-child(3){ text-align: right; font-family: var(--mono); color: var(--text-soft); }
+.standings-mini-list li span:nth-child(2){ text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); color: var(--text-soft); }
+.standings-mini-list li span:nth-child(3){ text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); color: var(--text-soft); }
 .newsletter-banner{
   display: block;
   text-align: center;
@@ -1451,12 +1451,11 @@ footer a{ color: var(--blue-lt); text-decoration:none; }
 .center{ text-align:center; }
 :focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
 
-/* All-time standings: center everything except the Owner / Team column */
+/* All-time standings: right-align everything except the Owner / Team column */
 #standings-table th,
-#standings-table td{ text-align:center; }
+#standings-table td{ text-align:right; }
 #standings-table th:nth-child(2),
 #standings-table td:nth-child(2){ text-align:left; }
-#standings-table td.num{ text-align:right; }
 #standings-table td.grp-l{ border-left: 1px solid var(--line); }
 #standings-table td.grp-r{ border-right: 1px solid var(--line); }
 #standings-table th.grp-l{ border-left: 1px solid rgba(255,255,255,0.22); }
@@ -1530,6 +1529,9 @@ td.pl-maxed{ color: var(--red); font-weight:700; }
 .pl-sched-score, .pl-sched-time{ align-self:start; min-height:22px; display:flex; align-items:center; justify-content:center; }
 .pl-sched-line{ align-items:flex-start; line-height:22px; }
 .pl-sched-line .pl-logo{ margin-top:1px; vertical-align:top; }
+/* Kit worn: a shirt-color box in place of the crest, and Home / Away / Third under the club name. */
+.pl-kit{ font-size:0.72rem; font-weight:500; line-height:1.3; color: var(--text-soft); white-space:nowrap; }
+.pl-kit-swatch{ flex:none; width:20px; height:20px; margin:1px; border-radius:3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 35%, transparent); }
 /* Table position: beside the club name, or under it with the pick chips on phones. */
 .pl-sched .pl-opp-pos{ flex:none; font-size:0.82em; font-weight:400; color: var(--text-soft); }
 .pl-sched .pl-chips .pl-opp-pos, .pl-sched .pl-chips--pos-only{ display:none; }
@@ -1886,7 +1888,7 @@ a.bk-game{ display: block; text-decoration: none; }
 button.bk-game{ cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
 button.bk-game:hover, button.bk-game:focus-visible, a.bk-game:hover, a.bk-game:focus-visible{ border-color: var(--navy); outline: none; }
 button.bk-game.bk-active{ border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
-.bk-game.bk-final{ border-top: 3px solid #B8860B; }
+.bk-game.bk-final{ border: 3px solid #B8860B; }
 .bk-team{
   display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px;
   padding: 8px 12px; font-size: 0.85rem; color: var(--text-soft);
@@ -1914,6 +1916,12 @@ button.bk-game.bk-active{ border-color: var(--red); box-shadow: 0 0 0 1px var(--
 .bk-hint{ font-size: 0.85rem; margin: 6px 0 0; }
 .home-bracket{ padding: 20px 0 24px; border-top: none; }
 .home-bracket[hidden]{ display: none; }
+/* Navy frame: the bracket on season pages; title and bracket together on the homepage */
+.home-bracket-card, .bracket-wrap{ border: 2px solid var(--navy); border-radius: var(--radius); padding: 20px 24px; }
+.home-bracket-card .section-head{ margin-top: 0; margin-bottom: 10px; }
+@media (max-width: 899px){ .home-bracket-card, .bracket-wrap{ padding: 16px; } }
+.home-bracket-card .bracket-wrap{ border: none; padding: 0; }
+.home-bracket .bk-game.bk-final{ border-color: #B8860B; } /* stays gold on hover */
 .home-bracket-more{ margin: 10px 0 0; }
 .home-bracket-more a{ font-size: 0.95rem; text-decoration: underline; color: var(--blue); }
 .bk-box-title{ font-family: var(--display); font-size: 1.1rem; margin: 18px 0 10px; color: var(--navy); }
@@ -2507,16 +2515,32 @@ tbody tr:nth-child(even){ background: rgba(11,36,71,0.03); }
 tbody tr:hover{ background: rgba(11,36,71,0.06); }
 
 /* All-time standings: W / L / T sub-columns inside the Record column */
-#standings-table .wlt-cell{ text-align:center; }
-#standings-table .wlt{ display:inline-grid; grid-template-columns: repeat(3, 2.6em); font-variant-numeric: tabular-nums; }
-#standings-table .wlt > span{ text-align:center; }
-#standings-table .wlt > span + span{ border-left: 1px solid var(--line); }
+#standings-table .wlt{ display:inline-grid; grid-template-columns: repeat(3, 2.2rem); font-variant-numeric: tabular-nums; }
+#standings-table .wlt > span{ text-align:right; }
 #standings-table .wlt-zero{ color: var(--text-soft); opacity: .6; }
-#standings-table th .wlt-head{ display:grid; margin: 4px auto 0; width: max-content; font-size: 0.68rem; opacity: .8; }
-#standings-table th .wlt-head > span + span{ border-left-color: rgba(255,255,255,0.22); }
-#standings-table .wlt-wide{ grid-template-columns: repeat(3, 3.4em); }
+#standings-table th .wlt-head{ display:grid; margin: 4px 0 0 auto; width: max-content; font-size: 0.68rem; opacity: .8; }
+#standings-table .wlt-wide{ grid-template-columns: repeat(3, 2.9rem); }
 #standings-table th .wlt-head > [data-sub]{ cursor:pointer; padding: 2px 0; }
 #standings-table th .wlt-head > [data-sub]:hover{ text-decoration: underline; opacity: 1; }
 #standings-table th .wlt-head > .sorted-asc::after{ content:" \25B2"; color: var(--blue-lt); font-size:0.55rem; }
 #standings-table th .wlt-head > .sorted-desc::after{ content:" \25BC"; color: var(--blue-lt); font-size:0.55rem; }
 #standings-table th .wlt-head > .sorted-asc, #standings-table th .wlt-head > .sorted-desc{ opacity: 1; font-weight: 700; }
+
+/* Season standings: right-aligned numbers under their headings, thin rules between column groups */
+.season-standings{ font-variant-numeric: tabular-nums; }
+.season-standings th.r, .season-standings td.r{ text-align: right; }
+.season-standings th.center, .season-standings td.center{ text-align: center; }
+.season-standings td.r{ color: var(--text); }
+.season-standings td.grp{ border-left: 1px solid var(--line); }
+.season-standings th.grp{ border-left: 1px solid rgba(255,255,255,0.22); }
+.season-standings td.sorted-col{ background: rgba(47,111,237,0.08); }
+.season-standings .diff-up{ color: #1a7f48; }
+.season-standings .diff-down{ color: var(--red); }
+:root[data-theme="dark"] .season-standings .diff-up{ color: #3ccf85; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .season-standings .diff-up{ color: #3ccf85; } }
+/* The sort arrow sits outside the text so headings stay lined up with their numbers */
+.season-standings th.r, #standings-table th{ position: sticky; }
+.season-standings th.r::after, #standings-table th::after{ position: absolute; right: 1px; }
+@media (max-width: 600px){
+  .season-standings thead th, .season-standings tbody td{ padding-left: 7px; padding-right: 7px; }
+}
