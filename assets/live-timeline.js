@@ -276,7 +276,7 @@ function startLiveMatchup({ sectionId, onScore }){
     });
     line.push(winChance(score, Date.now(), teams, starters, games));
     const html = liveTimelineHtml(teams, score, cards, line, lineup.windows, games);
-    if(html !== drawn){ drawn = html; el.innerHTML = html; }
+    if(html !== drawn){ drawn = html; el.innerHTML = html; wireLiveCharts(el); }
   };
 
   const update = async () => {
@@ -314,13 +314,6 @@ function liveTimelineHtml(teams, score, cards, line, windows, games){
     : next ? `Next: ${next.games.map(g => g[1]).join(', ')}, ${day(new Date(next.kickoff))} ET`
     : all.every(g => g.over) ? 'All games are over' : '';
 
-  // Win chance line: one step per card, drawn in a 1000 x 100 box that stretches to fit.
-  const x = i => 4 + i / (line.length - 1) * 992, y = v => 96 - v * 0.92;
-  const chart = `<svg class="lt-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="${teams[0]}' win chance over the matchup, now ${w}%">
-      <line x1="0" x2="1000" y1="50" y2="50" class="lt-mid"/>
-      <polyline points="${line.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>
-    </svg>`;
-
   // Newest first, under the kickoff window each card falls in.
   const start = k => new Date(windows[k].kickoff).getTime();
   let tl = '', at = -1;
@@ -344,8 +337,86 @@ function liveTimelineHtml(teams, score, cards, line, windows, games){
         <div><span>${teams[1]}</span><strong class="lt-D">${f(score[teams[1]])}</strong></div>
       </div>
       <div class="lt-bar" role="img" aria-label="Win chance: ${teams[0]} ${w}%, ${teams[1]} ${100 - w}%"><i style="width:${w}%">${w > 9 ? w + '%' : ''}</i><i>${w < 91 ? 100 - w + '%' : ''}</i></div>
-      ${chart}
     </div>
+    ${cards.length ? liveChartsHtml(teams, score, cards, line, windows) : ''}
     ${cards.length ? `<div class="lt-list">${tl}</div>` : '<p class="muted">The first scoring play will show here.</p>'}
     <p class="lt-note">Win chance is this site's estimate from the score, each starter's projection and the time left in his game.</p>`;
+}
+
+// Points race and win chance charts. Both share one x axis: the start, each timeline entry in
+// order, then the score now.
+function liveChartsHtml(teams, score, cards, line, windows){
+  const short = t => (typeof TEAM_SHORT_NAMES !== 'undefined' && TEAM_SHORT_NAMES[t]) || t.replace(/^(The|Lincoln) /, '');
+  const when = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  const zero = { [teams[0]]: 0, [teams[1]]: 0 };
+  const steps = [{ score: zero, label: 'Start' }, ...cards.map(c => ({ score: c.score, label: when.format(c.t) + ' ET', t: c.t })), { score, label: 'Now' }]
+    .map((p, i) => ({ ...p, w: line[i] }));
+  const W = 440, H = 230, L = 36, R = 8, T = 8, B = 24;
+  const x = i => L + i / (steps.length - 1) * (W - L - R);
+  const path = (ys, cls) => `<polyline class="${cls}" points="${ys.map((v, i) => `${x(i).toFixed(1)},${v.toFixed(1)}`).join(' ')}"/>`;
+  const dot = (v, cls) => `<circle class="${cls}" cx="${x(steps.length - 1)}" cy="${v.toFixed(1)}" r="4.5"/>`;
+  const grid = (v, text, cls = '') => `<line class="lt-grid ${cls}" x1="${L}" x2="${W - R}" y1="${v}" y2="${v}"/><text x="${L - 6}" y="${v + 4}" text-anchor="end">${text}</text>`;
+
+  // A tick where each kickoff window's first entry falls; its day is left out if it would overlap.
+  let last = -100;
+  const ticks = windows.map((w, k) => {
+    const from = new Date(w.kickoff).getTime(), to = windows[k + 1] ? new Date(windows[k + 1].kickoff).getTime() : Infinity;
+    const i = steps.findIndex(p => p.t >= from && p.t < to);
+    if(i < 0) return '';
+    const at = x(i), name = w.title.replace(/^(\w{3})\w*day/, '$1').replace(/ (Night|PM)$/, '').replace(',', '');
+    const text = at - last >= 62 && at <= W - 50 ? `<text x="${at.toFixed(1)}" y="${H - 6}">${name}</text>` : '';
+    if(text) last = at;
+    return `<line class="lt-tick" x1="${at.toFixed(1)}" x2="${at.toFixed(1)}" y1="${T}" y2="${H - B}"/>${text}`;
+  }).join('');
+
+  const top = Math.max(...steps.flatMap(p => [p.score[teams[0]], p.score[teams[1]]]), 5);
+  const gap = [2, 5, 10, 20, 25, 50].find(g => top / g <= 5) || 100;
+  const max = Math.ceil(top / gap) * gap;
+  const py = v => T + (1 - Math.max(0, v) / max) * (H - T - B), wy = v => T + (1 - v / 100) * (H - T - B);
+  const rows = Array.from({ length: Math.round(max / gap) + 1 }, (_, i) => grid(py(i * gap), i * gap)).join('');
+  const pts = teams.map(t => steps.map(p => py(p.score[t])));
+  const now = steps[steps.length - 1];
+  const svg = (label, inner) => `<svg class="lt-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${inner}<line class="lt-cross" y1="${T}" y2="${H - B}"/></svg>`;
+  const tips = steps.map((p, i) => [(x(i) / W).toFixed(4), p.label, p.score[teams[0]].toFixed(1), p.score[teams[1]].toFixed(1), p.w]);
+  const key = (cls, text) => `<span><i class="lt-key ${cls}"></i>${text}</span>`;
+
+  return `<div class="lt-charts" data-names="${teams.map(short).join('|')}" data-tips='${JSON.stringify(tips)}'>
+    <div class="lt-chart-card"><h3>Points Race</h3>
+      <div class="lt-legend">${key('lt-L', `${short(teams[0])} ${now.score[teams[0]].toFixed(1)}`)}${key('lt-D', `${short(teams[1])} ${now.score[teams[1]].toFixed(1)}`)}</div>
+      ${svg(`Points race: ${teams[0]} ${now.score[teams[0]].toFixed(1)}, ${teams[1]} ${now.score[teams[1]].toFixed(1)}`, rows + ticks + path(pts[0], 'lt-L') + path(pts[1], 'lt-D') + dot(pts[0][steps.length - 1], 'lt-L') + dot(pts[1][steps.length - 1], 'lt-D'))}
+    </div>
+    <div class="lt-chart-card"><h3>Win Chance</h3>
+      <div class="lt-legend">${key('lt-L', `${short(teams[0])} ${now.w}%`)}${key('lt-D', `${short(teams[1])} ${100 - now.w}%`)}<span class="lt-est">Site estimate</span></div>
+      ${svg(`Win chance, site estimate: ${teams[0]} ${now.w}%, ${teams[1]} ${100 - now.w}%`, grid(wy(100), '100%') + grid(wy(75), '75%') + grid(wy(50), '50%', 'lt-mid') + grid(wy(25), '25%') + grid(wy(0), '0%') + ticks + path(steps.map(p => wy(100 - p.w)), 'lt-D') + path(steps.map(p => wy(p.w)), 'lt-L') + dot(wy(100 - now.w), 'lt-D') + dot(wy(now.w), 'lt-L'))}
+    </div>
+    <div class="lt-tip" hidden></div>
+  </div>`;
+}
+
+// Point at, tap or drag along either chart to read both teams' points and win chance at that moment.
+function wireLiveCharts(el){
+  const box = el.querySelector('.lt-charts');
+  if(!box) return;
+  const tips = JSON.parse(box.dataset.tips), names = box.dataset.names.split('|'), tip = box.querySelector('.lt-tip');
+  const svgs = [...box.querySelectorAll('.lt-chart')];
+  const hide = () => { tip.hidden = true; svgs.forEach(s => s.classList.remove('lt-on')); };
+  svgs.forEach(svg => {
+    const show = e => {
+      const r = svg.getBoundingClientRect(), b = box.getBoundingClientRect(), at = (e.clientX - r.left) / r.width;
+      const p = tips.reduce((a, c) => Math.abs(c[0] - at) < Math.abs(a[0] - at) ? c : a);
+      svgs.forEach(s => {
+        const l = s.querySelector('.lt-cross');
+        l.setAttribute('x1', p[0] * 440); l.setAttribute('x2', p[0] * 440);
+        s.classList.add('lt-on');
+      });
+      tip.innerHTML = `<b>${p[1]}</b><span><i class="lt-key lt-L"></i>${names[0]} ${p[2]} (${p[4]}%)</span><span><i class="lt-key lt-D"></i>${names[1]} ${p[3]} (${100 - p[4]}%)</span>`;
+      tip.hidden = false;
+      const px = r.left - b.left + p[0] * r.width;
+      tip.style.left = Math.max(0, Math.min(b.width - tip.offsetWidth, px + (p[0] > 0.5 ? -tip.offsetWidth - 10 : 10))) + 'px';
+      tip.style.top = (r.top - b.top + 8) + 'px';
+    };
+    svg.addEventListener('pointermove', show);
+    svg.addEventListener('pointerdown', show);
+    svg.addEventListener('pointerleave', hide);
+  });
 }

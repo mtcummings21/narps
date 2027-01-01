@@ -2559,9 +2559,20 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 .lt-bar{ display: flex; height: 22px; border-radius: var(--radius-sm); overflow: hidden; font-size: 0.8rem; line-height: 22px; font-weight: 700; color: #fff; }
 .lt-bar i{ font-style: normal; display: flex; align-items: center; padding: 0 8px; box-sizing: border-box; background: #2F6FED; }
 .lt-bar i:last-child{ background: #D62839; flex: 1; justify-content: flex-end; }
-.lt-chart{ display: block; width: 100%; height: 84px; margin-top: 8px; }
-.lt-chart polyline{ fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.lt-chart .lt-mid{ stroke: var(--text-soft); stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.lt-charts{ position: relative; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 14px 0; }
+.lt-chart-card{ background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+.lt-chart-card h3{ margin: 0; }
+.lt-legend{ display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 8px; font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lt-legend .lt-est{ margin-left: auto; font-weight: 400; color: var(--text-soft); }
+.lt-key{ display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: currentColor; }
+.lt-chart{ display: block; width: 100%; height: auto; touch-action: pan-y; }
+.lt-chart text{ fill: var(--text-soft); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lt-chart polyline{ fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linejoin: round; }
+.lt-chart circle{ fill: currentColor; stroke: var(--panel); stroke-width: 1.5; }
+.lt-grid, .lt-tick{ stroke: var(--line); } .lt-grid.lt-mid{ stroke: var(--text-soft); stroke-dasharray: 3 4; }
+.lt-cross{ stroke: var(--text-soft); visibility: hidden; } .lt-on .lt-cross{ visibility: visible; }
+.lt-tip{ position: absolute; z-index: 4; padding: 7px 11px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 0.82rem; white-space: nowrap; pointer-events: none; }
+.lt-tip b, .lt-tip span{ display: block; } .lt-tip[hidden]{ display: none; }
 .lt-note{ margin: 4px 0 0; font-size: 0.78rem; color: var(--text-soft); }
 .lt-list{ position: relative; padding: 4px 0; }
 .lt-list::before{ content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--line); }
@@ -2585,7 +2596,7 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 @media (max-width: 600px){
   .lt-board{ padding: 10px 12px; }
   .lt-score{ gap: 6px; } .lt-score strong{ font-size: 1.9rem; } .lt-score span{ font-size: 0.82rem; white-space: nowrap; } .lt-lead{ font-size: 0.78rem; }
-  .lt-chart{ height: 60px; }
+  .lt-charts{ grid-template-columns: minmax(0,1fr); } .lt-chart-card{ padding: 12px; } .lt-chart text{ font-size: 13px; }
   .lt-list::before{ left: 7px; }
   .lt-game{ text-align: left; padding-left: 30px; background: none; }
   .lt-ev{ grid-template-columns: minmax(0,1fr); padding-left: 30px; } .lt-ev::before{ left: 7px; }
