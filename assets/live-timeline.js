@@ -399,9 +399,9 @@ function liveTimelineHtml(teams, score, cards, line, windows, games, starters){
         <div class="lt-photos">${c.ids.map(playerPhoto).join('')}</div>
         <div class="lt-body">
           <header><b>${c.who}</b><span class="lt-pts">${c.pts > 0 ? '+' : '−'}${f(Math.abs(c.pts))}</span></header>
-          <p>${c.text}</p>
-          <small>${time(c.t)} ET. ${short(teams[0])} ${f(c.score[teams[0]])}, ${short(teams[1])} ${f(c.score[teams[1]])}</small>
+          <p>${c.text} <small>${time(c.t)}</small></p>
         </div>
+        <div class="lt-run">${teams.map(t => `<span>${short(t)} <b class="lt-${side(t)}">${f(c.score[t])}</b></span>`).join('')}</div>
       </div></article>`;
   });
 
