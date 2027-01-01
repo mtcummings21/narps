@@ -1730,7 +1730,7 @@ tbody td{ padding: 7px 12px; }
 .ss-game--pl .ss-name{ display:inline-flex; align-items:center; gap:6px; }
 .ss-game--pl .pl-logo{ flex:none; }
 /* Phones: games shrink to fit their text, so the first game shows its scores without swiping. */
-@media (max-width:600px){ .ss-game:not(.ss-game--pl){ min-width:0; padding:8px 12px; } }
+@media (max-width:600px){ .ss-game:not(.ss-game--pl){ flex:none; min-width:0; padding:8px 10px; } .ss-game:not(.ss-game--pl) .ss-team{ gap:8px; } }
 
 /* Homepage: mobile spacing and one-line team names in the standings box */
 .short-label{ display:none; }
