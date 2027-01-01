@@ -1,6 +1,7 @@
 // Live championship tracker: the score on the homepage, and championship.html with every scoring
-// play and the win chance. LIVE_LINEUPS in data.js says who is playing. Everything comes from
-// ESPN's public NFL game summaries, read by the visitor's browser once a minute.
+// play and the win chance. LIVE_LINEUPS in data.js says who is playing. Everything else comes from
+// ESPN's public feeds, read by the visitor's browser: NFL game summaries once a minute, and player
+// projections every ten minutes.
 
 // League scoring, by the stat names in ESPN's box score.
 const LIVE_SCORING = {
@@ -10,6 +11,23 @@ const LIVE_SCORING = {
   fumblesLost: n => n * -2, kickReturnTouchdowns: n => n * 6, puntReturnTouchdowns: n => n * 6,
   twoPoint: n => n * 2
 };
+
+// The same scoring by the stat numbers in ESPN's fantasy projections (5 is every 5 passing yards).
+const PROJECTION_SCORING = { 4: 4, 5: 0.2, 19: 2, 20: -2, 24: 0.1, 25: 6, 26: 2, 42: 0.1, 43: 6, 44: 2, 53: 0.5, 63: 6, 72: -2, 101: 6, 102: 6 };
+
+// ESPN's current projections for these players in one NFL week, as { player id: points }. Someone
+// ruled out is 0. Throws if they can't be read.
+async function liveProjections(year, nflWeek, ids){
+  const filter = { players: { filterIds: { value: ids.map(Number) }, filterStatsForTopScoringPeriodIds: { value: 1, additionalValue: [`11${year}${nflWeek}`] } } };
+  const r = await fetch(`https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${year}/segments/0/leaguedefaults/3?view=kona_player_info&scoringPeriodId=${nflWeek}`, { headers: { 'X-Fantasy-Filter': JSON.stringify(filter) } });
+  if(!r.ok) throw new Error(`projections: ${r.status}`);
+  const out = {};
+  (await r.json()).players.forEach(({ player }) => {
+    const week = player.stats.find(x => x.statSourceId === 1 && x.statSplitTypeId === 1 && x.scoringPeriodId === nflWeek);
+    if(week) out[player.id] = Object.keys(PROJECTION_SCORING).reduce((n, k) => n + (week.stats[k] || 0) * PROJECTION_SCORING[k], 0);
+  });
+  return out;
+}
 
 // Fantasy points so far in one NFL game, by ESPN player id.
 function fantasyPointsFromGame(summary){
@@ -249,7 +267,7 @@ function startLiveMatchup({ sectionId, onScore }){
   const starters = teams.flatMap(team => lineup.teams[team].map(([id, name, pos, nfl, game, proj]) => ({ id, name, pos, nfl, game, proj, team })));
   const games = {}; // NFL game id -> { name, away, home, kickoff, loaded, over, live, status, scores, pts, stats, plays, clock }
   lineup.windows.forEach(w => w.games.forEach(([id, name, away, home]) => { games[id] = { name, away, home, kickoff: new Date(w.kickoff).getTime(), clock: [], plays: [], pts: {} }; }));
-  let busy = false, drawn = '';
+  let busy = false, drawn = '', projectedAt = 0;
 
   const read = (id, sum) => {
     const g = games[id];
@@ -306,17 +324,30 @@ function startLiveMatchup({ sectionId, onScore }){
     if(html !== drawn){ drawn = html; el.innerHTML = html; wireLiveCharts(el); }
   };
 
+  // Only the win chance uses projections, so the homepage skips them. If they can't be read, the
+  // last ones (at first, those in LIVE_LINEUPS) stay.
+  const project = async () => {
+    const left = starters.filter(s => !games[s.game].over);
+    if(!el || !left.length || Date.now() - projectedAt < 600000) return;
+    projectedAt = Date.now();
+    try {
+      const now = await liveProjections(year, Number(week.replace(/\D/g, '')), left.map(s => s.id));
+      if(Object.values(now).some(n => n > 0)) left.forEach(s => { if(s.id in now) s.proj = now[s.id]; });
+    } catch(e) { /* try again in ten minutes */ }
+  };
+
   const update = async () => {
     if(busy || document.hidden) return;
     const started = Object.keys(games).filter(id => Date.now() >= games[id].kickoff);
-    if(!started.length){ if(el) draw(); return; }
     busy = true;
+    const projected = project();
+    if(!started.length){ await projected; busy = false; if(el) draw(); return; }
     await Promise.all(started.filter(id => !games[id].over).map(async id => {
       try {
         const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${id}`);
         if(r.ok) read(id, await r.json());
       } catch(e) { /* try again next minute */ }
-    }));
+    }).concat(projected));
     busy = false;
     if(started.every(id => games[id].loaded)) draw();
     else if(el && !drawn) el.innerHTML = '<p class="muted">The NFL stats didn\'t load. Trying again every minute.</p>';
@@ -417,7 +448,7 @@ function liveTimelineHtml(teams, score, cards, line, windows, games, starters){
     ${cards.length ? liveChartsHtml(teams, score, cards, line, windows) : ''}
     ${liveLineupsHtml(teams, starters, games)}
     ${cards.length ? `<div class="lt-list">${tl}</div>` : '<p class="muted">The first scoring play will show here.</p>'}
-    <p class="lt-note">Times are Eastern. Win chance is this site's estimate from the score, each starter's projection and the time left in his game.</p>`;
+    <p class="lt-note">Times are Eastern. Win chance is this site's estimate from the score, each starter's latest ESPN projection and the time left in his game.</p>`;
 }
 
 // Points race and win chance charts. Both share one x axis: the start, each timeline entry in
