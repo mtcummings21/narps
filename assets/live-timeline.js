@@ -165,13 +165,13 @@ function timelineCards(plays, starters){
       if(b && a.stat.completions && b.stat.receptions && (notable(a) || notable(b))){
         const y = a.stat.passingYards;
         const fumble = b.stat.fumblesLost ? ', then a lost fumble' : '';
-        cards.push({ t, team, who: `${byId[a.id].name} to ${byId[b.id].name}`, text: `${y}-yard ${a.stat.passingTouchdowns ? 'touchdown' : 'completion'}${fumble}`, pts: a.pts + b.pts });
+        cards.push({ t, team, ids: [a.id, b.id], who: `${byId[a.id].name} to ${byId[b.id].name}`, text: `${y}-yard ${a.stat.passingTouchdowns ? 'touchdown' : 'completion'}${fumble}`, pts: a.pts + b.pts });
         return;
       }
       own.forEach(p => {
-        if(notable(p)){ cards.push({ t, team, who: byId[p.id].name, text: playWords(p.stat), pts: p.pts }); return; }
+        if(notable(p)){ cards.push({ t, team, ids: [p.id], who: byId[p.id].name, text: playWords(p.stat), pts: p.pts }); return; }
         let c = open[p.id];
-        if(!c){ c = open[p.id] = { team, who: byId[p.id].name, stat: {}, pts: 0 }; cards.push(c); }
+        if(!c){ c = open[p.id] = { team, ids: [p.id], who: byId[p.id].name, stat: {}, pts: 0 }; cards.push(c); }
         c.t = t; c.pts += p.pts;
         Object.keys(p.stat).forEach(k => { c.stat[k] = (c.stat[k] || 0) + p.stat[k]; });
         c.text = playWords(c.stat);
@@ -259,7 +259,7 @@ function startLiveMatchup({ sectionId, onScore }){
       const g = games[s.game];
       if(!g.over) return;
       const gap = (g.pts[s.id] || 0) - g.plays.flatMap(p => p.parts).filter(p => p.id === s.id).reduce((n, p) => n + p.pts, 0);
-      if(Math.abs(gap) >= 0.05) cards.push({ t: g.clock.length ? g.clock[g.clock.length - 1].t : g.kickoff, team: s.team, who: s.name, text: 'Official stats update', pts: gap });
+      if(Math.abs(gap) >= 0.05) cards.push({ t: g.clock.length ? g.clock[g.clock.length - 1].t : g.kickoff, team: s.team, ids: [s.id], who: s.name, text: 'Official stats update', pts: gap });
     });
     cards.sort((a, b) => a.t - b.t);
     const run = { [teams[0]]: 0, [teams[1]]: 0 };
@@ -275,7 +275,7 @@ function startLiveMatchup({ sectionId, onScore }){
       leader = now;
     });
     line.push(winChance(score, Date.now(), teams, starters, games));
-    const html = liveTimelineHtml(teams, score, cards, line, lineup.windows, games);
+    const html = liveTimelineHtml(teams, score, cards, line, lineup.windows, games, starters);
     if(html !== drawn){ drawn = html; el.innerHTML = html; wireLiveCharts(el); }
   };
 
@@ -294,12 +294,39 @@ function startLiveMatchup({ sectionId, onScore }){
     if(started.every(id => games[id].loaded)) draw();
     else if(el && !drawn) el.innerHTML = '<p class="muted">The NFL stats didn\'t load. Trying again every minute.</p>';
   };
+  if(el){
+    // The pinned scoreboard sits right under the site header, which is pinned too.
+    const header = document.querySelector('.site-header');
+    const fit = () => el.style.setProperty('--lt-top', `${header.offsetHeight}px`);
+    fit();
+    window.addEventListener('resize', fit);
+  }
   update();
   setInterval(update, 60000);
   document.addEventListener('visibilitychange', update);
 }
 
-function liveTimelineHtml(teams, score, cards, line, windows, games){
+// A player's ESPN headshot. If it can't load, it is taken out and the text stands alone.
+const playerPhoto = id => `<img class="lt-photo" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${id}.png&amp;w=120&amp;h=88&amp;cb=1" alt="" width="60" height="44" onerror="this.remove()">`;
+
+// Each team's starters whose NFL game isn't over: those playing now, then by kickoff.
+function playersLeftHtml(teams, starters, games){
+  const when = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  const left = starters.filter(s => !games[s.game].over);
+  if(!left.length) return '';
+  const list = team => {
+    const own = left.filter(s => s.team === team).sort((a, b) => games[a.game].kickoff - games[b.game].kickoff);
+    const rows = own.map(s => {
+      const g = games[s.game];
+      const info = g.live ? `<b class="lt-live">Playing now</b>, ${(g.pts[s.id] || 0).toFixed(1)} pts` : `${when.format(g.kickoff)} ET, ${g.name}`;
+      return `<li>${playerPhoto(s.id)}<div><b>${s.name}</b><small>${info}</small></div></li>`;
+    }).join('');
+    return `<div class="lt-left-team"><h4 class="lt-${team === teams[0] ? 'L' : 'D'}">${team}<span>${own.length} left</span></h4>${rows ? `<ul>${rows}</ul>` : '<p class="muted">Everyone has played.</p>'}</div>`;
+  };
+  return `<div class="lt-left"><h3>Players Left</h3><div class="lt-left-cols">${teams.map(list).join('')}</div></div>`;
+}
+
+function liveTimelineHtml(teams, score, cards, line, windows, games, starters){
   const f = n => (Math.abs(n) < 0.05 ? 0 : n).toFixed(1);
   const short = t => (typeof TEAM_SHORT_NAMES !== 'undefined' && TEAM_SHORT_NAMES[t]) || t.replace(/^(The|Lincoln) /, '');
   const side = t => t === teams[0] ? 'L' : 'D';
@@ -323,9 +350,12 @@ function liveTimelineHtml(teams, score, cards, line, windows, games){
     if(k !== at){ at = k; tl += `<div class="lt-game"><h3>${windows[k].title}</h3><p>${windows[k].games.map(g => g[1]).join(', ')}</p></div>`; }
     if(c.swap) tl += `<div class="lt-swap lt-${side(c.swap)}">Lead change: ${c.swap}</div>`;
     tl += `<article class="lt-ev lt-${side(c.team)}${c.pts >= 8 ? ' lt-big' : ''}"><div class="lt-card">
-        <header><b>${c.who}</b><span class="lt-pts">${c.pts > 0 ? '+' : '−'}${f(Math.abs(c.pts))}</span></header>
-        <p>${c.text}</p>
-        <small>${time(c.t)} ET. ${short(teams[0])} ${f(c.score[teams[0]])}, ${short(teams[1])} ${f(c.score[teams[1]])}</small>
+        <div class="lt-photos">${c.ids.map(playerPhoto).join('')}</div>
+        <div class="lt-body">
+          <header><b>${c.who}</b><span class="lt-pts">${c.pts > 0 ? '+' : '−'}${f(Math.abs(c.pts))}</span></header>
+          <p>${c.text}</p>
+          <small>${time(c.t)} ET. ${short(teams[0])} ${f(c.score[teams[0]])}, ${short(teams[1])} ${f(c.score[teams[1]])}</small>
+        </div>
       </div></article>`;
   });
 
@@ -339,6 +369,7 @@ function liveTimelineHtml(teams, score, cards, line, windows, games){
       <div class="lt-bar" role="img" aria-label="Win chance: ${teams[0]} ${w}%, ${teams[1]} ${100 - w}%"><i style="width:${w}%">${w > 9 ? w + '%' : ''}</i><i>${w < 91 ? 100 - w + '%' : ''}</i></div>
     </div>
     ${cards.length ? liveChartsHtml(teams, score, cards, line, windows) : ''}
+    ${playersLeftHtml(teams, starters, games)}
     ${cards.length ? `<div class="lt-list">${tl}</div>` : '<p class="muted">The first scoring play will show here.</p>'}
     <p class="lt-note">Win chance is this site's estimate from the score, each starter's projection and the time left in his game.</p>`;
 }
