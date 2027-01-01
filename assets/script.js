@@ -2617,7 +2617,6 @@ function plLogo(team, size = 20){
   return `<img class="pl-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png" alt="" width="${size}" height="${size}" loading="lazy">`;
 }
 // Kits on the schedule. code = "H", "A", "T", "S", or with "?" when expected.
-const PL_KIT_LABEL = { H: 'Home', A: 'Away', T: 'Third', S: 'Special' };
 // Shirt-color box shown in place of the crest; '' when the kit or its colors aren't known.
 function plKitSwatch(team, code){
   const type = (code || '')[0];
@@ -2629,10 +2628,6 @@ function plKitSwatch(team, code){
     : pattern === 'band' ? `linear-gradient(90deg, ${c1} 38%, ${c2} 38% 62%, ${c1} 62%)`
     : pattern === 'sash' ? `linear-gradient(135deg, ${c1} 38%, ${c2} 38% 62%, ${c1} 62%)` : c1;
   return `<span class="pl-kit-swatch" style="background:${bg}"></span>`;
-}
-function plKitTag(code){
-  const label = PL_KIT_LABEL[(code || '')[0]];
-  return label ? `<span class="pl-kit">${label}${code.endsWith('?') ? ' (exp.)' : ''}</span>` : '';
 }
 function plClubUrl(club){ return `premier-league-club.html?club=${encodeURIComponent(club)}`; }
 function plClubLink(club, html = club){ return `<a class="pl-club-link" href="${plClubUrl(club)}">${html}</a>`; }
@@ -2943,9 +2938,9 @@ function renderPremierLeagueSchedule(containerId){
       const r = scoreOf(h, a);
       const mid = r ? `<span class="pl-sched-score">${r[1]} – ${r[2]}</span>` : `<span class="pl-sched-time">${timeFmt.format(d)}</span>`;
       return `${head}<div class="pl-sched-row">
-          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plKitSwatch(h, kits[h]) || plLogo(h, 20)}</a>${plKitTag(kits[h])}${chips(h)}</span>
+          <span class="pl-sched-team pl-sched-home"><a class="pl-sched-line pl-club-link" href="${plClubUrl(h)}">${posTag(h, week)}<span class="pl-sched-name">${nameHtml(h)}</span>${plKitSwatch(h, kits[h]) || plLogo(h, 20)}</a>${chips(h)}</span>
           ${mid}
-          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plKitSwatch(a, kits[a]) || plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${plKitTag(kits[a])}${chips(a)}</span>
+          <span class="pl-sched-team pl-sched-away"><a class="pl-sched-line pl-club-link" href="${plClubUrl(a)}">${plKitSwatch(a, kits[a]) || plLogo(a, 20)}<span class="pl-sched-name">${nameHtml(a)}</span>${posTag(a, week)}</a>${chips(a)}</span>
         </div>`;
     }).join('');
     const lastPlayed = Math.max(0, ...Object.keys(s.results || {}).map(Number));
@@ -2953,7 +2948,7 @@ function renderPremierLeagueSchedule(containerId){
       : ` Places in parentheses are each club's ${week > lastPlayed + 1 ? 'current table position' : 'table position going into the matchweek'}.`;
     const codes = Object.values(kits);
     const kitNote = !codes.length ? ''
-      : ` The box beside each club is its shirt color; the label under the name is which kit it is.${codes.some(k => k.endsWith('?')) ? ' (exp.) is our best guess until the match is played.' : ''}`;
+      : ` The box beside each club is its shirt color${codes.some(k => k.endsWith('?')) ? ', a best guess until the match is played' : ''}.`;
     const opts = weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w} · ${range(w)}${w === current ? ' · Current' : ''}</option>`).join('');
     el.innerHTML = `
       <div class="pl-sched-nav">
