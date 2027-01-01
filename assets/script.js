@@ -4463,7 +4463,8 @@ function renderPlayoffStrip(el, year, s, po){
       const a = g.awayScore, h = g.homeScore;
       return `<a class="ss-game" href="${link}">${h > a ? row(g.home, h.toFixed(1), true) + row(g.away, a.toFixed(1), false) : row(g.away, a.toFixed(1), a > h) + row(g.home, h.toFixed(1), false)}</a>`;
     }
-    const pts = t => live ? Number(live[t] || 0).toFixed(1) : '';
+    // A game with neither team listed in LIVE_SCORES isn't being scored live, so it shows no score.
+    const pts = t => live && (g.away in live || g.home in live) ? Number(live[t] || 0).toFixed(1) : '';
     const done = live && ((typeof LIVE_FINAL !== 'undefined' && LIVE_FINAL[year] && LIVE_FINAL[year][po.week]) || []);
     if(done && (done.includes(g.away) || done.includes(g.home))){
       const a = live[g.away] || 0, h = live[g.home] || 0;
@@ -4475,6 +4476,81 @@ function renderPlayoffStrip(el, year, s, po){
     <a class="ss-label" href="${link}">${po.name}<span>${po.scored ? 'Final' : live ? 'In progress' : po.week}</span></a>
     <div class="ss-games">${games}</div>
   </div>`;
+}
+
+// ---------- Live playoff matchup on the homepage ----------
+// Fantasy points so far in one NFL game, by ESPN player id, from ESPN's public game summary.
+function fantasyPointsFromGame(summary){
+  const pts = {}, idByName = {};
+  const add = (id, n) => { pts[id] = (pts[id] || 0) + n; };
+  const WORTH = {
+    passingYards: n => Math.floor(n / 5) * 0.2, passingTouchdowns: n => n * 4, interceptions: n => n * -2,
+    rushingYards: n => n * 0.1, rushingTouchdowns: n => n * 6,
+    receptions: n => n * 0.5, receivingYards: n => n * 0.1, receivingTouchdowns: n => n * 6,
+    fumblesLost: n => n * -2, kickReturnTouchdowns: n => n * 6, puntReturnTouchdowns: n => n * 6
+  };
+  const GROUPS = ['passing', 'rushing', 'receiving', 'fumbles', 'kickReturns', 'puntReturns'];
+  ((summary.boxscore || {}).players || []).forEach(team => (team.statistics || []).forEach(group => {
+    if(!GROUPS.includes(group.name)) return;
+    (group.athletes || []).forEach(a => {
+      idByName[a.athlete.displayName] = a.athlete.id;
+      (group.keys || []).forEach((key, i) => { if(WORTH[key]) add(a.athlete.id, WORTH[key](Number(a.stats[i]) || 0)); });
+    });
+  }));
+  // Two-point conversions are only in the scoring play text:
+  // "... (Jared Goff Pass to Sam LaPorta for Two-Point Conversion)" or "... (Jahmyr Gibbs Run for Two-Point Conversion)".
+  (summary.scoringPlays || []).forEach(play => {
+    const m = (play.text || '').match(/\(([^()]*?) for Two-Point Conversion\)/i);
+    if(m) m[1].replace(/ Run$/i, '').split(/ Pass to /i).forEach(n => { if(idByName[n.trim()]) add(idByName[n.trim()], 2); });
+  });
+  return pts;
+}
+
+// Scores the current playoff week's LIVE_LINEUPS from those games once a minute, puts the
+// totals in LIVE_SCORES and calls redraw when they change. Does nothing before the first
+// kickoff or once the round's final is in SEASONS. If a game can't be loaded, the last
+// score stays up (or none shows, rather than a total that is missing a game).
+function startLiveMatchup(redraw){
+  if(typeof LIVE_LINEUPS === 'undefined' || typeof LIVE_SCORES === 'undefined' || typeof SEASONS === 'undefined') return;
+  const year = Object.keys(SEASONS).sort((a,b) => b - a)[0];
+  const po = currentPlayoffRound(year);
+  const lineup = po && (LIVE_LINEUPS[year] || {})[po.week];
+  if(!lineup) return;
+  const names = Object.keys(lineup.teams);
+  const game = po.games.find(g => names.includes(g.away) && names.includes(g.home));
+  if(!game || game.awayScore || game.homeScore) return;
+  const loaded = {}; // NFL game id -> { pts, over }
+  let busy = false;
+  const update = async () => {
+    if(busy || document.hidden) return;
+    const started = Object.keys(lineup.games).filter(id => Date.now() >= new Date(lineup.games[id]).getTime());
+    const need = started.filter(id => !(loaded[id] && loaded[id].over));
+    if(!need.length) return;
+    busy = true;
+    await Promise.all(need.map(async id => {
+      try {
+        const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${id}`);
+        if(!r.ok) return;
+        const sum = await r.json();
+        loaded[id] = { pts: fantasyPointsFromGame(sum), over: sum.header.competitions[0].status.type.completed };
+      } catch(e) { /* try again next minute */ }
+    }));
+    busy = false;
+    if(started.some(id => !loaded[id])) return;
+    const scores = {};
+    names.forEach(t => {
+      const total = lineup.teams[t].reduce((n, [id, , g]) => n + ((loaded[g] && loaded[g].pts[id]) || 0), 0);
+      scores[t] = Math.round(total * 10) / 10;
+    });
+    const weeks = LIVE_SCORES[year] = LIVE_SCORES[year] || {};
+    const old = weeks[po.week] || {};
+    if(names.every(t => old[t] === scores[t])) return;
+    weeks[po.week] = { ...old, ...scores };
+    redraw();
+  };
+  update();
+  setInterval(update, 60000);
+  document.addEventListener('visibilitychange', update);
 }
 
 // ---------- Homepage scoreboard strip (latest completed week) ----------

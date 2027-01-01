@@ -14180,6 +14180,45 @@ const LIVE_FINAL = {
   "2026": { "Week 16": [] }
 };
 
+// Starting lineups for a matchup the homepage scores live by itself (startLiveMatchup in script.js).
+// games: ESPN NFL game id -> kickoff. teams: each starter as [ESPN player id, name, NFL game id].
+// If a lineup changes on ESPN, change it here too. Once the final score is in the playoffs
+// section above, this is no longer used.
+const LIVE_LINEUPS = {
+  "2026": {
+    "Week 17": {
+      "games": {
+        "401873156": "2027-01-01T01:15Z", "401873160": "2027-01-02T21:30Z", "401873161": "2027-01-03T18:00Z",
+        "401873162": "2027-01-03T18:00Z", "401873164": "2027-01-03T18:00Z", "401873165": "2027-01-03T18:00Z",
+        "401873167": "2027-01-03T18:00Z", "401873169": "2027-01-03T21:25Z", "401873170": "2027-01-03T21:25Z",
+        "401873157": "2027-01-04T01:20Z"
+      },
+      "teams": {
+        "Lincoln Legends": [
+          ["2577417", "Dak Prescott", "401873165"],
+          ["4241416", "Chuba Hubbard", "401873167"],
+          ["4259545", "D'Andre Swift", "401873169"],
+          ["4362628", "Ja'Marr Chase", "401873156"],
+          ["4426354", "George Pickens", "401873165"],
+          ["4385690", "Dalton Kincaid", "401873161"],
+          ["4426385", "Zach Charbonnet", "401873167"],
+          ["5081397", "Dylan Sampson", "401873162"]
+        ],
+        "The Deplorables": [
+          ["3918298", "Josh Allen", "401873161"],
+          ["4429795", "Jahmyr Gibbs", "401873169"],
+          ["4882093", "Bhayshul Tuten", "401873160"],
+          ["4600981", "Pat Bryant", "401873157"],
+          ["4373678", "Khalil Shakir", "401873161"],
+          ["4361050", "Isaiah Likely", "401873165"],
+          ["4426502", "Drake London", "401873164"],
+          ["3126486", "Deebo Samuel Sr.", "401873170"]
+        ]
+      }
+    }
+  }
+};
+
 // Short team names for the phone-size standings race chart on the season page. Any team not listed
 // drops a leading "The " and is cut to 12 characters with an ellipsis.
 const TEAM_SHORT_NAMES = {
