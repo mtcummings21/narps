@@ -1529,8 +1529,7 @@ td.pl-maxed{ color: var(--red); font-weight:700; }
 .pl-sched-score, .pl-sched-time{ align-self:start; min-height:22px; display:flex; align-items:center; justify-content:center; }
 .pl-sched-line{ align-items:flex-start; line-height:22px; }
 .pl-sched-line .pl-logo{ margin-top:1px; vertical-align:top; }
-/* Kit worn: a shirt-color box in place of the crest, and Home / Away / Third under the club name. */
-.pl-kit{ font-size:0.72rem; font-weight:500; line-height:1.3; color: var(--text-soft); white-space:nowrap; }
+/* Kit worn: a shirt-color box in place of the crest. */
 .pl-kit-swatch{ flex:none; width:20px; height:20px; margin:1px; border-radius:3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 35%, transparent); }
 /* Table position: beside the club name, or under it with the pick chips on phones. */
 .pl-sched .pl-opp-pos{ flex:none; font-size:0.82em; font-weight:400; color: var(--text-soft); }
