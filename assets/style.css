@@ -2598,7 +2598,7 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 .lt-who a{ font-weight: 600; font-size: 0.94rem; color: var(--navy); text-decoration: none; } .lt-who a:hover{ text-decoration: underline; }
 .lt-init{ display: none; }
 .lt-pos, .lt-who small{ font-size: 0.78rem; color: var(--text-soft); }
-.lt-who small{ display: block; } .lt-now small b{ color: var(--red); }
+.lt-who small{ display: block; } .lt-who small b{ white-space: nowrap; } .lt-now small b{ color: var(--red); }
 .lt-man strong{ align-self: center; padding-bottom: 8px; font: 800 1.2rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--navy); }
 .lt-wait .lt-photo{ opacity: 0.55; } .lt-wait .lt-who a{ font-weight: 500; color: var(--text-soft); } .lt-wait strong{ color: var(--text-soft); }
 .lt-now .lt-who a{ padding: 1px 5px; background: #D62839; color: #fff; }
