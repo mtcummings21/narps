@@ -342,7 +342,10 @@ const LIVE_SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'FLEX'];
 function liveLineupsHtml(teams, starters, games){
   const when = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
   const side = t => t === teams[0] ? 'L' : 'D';
-  const left = t => starters.filter(s => s.team === t && !games[s.game].over).length;
+  const left = t => {
+    const own = starters.filter(s => s.team === t), now = own.filter(s => games[s.game].live).length;
+    return `${own.filter(s => !games[s.game].over).length - now} left to play${now ? `, ${now} playing` : ''}`;
+  };
   const cell = s => {
     if(!s) return '<div></div>';
     const g = games[s.game], on = g.live || g.over;
@@ -364,7 +367,7 @@ function liveLineupsHtml(teams, starters, games){
     return `<div class="lt-row">${cell(a)}<div class="lt-slot">${slot}</div>${cell(b)}</div>`;
   }).join('');
   return `<div class="lt-lineups">
-    <div class="lt-row lt-row-head"><h3 class="lt-L">${teams[0]}<span>${left(teams[0])} left to play</span></h3><div class="lt-slot"></div><h3 class="lt-D">${teams[1]}<span>${left(teams[1])} left to play</span></h3></div>
+    <div class="lt-row lt-row-head"><h3 class="lt-L">${teams[0]}<span>${left(teams[0])}</span></h3><div class="lt-slot"></div><h3 class="lt-D">${teams[1]}<span>${left(teams[1])}</span></h3></div>
     ${rows}
   </div>`;
 }
