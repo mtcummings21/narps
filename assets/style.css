@@ -2621,7 +2621,7 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 .lt-card p{ margin: 3px 0 0; font-size: 0.94rem; }
 .lt-run{ flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.88rem; }
 .lt-run b{ font: 800 1.1rem/1.2 var(--display); font-variant-numeric: tabular-nums; } .lt-run b.lt-L{ color: var(--blue); } .lt-run b.lt-D{ color: var(--red); }
-.lt-card small{ margin-left: 6px; white-space: nowrap; font-size: 0.8rem; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.lt-card small{ white-space: nowrap; font-size: 0.8rem; color: var(--text-soft); font-variant-numeric: tabular-nums; }
 .lt-big .lt-card{ border-width: 2px; padding: 15px 17px; } .lt-big .lt-pts{ font-size: 1.7rem; }
 .lt-big.lt-L .lt-card{ border-color: var(--blue); } .lt-big.lt-D .lt-card{ border-color: var(--red); }
 .lt-swap{ position: relative; width: max-content; max-width: 100%; box-sizing: border-box; margin: 0 auto 14px; padding: 5px 14px; border-radius: var(--radius-sm); color: #fff; font-weight: 600; font-size: 0.88rem; }
