@@ -1,6 +1,6 @@
-// Homepage: the live championship timeline (LIVE_LINEUPS in data.js says who is playing).
-// Everything comes from ESPN's public NFL game summaries, read by the visitor's browser once a
-// minute. Nothing shows before the first kickoff or once the final score is in SEASONS.
+// Live championship tracker: the score on the homepage, and championship.html with every scoring
+// play and the win chance. LIVE_LINEUPS in data.js says who is playing. Everything comes from
+// ESPN's public NFL game summaries, read by the visitor's browser once a minute.
 
 // League scoring, by the stat names in ESPN's box score.
 const LIVE_SCORING = {
@@ -48,8 +48,8 @@ function statsFromPlayText(text, offense, toGoal){
   const foul = main.match(/PENALTY on ([A-Z]{2,3})-[^.]*\.?[^,]*, (?!Illegal Forward Pass)[^,]+, \d+ yards?, enforced at (?:([A-Z]{2,3}) )?(\d+)\./);
   const cap = foul && ab(foul[1]) === offense && toGoal ? toGoal - (ab(foul[2]) === offense ? 100 - foul[3] : Number(foul[3])) : Infinity;
   const yards = s => { const m = s.match(/ for (-?\d+) yards?| for (no gain)/); return m ? Math.min(Number(m[1] || 0), cap) : null; };
-  // Only a touchdown scored before any fumble belongs to the offense.
-  const td = /TOUCHDOWN/.test(main.split('FUMBLES')[0]) && !/TOUCHDOWN NULLIFIED/i.test(main);
+  // A touchdown after the other team's "RECOVERED by" isn't the offense's.
+  const td = /TOUCHDOWN/.test(main.split('RECOVERED by')[0]) && !/TOUCHDOWN NULLIFIED/i.test(main);
   const pass = main.match(new RegExp(NAME + ' pass (.*)$'));
   let carrier = null;
   if(pass){
@@ -204,24 +204,28 @@ function winChance(scores, t, teams, starters, games){
   return Math.min(99, Math.max(1, Math.round(100 * (z > 0 ? 1 - tail : tail))));
 }
 
-// Starts the minute-by-minute updates. redraw runs when the score changes, after the totals are
-// put in LIVE_SCORES for the scoreboard strip and the bracket. If a game can't be loaded, the
-// last version stays up (or nothing shows, rather than a total that is missing a game).
-function startLiveMatchup(sectionId, redraw){
-  const el = document.getElementById(sectionId);
-  if(!el || typeof LIVE_LINEUPS === 'undefined' || typeof LIVE_SCORES === 'undefined' || typeof SEASONS === 'undefined') return;
-  const year = Object.keys(SEASONS).sort((a,b) => b - a)[0];
-  const po = currentPlayoffRound(year);
-  const lineup = po && (LIVE_LINEUPS[year] || {})[po.week];
-  if(!lineup) return;
+// Starts the minute-by-minute updates. On the homepage, pass onScore: it runs when the score
+// changes, after the totals are put in LIVE_SCORES for the scoreboard strip and the bracket.
+// On championship.html, pass the id of the element to draw the whole tracker in. If a game can't
+// be loaded, the last version stays up, rather than a total that is missing a game.
+function startLiveMatchup({ sectionId, onScore }){
+  const el = sectionId && document.getElementById(sectionId);
+  if(typeof LIVE_LINEUPS === 'undefined' || typeof SEASONS === 'undefined') return;
+  const year = Object.keys(LIVE_LINEUPS).sort((a,b) => b - a)[0];
+  const week = Object.keys(LIVE_LINEUPS[year]).pop();
+  const lineup = LIVE_LINEUPS[year][week];
   const teams = Object.keys(lineup.teams);
-  const final = po.games.find(g => teams.includes(g.away) && teams.includes(g.home));
-  if(!final || final.awayScore || final.homeScore) return;
+  // The homepage goes back to the official score once it is in SEASONS.
+  if(onScore){
+    const po = currentPlayoffRound(year);
+    const final = po && po.week === week && po.games.find(g => teams.includes(g.away) && teams.includes(g.home));
+    if(!final || final.awayScore || final.homeScore) return;
+  }
 
   const starters = teams.flatMap(team => lineup.teams[team].map(([id, name, game, nfl, proj]) => ({ id, name, game, nfl, proj, team })));
   const games = {}; // NFL game id -> { name, kickoff, loaded, over, pts, plays, clock }
   lineup.windows.forEach(w => w.games.forEach(([id, name]) => { games[id] = { name, kickoff: new Date(w.kickoff).getTime(), clock: [], plays: [], pts: {} }; }));
-  let busy = false, showAll = false, drawn = '';
+  let busy = false, drawn = '';
 
   const read = (id, sum) => {
     const g = games[id];
@@ -240,6 +244,14 @@ function startLiveMatchup(sectionId, redraw){
   const draw = () => {
     const score = {};
     teams.forEach(t => { score[t] = Math.round(starters.filter(s => s.team === t).reduce((n, s) => n + (games[s.game].pts[s.id] || 0), 0) * 100) / 100; });
+    if(onScore){
+      const weeks = LIVE_SCORES[year] = LIVE_SCORES[year] || {};
+      const old = weeks[week] || {};
+      const shown = {};
+      teams.forEach(t => { shown[t] = Number(score[t].toFixed(1)); });
+      if(teams.some(t => old[t] !== shown[t])){ weeks[week] = { ...old, ...shown }; onScore(); }
+    }
+    if(!el) return;
     const cards = timelineCards(Object.values(games).flatMap(g => g.plays), starters);
     // When a game is over, any gap between its plays and the official box score is its own card.
     starters.forEach(s => {
@@ -262,27 +274,14 @@ function startLiveMatchup(sectionId, redraw){
       leader = now;
     });
     line.push(winChance(score, Date.now(), teams, starters, games));
-    const html = liveTimelineHtml(teams, score, cards, line, lineup.windows, games, starters, showAll);
-    if(html !== drawn){
-      drawn = html;
-      el.innerHTML = html;
-      el.hidden = false;
-      const more = el.querySelector('.lt-more');
-      if(more) more.addEventListener('click', () => { showAll = !showAll; draw(); if(!showAll) el.scrollIntoView(); });
-    }
-    const weeks = LIVE_SCORES[year] = LIVE_SCORES[year] || {};
-    const old = weeks[po.week] || {};
-    const shown = {};
-    teams.forEach(t => { shown[t] = Number(score[t].toFixed(1)); });
-    if(teams.every(t => old[t] === shown[t])) return;
-    weeks[po.week] = { ...old, ...shown };
-    redraw();
+    const html = liveTimelineHtml(teams, score, cards, line, lineup.windows, games);
+    if(html !== drawn){ drawn = html; el.innerHTML = html; }
   };
 
   const update = async () => {
     if(busy || document.hidden) return;
     const started = Object.keys(games).filter(id => Date.now() >= games[id].kickoff);
-    if(!started.length) return;
+    if(!started.length){ if(el) draw(); return; }
     busy = true;
     await Promise.all(started.filter(id => !games[id].over).map(async id => {
       try {
@@ -292,13 +291,14 @@ function startLiveMatchup(sectionId, redraw){
     }));
     busy = false;
     if(started.every(id => games[id].loaded)) draw();
+    else if(el && !drawn) el.innerHTML = '<p class="muted">The NFL stats didn\'t load. Trying again every minute.</p>';
   };
   update();
   setInterval(update, 60000);
   document.addEventListener('visibilitychange', update);
 }
 
-function liveTimelineHtml(teams, score, cards, line, windows, games, starters, showAll){
+function liveTimelineHtml(teams, score, cards, line, windows, games){
   const f = n => (Math.abs(n) < 0.05 ? 0 : n).toFixed(1);
   const short = t => (typeof TEAM_SHORT_NAMES !== 'undefined' && TEAM_SHORT_NAMES[t]) || t.replace(/^(The|Lincoln) /, '');
   const side = t => t === teams[0] ? 'L' : 'D';
@@ -322,9 +322,8 @@ function liveTimelineHtml(teams, score, cards, line, windows, games, starters, s
 
   // Newest first, under the kickoff window each card falls in.
   const start = k => new Date(windows[k].kickoff).getTime();
-  const shown = cards.slice(showAll ? 0 : -6).reverse();
   let tl = '', at = -1;
-  shown.forEach(c => {
+  cards.slice().reverse().forEach(c => {
     let k = windows.length - 1;
     while(k > 0 && start(k) > c.t) k--;
     if(k !== at){ at = k; tl += `<div class="lt-game"><h3>${windows[k].title}</h3><p>${windows[k].games.map(g => g[1]).join(', ')}</p></div>`; }
@@ -336,9 +335,7 @@ function liveTimelineHtml(teams, score, cards, line, windows, games, starters, s
       </div></article>`;
   });
 
-  return `<div class="wrap"><div class="lt-box">
-    <div class="section-head"><h2 class="section-title">The Championship, Play by Play</h2></div>
-    <div class="lt-board">
+  return `<div class="lt-board">
       <div class="lt-when">${status}</div>
       <div class="lt-score">
         <div><span>${teams[0]}</span><strong class="lt-L">${f(score[teams[0]])}</strong></div>
@@ -347,9 +344,7 @@ function liveTimelineHtml(teams, score, cards, line, windows, games, starters, s
       </div>
       <div class="lt-bar" role="img" aria-label="Win chance: ${teams[0]} ${w}%, ${teams[1]} ${100 - w}%"><i style="width:${w}%">${w > 9 ? w + '%' : ''}</i><i>${w < 91 ? 100 - w + '%' : ''}</i></div>
       ${chart}
-      <p class="lt-note">Win chance is this site's estimate from the score, projections and time left. Updates every minute.</p>
     </div>
     ${cards.length ? `<div class="lt-list">${tl}</div>` : '<p class="muted">The first scoring play will show here.</p>'}
-    ${cards.length > 6 ? `<button type="button" class="lt-more">${showAll ? 'Show latest plays only' : `Show all ${cards.length} entries`}</button>` : ''}
-  </div></div>`;
+    <p class="lt-note">Win chance is this site's estimate from the score, each starter's projection and the time left in his game.</p>`;
 }

@@ -2546,13 +2546,9 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
   .season-standings thead th, .season-standings tbody td{ padding-left: 7px; padding-right: 7px; }
 }
 
-/* ---------- Homepage: live championship timeline (assets/live-timeline.js) ---------- */
-.live-tl{ padding: 20px 0 4px; border-top: none; }
-.live-tl[hidden]{ display: none; }
-.lt-box{ border: 2px solid var(--navy); border-radius: var(--radius); padding: 20px 24px; }
-.lt-box .section-head{ margin-top: 0; margin-bottom: 10px; }
+/* ---------- Live championship tracker, championship.html (assets/live-timeline.js) ---------- */
 .lt-L{ color: var(--blue); } .lt-D{ color: var(--red); }
-.lt-board{ background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+.lt-board{ position: sticky; top: 0; z-index: 5; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
 .lt-when{ font-size: 0.82rem; color: var(--text-soft); }
 .lt-live{ color: var(--red); }
 .lt-score{ display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 14px; margin: 4px 0 8px; }
@@ -2586,9 +2582,7 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 .lt-big.lt-L .lt-card{ border-color: var(--blue); } .lt-big.lt-D .lt-card{ border-color: var(--red); }
 .lt-swap{ position: relative; width: max-content; max-width: 100%; box-sizing: border-box; margin: 0 auto 14px; padding: 5px 14px; border-radius: var(--radius-sm); color: #fff; font-weight: 600; font-size: 0.88rem; }
 .lt-swap.lt-L{ background: #2F6FED; } .lt-swap.lt-D{ background: #D62839; }
-.lt-more{ display: block; margin: 8px auto 0; padding: 9px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel); color: var(--blue); font: 600 0.92rem var(--body); cursor: pointer; }
 @media (max-width: 600px){
-  .lt-box{ padding: 16px; }
   .lt-board{ padding: 10px 12px; }
   .lt-score{ gap: 8px; } .lt-score strong{ font-size: 1.9rem; } .lt-score span{ font-size: 0.85rem; } .lt-lead{ font-size: 0.78rem; }
   .lt-chart{ height: 60px; }
