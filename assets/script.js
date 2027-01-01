@@ -1137,6 +1137,17 @@ function renderHomeBracket(sectionId){
     ${bracket}
     <p class="home-bracket-more"><a href="${link}">Playoff box scores</a></p>
   </div></div>`;
+  // Phones show only the championship game once both finalists are known.
+  const final = el.querySelector('.bk-final');
+  if(final && ![...final.querySelectorAll('.bk-name')].some(n => n.textContent === 'TBD')){
+    const phone = document.createElement('div');
+    phone.className = 'home-final';
+    phone.innerHTML = `<div class="section-head"><h2 class="section-title">${year} Championship</h2></div>`;
+    phone.append(final.cloneNode(true));
+    const card = el.querySelector('.home-bracket-card');
+    card.prepend(phone);
+    card.classList.add('has-final');
+  }
   el.hidden = false;
 }
 
