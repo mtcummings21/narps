@@ -90,11 +90,20 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/script.js"></script>
+<script src="assets/live-timeline.js"></script>
 <script>
   renderScoreStrip('score-strip');
   renderTrophyCase('home-trophy-case', 5);
   renderHomeBracket('home-bracket');
   renderHeadlines('home-headlines');
+  startLiveMatchup({ onScore: () => {
+    // Keep the phone's sideways scroll position when the scores are redrawn.
+    const boxes = '#score-strip .ss-games, #home-bracket .bracket-scroll';
+    const at = [...document.querySelectorAll(boxes)].map(b => b.scrollLeft);
+    renderScoreStrip('score-strip');
+    renderHomeBracket('home-bracket');
+    document.querySelectorAll(boxes).forEach((b, i) => { b.scrollLeft = at[i]; });
+  } });
 </script>
 </body>
 </html>

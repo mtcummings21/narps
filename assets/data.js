@@ -14180,6 +14180,47 @@ const LIVE_FINAL = {
   "2026": { "Week 16": [] }
 };
 
+// A matchup the homepage follows live: score, win chance and every play (assets/live-timeline.js).
+// windows: the NFL games with starters, grouped by kickoff. games: [ESPN game id, name].
+// teams: each starter as [ESPN player id, name, ESPN game id, ESPN NFL team id, projected points].
+// If a lineup changes on ESPN, change it here too. Once the final score is in the playoffs
+// section above, this is no longer used.
+const LIVE_LINEUPS = {
+  "2026": {
+    "Week 17": {
+      "windows": [
+        { "title": "Thursday Night", "kickoff": "2027-01-01T01:15Z", "games": [["401873156", "Ravens at Bengals"]] },
+        { "title": "Saturday", "kickoff": "2027-01-02T21:30Z", "games": [["401873160", "Commanders at Jaguars"]] },
+        { "title": "Sunday, 1:00 PM", "kickoff": "2027-01-03T18:00Z", "games": [["401873161", "Bills at Dolphins"], ["401873165", "Giants at Cowboys"], ["401873167", "Seahawks at Panthers"], ["401873162", "Colts at Browns"], ["401873164", "Saints at Falcons"]] },
+        { "title": "Sunday, 4:25 PM", "kickoff": "2027-01-03T21:25Z", "games": [["401873169", "Lions at Bears"], ["401873170", "Eagles at 49ers"]] },
+        { "title": "Sunday Night", "kickoff": "2027-01-04T01:20Z", "games": [["401873157", "Broncos at Patriots"]] }
+      ],
+      "teams": {
+        "Lincoln Legends": [
+          ["2577417", "Dak Prescott", "401873165", "6", 21.2],
+          ["4241416", "Chuba Hubbard", "401873167", "29", 17.5],
+          ["4259545", "D'Andre Swift", "401873169", "3", 17.6],
+          ["4362628", "Ja'Marr Chase", "401873156", "4", 17.3],
+          ["4426354", "George Pickens", "401873165", "6", 13.7],
+          ["4385690", "Dalton Kincaid", "401873161", "2", 7.4],
+          ["4426385", "Zach Charbonnet", "401873167", "26", 15.3],
+          ["5081397", "Dylan Sampson", "401873162", "5", 9.5]
+        ],
+        "The Deplorables": [
+          ["3918298", "Josh Allen", "401873161", "2", 23.3],
+          ["4429795", "Jahmyr Gibbs", "401873169", "8", 22.3],
+          ["4882093", "Bhayshul Tuten", "401873160", "30", 11.9],
+          ["4600981", "Pat Bryant", "401873157", "7", 11.1],
+          ["4373678", "Khalil Shakir", "401873161", "2", 11.3],
+          ["4361050", "Isaiah Likely", "401873165", "19", 12.7],
+          ["4426502", "Drake London", "401873164", "1", 12.2],
+          ["3126486", "Deebo Samuel Sr.", "401873170", "25", 11.8]
+        ]
+      }
+    }
+  }
+};
+
 // Short team names for the phone-size standings race chart on the season page. Any team not listed
 // drops a leading "The " and is cut to 12 characters with an ellipsis.
 const TEAM_SHORT_NAMES = {

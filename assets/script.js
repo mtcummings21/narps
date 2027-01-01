@@ -983,6 +983,13 @@ function attachBoxscores(){
   _boxscoresAttached = true;
 }
 
+// The live tracker page for a playoff game in LIVE_LINEUPS with no final score yet, else ''.
+function liveTrackerHref(year, g){
+  const weeks = (typeof LIVE_LINEUPS !== 'undefined' && LIVE_LINEUPS[year]) || {};
+  const on = !g.awayScore && !g.homeScore && Object.values(weeks).some(l => g.away in l.teams && g.home in l.teams);
+  return on ? 'championship.html' : '';
+}
+
 // ---------- Playoff bracket (desktop; phones too from 2026 on) ----------
 // Columns for each round present (Round 1, Round 2, Championship), with connector
 // lines between them and the 3rd place game under the championship. Round 1 games
@@ -1038,6 +1045,7 @@ function renderPlayoffBracket(s, year, link){
     const w = winnerOf(g);
     const played = g.awayScore > 0 || g.homeScore > 0;
     const live = liveFor(g, roundKey);
+    const tracker = liveTrackerHref(year, g);
     const side = (team, mgr, score) => `<div class="bk-team${team === w ? ' bk-win' : ''}">
         <span class="bk-seed">${seedOf(team, mgr)}</span>
         <span class="bk-name">${team}</span>
@@ -1046,8 +1054,8 @@ function renderPlayoffBracket(s, year, link){
     const away = side(g.away, g.awayMgr, g.awayScore), home = side(g.home, g.homeMgr, g.homeScore);
     const awayOnTop = seedOf(g.away, g.awayMgr) < seedOf(g.home, g.homeMgr);
     const inner = (awayOnTop ? away + home : home + away)
-      + (live ? '<div class="bk-live">In progress</div>' : '');
-    if(link) return `<a class="bk-game ${extraCls}" href="${link}">${inner}</a>`;
+      + (live ? `<div class="bk-live">In progress${tracker ? ', follow live' : ''}</div>` : '');
+    if(tracker || link) return `<a class="bk-game ${extraCls}" href="${tracker || link}">${inner}</a>`;
     return g.boxscore
       ? `<button type="button" class="bk-game ${extraCls}" data-bk="${roundKey}:${idx}" aria-label="${g.away} vs ${g.home} box score">${inner}</button>`
       : `<div class="bk-game ${extraCls}">${inner}</div>`;
@@ -4463,13 +4471,14 @@ function renderPlayoffStrip(el, year, s, po){
       const a = g.awayScore, h = g.homeScore;
       return `<a class="ss-game" href="${link}">${h > a ? row(g.home, h.toFixed(1), true) + row(g.away, a.toFixed(1), false) : row(g.away, a.toFixed(1), a > h) + row(g.home, h.toFixed(1), false)}</a>`;
     }
-    const pts = t => live ? Number(live[t] || 0).toFixed(1) : '';
+    // A game with neither team listed in LIVE_SCORES isn't being scored live, so it shows no score.
+    const pts = t => live && (g.away in live || g.home in live) ? Number(live[t] || 0).toFixed(1) : '';
     const done = live && ((typeof LIVE_FINAL !== 'undefined' && LIVE_FINAL[year] && LIVE_FINAL[year][po.week]) || []);
     if(done && (done.includes(g.away) || done.includes(g.home))){
       const a = live[g.away] || 0, h = live[g.home] || 0;
       return `<a class="ss-game" href="${link}">${h > a ? row(g.home, pts(g.home), true) + row(g.away, pts(g.away), false) : row(g.away, pts(g.away), a > h) + row(g.home, pts(g.home), false)}</a>`;
     }
-    return `<a class="ss-game" href="${link}">${row(g.away, pts(g.away), false)}${row(g.home, pts(g.home), false)}</a>`;
+    return `<a class="ss-game" href="${liveTrackerHref(year, g) || link}">${row(g.away, pts(g.away), false)}${row(g.home, pts(g.home), false)}</a>`;
   }).join('') + (s.playoffs[po.key].byes || []).map(b => `<a class="ss-game" href="${link}">${row(b.team, 'Bye', false)}</a>`).join('');
   el.innerHTML = `<div class="wrap ss-wrap">
     <a class="ss-label" href="${link}">${po.name}<span>${po.scored ? 'Final' : live ? 'In progress' : po.week}</span></a>
