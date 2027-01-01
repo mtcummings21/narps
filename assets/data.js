@@ -14183,6 +14183,7 @@ const LIVE_FINAL = {
 // A matchup the homepage follows live: score, win chance and every play (assets/live-timeline.js).
 // windows: the NFL games with starters, grouped by kickoff. games: [ESPN game id, name].
 // teams: each starter as [ESPN player id, name, ESPN game id, ESPN NFL team id, projected points].
+// List them in lineup order: QB, RB, RB, WR, WR, TE, FLEX, FLEX.
 // If a lineup changes on ESPN, change it here too. Once the final score is in the playoffs
 // section above, this is no longer used.
 const LIVE_LINEUPS = {

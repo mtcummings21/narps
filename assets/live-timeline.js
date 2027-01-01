@@ -223,7 +223,7 @@ function startLiveMatchup({ sectionId, onScore }){
     if(!final || final.awayScore || final.homeScore) return;
   }
 
-  const starters = teams.flatMap(team => lineup.teams[team].map(([id, name, game, nfl, proj]) => ({ id, name, game, nfl, proj, team })));
+  const starters = teams.flatMap(team => lineup.teams[team].map(([id, name, game, nfl, proj], i) => ({ id, name, game, nfl, proj, team, slot: LIVE_SLOTS[i] })));
   const games = {}; // NFL game id -> { name, kickoff, loaded, over, pts, plays, clock }
   lineup.windows.forEach(w => w.games.forEach(([id, name]) => { games[id] = { name, kickoff: new Date(w.kickoff).getTime(), clock: [], plays: [], pts: {} }; }));
   let busy = false, drawn = '';
@@ -309,17 +309,18 @@ function startLiveMatchup({ sectionId, onScore }){
 // A player's ESPN headshot. If it can't load, it is taken out and the text stands alone.
 const playerPhoto = id => `<img class="lt-photo" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${id}.png&amp;w=120&amp;h=88&amp;cb=1" alt="" width="60" height="44" onerror="this.remove()">`;
 
-// Each team's starters whose NFL game isn't over: those playing now, then by kickoff.
+// Each team's starters whose NFL game isn't over, in lineup order.
+const LIVE_SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'FLEX'];
 function playersLeftHtml(teams, starters, games){
   const when = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
   const left = starters.filter(s => !games[s.game].over);
   if(!left.length) return '';
   const list = team => {
-    const own = left.filter(s => s.team === team).sort((a, b) => games[a.game].kickoff - games[b.game].kickoff);
+    const own = left.filter(s => s.team === team);
     const rows = own.map(s => {
       const g = games[s.game];
       const info = g.live ? `<b class="lt-live">Playing now</b>, ${(g.pts[s.id] || 0).toFixed(1)} pts` : `${when.format(g.kickoff)} ET, ${g.name}`;
-      return `<li>${playerPhoto(s.id)}<div><b>${s.name}</b><small>${info}</small></div></li>`;
+      return `<li><span class="lt-slot">${s.slot}</span>${playerPhoto(s.id)}<div><b>${s.name}</b><small>${info}</small></div></li>`;
     }).join('');
     return `<div class="lt-left-team"><h4 class="lt-${team === teams[0] ? 'L' : 'D'}">${team}<span>${own.length} left</span></h4>${rows ? `<ul>${rows}</ul>` : '<p class="muted">Everyone has played.</p>'}</div>`;
   };
