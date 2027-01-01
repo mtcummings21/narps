@@ -294,6 +294,13 @@ function startLiveMatchup({ sectionId, onScore }){
     if(started.every(id => games[id].loaded)) draw();
     else if(el && !drawn) el.innerHTML = '<p class="muted">The NFL stats didn\'t load. Trying again every minute.</p>';
   };
+  if(el){
+    // The pinned scoreboard sits right under the site header, which is pinned too.
+    const header = document.querySelector('.site-header');
+    const fit = () => el.style.setProperty('--lt-top', `${header.offsetHeight}px`);
+    fit();
+    window.addEventListener('resize', fit);
+  }
   update();
   setInterval(update, 60000);
   document.addEventListener('visibilitychange', update);

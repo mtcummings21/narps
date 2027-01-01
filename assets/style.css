@@ -2548,7 +2548,7 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 
 /* ---------- Live championship tracker, championship.html (assets/live-timeline.js) ---------- */
 .lt-L{ color: var(--blue); } .lt-D{ color: var(--red); }
-.lt-board{ position: sticky; top: 0; z-index: 5; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+.lt-board{ position: sticky; top: var(--lt-top, 0px); z-index: 5; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
 .lt-when{ font-size: 0.82rem; color: var(--text-soft); }
 .lt-live{ color: var(--red); }
 .lt-score{ display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 14px; margin: 4px 0 8px; }
