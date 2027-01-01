@@ -35,6 +35,29 @@ function fantasyPointsFromGame(summary){
 // Team abbreviations in the play text that differ from ESPN's own.
 const PLAY_TEXT_ABBR = { BLT: 'BAL', CLV: 'CLE', ARZ: 'ARI', HST: 'HOU', LA: 'LAR', WAS: 'WSH' };
 
+// Each player's stat line in one NFL game, by ESPN player id: "6 REC, 116 YDS, 2 TD".
+function statLinesFromGame(summary){
+  const lines = {};
+  const n = (v, word) => Number(v) ? [`${v} ${word}`] : [];
+  const WORDS = {
+    passing: s => [s['completions/passingAttempts'], `${s.passingYards} YDS`, ...n(s.passingTouchdowns, 'TD'), ...n(s.interceptions, 'INT')],
+    rushing: s => [`${s.rushingAttempts} CAR`, `${s.rushingYards} YDS`, ...n(s.rushingTouchdowns, 'TD')],
+    receiving: s => [`${s.receptions} REC`, `${s.receivingYards} YDS`, ...n(s.receivingTouchdowns, 'TD')],
+    fumbles: s => n(s.fumblesLost, 'FUM LOST')
+  };
+  ((summary.boxscore || {}).players || []).forEach(team => Object.keys(WORDS).forEach(name => {
+    const group = (team.statistics || []).find(g => g.name === name);
+    ((group || {}).athletes || []).forEach(a => {
+      const stat = {};
+      group.keys.forEach((k, i) => { stat[k] = a.stats[i]; });
+      const line = WORDS[name](stat).join(', ');
+      if(line) (lines[a.athlete.id] = lines[a.athlete.id] || []).push(line);
+    });
+  }));
+  Object.keys(lines).forEach(id => { lines[id] = lines[id].join('; '); });
+  return lines;
+}
+
 // One play's stats from its text, as [{ who: "D.Prescott", stat: { passingYards: 12 } }, ...].
 // offense is the abbreviation of the team with the ball; toGoal is yards to the end zone at the snap.
 function statsFromPlayText(text, offense, toGoal){
@@ -100,7 +123,7 @@ function starterPlays(summary, gameId, starters){
   // "D.Prescott" or, when two teammates share an initial and last name, "Da.Prescott".
   const find = (who, team) => here.find(s => {
     const dot = who.indexOf('.');
-    return s.nfl === team && who.slice(dot + 1).trim() === s.last && s.first.replace(/\W/g, '').toLowerCase().startsWith(who.slice(0, dot).replace(/\W/g, '').toLowerCase());
+    return s.nfl === abbr[team] && who.slice(dot + 1).trim() === s.last && s.first.replace(/\W/g, '').toLowerCase().startsWith(who.slice(0, dot).replace(/\W/g, '').toLowerCase());
   });
   const passYds = {};
   return plays.map(p => {
@@ -223,9 +246,9 @@ function startLiveMatchup({ sectionId, onScore }){
     if(!final || final.awayScore || final.homeScore) return;
   }
 
-  const starters = teams.flatMap(team => lineup.teams[team].map(([id, name, game, nfl, proj], i) => ({ id, name, game, nfl, proj, team, slot: LIVE_SLOTS[i] })));
-  const games = {}; // NFL game id -> { name, kickoff, loaded, over, pts, plays, clock }
-  lineup.windows.forEach(w => w.games.forEach(([id, name]) => { games[id] = { name, kickoff: new Date(w.kickoff).getTime(), clock: [], plays: [], pts: {} }; }));
+  const starters = teams.flatMap(team => lineup.teams[team].map(([id, name, pos, nfl, game, proj]) => ({ id, name, pos, nfl, game, proj, team })));
+  const games = {}; // NFL game id -> { name, away, home, kickoff, loaded, over, live, status, scores, pts, stats, plays, clock }
+  lineup.windows.forEach(w => w.games.forEach(([id, name, away, home]) => { games[id] = { name, away, home, kickoff: new Date(w.kickoff).getTime(), clock: [], plays: [], pts: {} }; }));
   let busy = false, drawn = '';
 
   const read = (id, sum) => {
@@ -233,6 +256,10 @@ function startLiveMatchup({ sectionId, onScore }){
     g.over = sum.header.competitions[0].status.type.completed;
     g.live = sum.header.competitions[0].status.type.state === 'in';
     g.pts = fantasyPointsFromGame(sum);
+    g.stats = statLinesFromGame(sum);
+    g.status = sum.header.competitions[0].status.type.shortDetail.replace(' - ', ' ');
+    g.scores = {};
+    sum.header.competitions[0].competitors.forEach(c => { g.scores[c.team.abbreviation] = c.score || 0; });
     g.plays = starterPlays(sum, id, starters);
     const d = sum.drives || {};
     g.clock = (d.previous || []).concat(d.current || []).flatMap(x => x.plays || []).filter(p => p.wallclock && p.period && p.clock).map(p => {
@@ -309,22 +336,40 @@ function startLiveMatchup({ sectionId, onScore }){
 // A player's ESPN headshot. If it can't load, it is taken out and the text stands alone.
 const playerPhoto = id => `<img class="lt-photo" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${id}.png&amp;w=120&amp;h=88&amp;cb=1" alt="" width="60" height="44" onerror="this.remove()">`;
 
-// Each team's starters whose NFL game isn't over, in lineup order.
+// Both lineups head to head, one row per spot: photo, NFL game, stats and points. Starters still
+// to play are faded and the ones playing now are tagged red.
 const LIVE_SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'FLEX'];
-function playersLeftHtml(teams, starters, games){
+function liveLineupsHtml(teams, starters, games){
   const when = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
-  const left = starters.filter(s => !games[s.game].over);
-  if(!left.length) return '';
-  const list = team => {
-    const own = left.filter(s => s.team === team);
-    const rows = own.map(s => {
-      const g = games[s.game];
-      const info = g.live ? `<b class="lt-live">Playing now</b>, ${(g.pts[s.id] || 0).toFixed(1)} pts` : `${when.format(g.kickoff)} ET, ${g.name}`;
-      return `<li><span class="lt-slot">${s.slot}</span>${playerPhoto(s.id)}<div><b>${s.name}</b><small>${info}</small></div></li>`;
-    }).join('');
-    return `<div class="lt-left-team"><h4 class="lt-${team === teams[0] ? 'L' : 'D'}">${team}<span>${own.length} left</span></h4>${rows ? `<ul>${rows}</ul>` : '<p class="muted">Everyone has played.</p>'}</div>`;
+  const side = t => t === teams[0] ? 'L' : 'D';
+  const left = t => {
+    const own = starters.filter(s => s.team === t), now = own.filter(s => games[s.game].live).length;
+    return `${own.filter(s => !games[s.game].over).length - now} left to play${now ? `, ${now} playing` : ''}`;
   };
-  return `<div class="lt-left"><h3>Players Left</h3><div class="lt-left-cols">${teams.map(list).join('')}</div></div>`;
+  const cell = s => {
+    if(!s) return '<div></div>';
+    const g = games[s.game], on = g.live || g.over;
+    const home = s.nfl === g.home, opp = home ? g.away : g.home;
+    const info = on ? `${s.nfl} ${g.scores[s.nfl]}, ${opp} ${g.scores[opp]} <b>${g.status}</b>` : `${home ? '' : '@'}${opp} ${when.format(g.kickoff).replace(',', '')}`;
+    const last = s.name.split(' ').slice(1).join(' ');
+    return `<div class="lt-man lt-man-${side(s.team)} ${g.live ? 'lt-now' : g.over ? 'lt-done' : 'lt-wait'}">
+        ${playerPhoto(s.id)}
+        <div class="lt-who">
+          <a href="${playerHref(s.name)}"><span class="lt-full">${s.name}</span><span class="lt-init">${s.name[0]}. ${last}</span></a> <span class="lt-pos">${s.nfl} ${s.pos}</span>
+          <small>${info}</small>
+          ${on ? `<small>${(g.stats[s.id] || 'No stats yet').replace(/(\d) /g, '$1&nbsp;')}</small>` : ''}
+        </div>
+        <strong>${on ? (Math.round((g.pts[s.id] || 0) * 10) / 10).toFixed(1) : '--'}</strong>
+      </div>`;
+  };
+  const rows = LIVE_SLOTS.map((slot, i) => {
+    const [a, b] = teams.map(t => starters.filter(s => s.team === t)[i]);
+    return `<div class="lt-row">${cell(a)}<div class="lt-slot">${slot}</div>${cell(b)}</div>`;
+  }).join('');
+  return `<div class="lt-lineups">
+    <div class="lt-row lt-row-head"><h3 class="lt-L">${teams[0]}<span>${left(teams[0])}</span></h3><div class="lt-slot"></div><h3 class="lt-D">${teams[1]}<span>${left(teams[1])}</span></h3></div>
+    ${rows}
+  </div>`;
 }
 
 function liveTimelineHtml(teams, score, cards, line, windows, games, starters){
@@ -370,9 +415,9 @@ function liveTimelineHtml(teams, score, cards, line, windows, games, starters){
       <div class="lt-bar" role="img" aria-label="Win chance: ${teams[0]} ${w}%, ${teams[1]} ${100 - w}%"><i style="width:${w}%">${w > 9 ? w + '%' : ''}</i><i>${w < 91 ? 100 - w + '%' : ''}</i></div>
     </div>
     ${cards.length ? liveChartsHtml(teams, score, cards, line, windows) : ''}
-    ${playersLeftHtml(teams, starters, games)}
+    ${liveLineupsHtml(teams, starters, games)}
     ${cards.length ? `<div class="lt-list">${tl}</div>` : '<p class="muted">The first scoring play will show here.</p>'}
-    <p class="lt-note">Win chance is this site's estimate from the score, each starter's projection and the time left in his game.</p>`;
+    <p class="lt-note">Times are Eastern. Win chance is this site's estimate from the score, each starter's projection and the time left in his game.</p>`;
 }
 
 // Points race and win chance charts. Both share one x axis: the start, each timeline entry in
