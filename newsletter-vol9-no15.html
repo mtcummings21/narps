@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vol. 9, No. 15: Title to come — The Couch Chronicles</title>
+<title>Vol. 9, No. 15: Champion Edition — The Couch Chronicles</title>
 <meta property="og:site_name" content="League of NARPS">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vol. 9, No. 15 — The Couch Chronicles">
-<meta property="og:description" content="The Couch Chronicles, Volume 9 Issue 15: the 2026 championship between The Deplorables and the Lincoln Legends, play by play.">
+<meta property="og:description" content="The Couch Chronicles, Volume 9 Issue 15: the 2026 champion, season bests, payouts and the championship between The Deplorables and the Lincoln Legends, play by play.">
 <meta property="og:image" content="https://leagueofnarps.com/assets/logo-couch-chronicles.png">
 <meta property="og:image:alt" content="The Couch Chronicles logo">
 <meta name="twitter:card" content="summary">
-<meta name="description" content="The Couch Chronicles, Volume 9 Issue 15: the 2026 championship between The Deplorables and the Lincoln Legends, play by play.">
+<meta name="description" content="The Couch Chronicles, Volume 9 Issue 15: the 2026 champion, season bests, payouts and the championship between The Deplorables and the Lincoln Legends, play by play.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
   
@@ -76,7 +76,15 @@
   .nl-result-side small{ font-size:0.8rem; font-weight:400; color:var(--text-soft); margin-right:4px; }
   .nl-result-side.is-winner, .nl-result-side.is-winner b{ font-weight:700; color:var(--navy); }
   @media (max-width: 600px){ .nl-results-grid{ grid-template-columns:1fr; } }
-  .nl-todo{ border:2px dashed var(--line); border-radius:10px; padding:14px 18px; color:var(--text-soft); margin-bottom:16px; }
+  .nl-podium .nl-result{ padding:16px 18px; text-align:center; } .nl-podium strong{ color:var(--navy); font-size:1.15rem; }
+  .nl-honors{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:4px 18px; margin-bottom:12px; }
+  .nl-honor{ display:grid; grid-template-columns:230px 1fr auto; align-items:center; gap:4px 16px; padding:12px 0; }
+  .nl-honor + .nl-honor{ border-top:1px solid var(--line); }
+  .nl-honor-label{ font-size:0.88rem; color:var(--text-soft); }
+  .nl-honor-who{ font-weight:600; color:var(--navy); } .nl-honor-who small{ display:block; font-size:0.8rem; font-weight:400; color:var(--text-soft); }
+  .nl-honor b{ font:700 1.1rem/1.2 var(--display); font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; color:var(--navy); }
+  .nl-payouts .nl-honor{ grid-template-columns:1fr auto; padding:9px 0; }
+  @media (max-width: 600px){ .nl-honor{ grid-template-columns:1fr auto; } .nl-honor-label{ grid-column:1 / -1; } }
   /* The timeline uses the live tracker's .lt- styles from style.css; these are the scrolling parts. */
   .nl-tl .lt-bar i:first-child{ transition:width .45s; }
   .nl-odds{ display:block; width:100%; height:80px; margin-top:8px; overflow:visible; }
@@ -108,52 +116,52 @@
 
 <div class="nl-masthead">
   <img class="nl-cc-logo" src="assets/logo-couch-chronicles.png" alt="The Couch Chronicles" width="900" height="591">
-  <h1>Title to come</h1>
+  <h1>Champion Edition</h1>
   <div class="nl-meta">Volume 9, Issue 15 &middot; January 2027</div>
 </div>
 
 <section class="wrap" style="max-width:820px; margin:0 auto; padding:0 24px;">
 
-  <div class="nl-results">
-    <p class="nl-results-title">Final Results</p>
-    <div class="nl-results-grid">
-      <div class="nl-result">
-        <p class="nl-results-title" style="margin:4px 0 0;">Championship</p>
-        <div class="nl-result-side"><span><small>#2</small> The Deplorables</span><b>TBD</b></div>
-        <div class="nl-result-side"><span><small>#6</small> Lincoln Legends</span><b>TBD</b></div>
-      </div>
-      <div class="nl-result">
-        <p class="nl-results-title" style="margin:4px 0 0;">Third Place</p>
-        <div class="nl-result-side"><span><small>#1</small> George’s Gangstas</span><b>TBD</b></div>
-        <div class="nl-result-side"><span><small>#4</small> Fantasy Football Team</span><b>TBD</b></div>
-      </div>
+  <!-- Waiting on the finals: champion, 2nd, 3rd, and the $1,000 / $450 / $200 prizes in Payouts (then re-sort). -->
+  <div class="nl-champion"><p>2026 League of NARPS Champion</p><h3>To be decided</h3></div>
+  <div class="nl-results-grid nl-podium">
+    <div class="nl-result"><p class="nl-results-title">2nd Place</p><strong>To be decided</strong></div>
+    <div class="nl-result"><p class="nl-results-title">3rd Place</p><strong>To be decided</strong></div>
+  </div>
+
+  <div class="nl-section">
+    <div class="nl-honors">
+      <div class="nl-honor"><span class="nl-honor-label">Top Scoring Team</span><span class="nl-honor-who">The Deplorables<small>Regular season</small></span><b>1,555.3</b></div>
+      <div class="nl-honor"><span class="nl-honor-label">Highest Scoring Week</span><span class="nl-honor-who">ACLiens<small>Week 14</small></span><b>161.8</b></div>
+      <div class="nl-honor"><span class="nl-honor-label">Lowest Scoring Week</span><span class="nl-honor-who">Money Badgers<small>Week 14</small></span><b>54.4</b></div>
+      <div class="nl-honor"><span class="nl-honor-label">Biggest Blowout</span><span class="nl-honor-who">ACLiens over Kareem Pie<small>Week 14, by 83.2 points</small></span><b>161.8 - 78.6</b></div>
+      <div class="nl-honor"><span class="nl-honor-label">Highest Scoring Week - Player</span><span class="nl-honor-who">Jahmyr Gibbs<small>The Deplorables, Week 12</small></span><b>45.7</b></div>
+      <div class="nl-honor"><span class="nl-honor-label">Lowest Scoring Week - Player</span><span class="nl-honor-who">Michael Penix Jr.<small>Money Badgers, Week 8</small></span><b>-1.9</b></div>
     </div>
   </div>
 
   <div class="nl-section">
-    <div class="nl-todo">TC’s opening goes here.</div>
+    <h2 id="payouts">Payouts</h2>
+    <div class="nl-honors nl-payouts">
+      <div class="nl-honor"><span class="nl-honor-who">The Deplorables</span><b>$250</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Prino’s Powerhouse</span><b>$125</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Free Agents</span><b>$100</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Fantasy Football Team</span><b>$75</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Lincoln Legends</span><b>$50</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">George’s Gangstas</span><b>$50</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Route 2 Ravers</span><b>$25</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">ACLiens</span><b>$25</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Kareem Pie</span><b>$25</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Money Badgers</span><b>$25</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Business as Usual</span><b>$0</b></div>
+      <div class="nl-honor"><span class="nl-honor-who">Arabian Stallions</span><b>$0</b></div>
+    </div>
+    <p class="muted" style="font-size:0.85rem;">Before the 1st ($1,000), 2nd ($450) and 3rd ($200) place prizes.</p>
   </div>
 
   <div class="nl-section">
     <h2 id="timeline">The Championship, Play by Play</h2>
     <div class="nl-tl" id="final-timeline"></div>
-  </div>
-
-  <div class="nl-section">
-    <h2 id="championship">Championship Recap</h2>
-    <h3 class="nl-subhead">#2 The Deplorables vs. #6 Lincoln Legends</h3>
-    <div class="nl-todo">TC’s championship recap goes here.</div>
-  </div>
-
-  <div class="nl-section">
-    <h2 id="third-place">Third-Place Game</h2>
-    <h3 class="nl-subhead">#1 George’s Gangstas vs. #4 Fantasy Football Team</h3>
-    <div class="nl-todo">TC’s third-place recap goes here.</div>
-  </div>
-
-  <div class="nl-section">
-    <h2 id="season">Closing the 2026 Season</h2>
-    <div class="nl-todo">TC’s closing goes here.</div>
   </div>
 
   <div class="nl-section">
