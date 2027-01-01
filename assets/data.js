@@ -14181,8 +14181,9 @@ const LIVE_FINAL = {
 };
 
 // A matchup the homepage follows live: score, win chance and every play (assets/live-timeline.js).
-// windows: the NFL games with starters, grouped by kickoff. games: [ESPN game id, name].
-// teams: each starter as [ESPN player id, name, ESPN game id, ESPN NFL team id, projected points].
+// windows: the NFL games with starters, grouped by kickoff. games: [ESPN game id, name, away, home],
+// with ESPN's team abbreviations.
+// teams: each starter as [ESPN player id, name, position, NFL team, ESPN game id, projected points].
 // List them in lineup order: QB, RB, RB, WR, WR, TE, FLEX, FLEX.
 // If a lineup changes on ESPN, change it here too. Once the final score is in the playoffs
 // section above, this is no longer used.
@@ -14190,32 +14191,32 @@ const LIVE_LINEUPS = {
   "2026": {
     "Week 17": {
       "windows": [
-        { "title": "Thursday Night", "kickoff": "2027-01-01T01:15Z", "games": [["401873156", "Ravens at Bengals"]] },
-        { "title": "Saturday", "kickoff": "2027-01-02T21:30Z", "games": [["401873160", "Commanders at Jaguars"]] },
-        { "title": "Sunday, 1:00 PM", "kickoff": "2027-01-03T18:00Z", "games": [["401873161", "Bills at Dolphins"], ["401873165", "Giants at Cowboys"], ["401873167", "Seahawks at Panthers"], ["401873162", "Colts at Browns"], ["401873164", "Saints at Falcons"]] },
-        { "title": "Sunday, 4:25 PM", "kickoff": "2027-01-03T21:25Z", "games": [["401873169", "Lions at Bears"], ["401873170", "Eagles at 49ers"]] },
-        { "title": "Sunday Night", "kickoff": "2027-01-04T01:20Z", "games": [["401873157", "Broncos at Patriots"]] }
+        { "title": "Thursday Night", "kickoff": "2027-01-01T01:15Z", "games": [["401873156", "Ravens at Bengals", "BAL", "CIN"]] },
+        { "title": "Saturday", "kickoff": "2027-01-02T21:30Z", "games": [["401873160", "Commanders at Jaguars", "WSH", "JAX"]] },
+        { "title": "Sunday, 1:00 PM", "kickoff": "2027-01-03T18:00Z", "games": [["401873161", "Bills at Dolphins", "BUF", "MIA"], ["401873165", "Giants at Cowboys", "NYG", "DAL"], ["401873167", "Seahawks at Panthers", "SEA", "CAR"], ["401873162", "Colts at Browns", "IND", "CLE"], ["401873164", "Saints at Falcons", "NO", "ATL"]] },
+        { "title": "Sunday, 4:25 PM", "kickoff": "2027-01-03T21:25Z", "games": [["401873169", "Lions at Bears", "DET", "CHI"], ["401873170", "Eagles at 49ers", "PHI", "SF"]] },
+        { "title": "Sunday Night", "kickoff": "2027-01-04T01:20Z", "games": [["401873157", "Broncos at Patriots", "DEN", "NE"]] }
       ],
       "teams": {
         "Lincoln Legends": [
-          ["2577417", "Dak Prescott", "401873165", "6", 21.2],
-          ["4241416", "Chuba Hubbard", "401873167", "29", 17.5],
-          ["4259545", "D'Andre Swift", "401873169", "3", 17.6],
-          ["4362628", "Ja'Marr Chase", "401873156", "4", 17.3],
-          ["4426354", "George Pickens", "401873165", "6", 13.7],
-          ["4385690", "Dalton Kincaid", "401873161", "2", 7.4],
-          ["4426385", "Zach Charbonnet", "401873167", "26", 15.3],
-          ["5081397", "Dylan Sampson", "401873162", "5", 9.5]
+          ["2577417", "Dak Prescott", "QB", "DAL", "401873165", 21.2],
+          ["4241416", "Chuba Hubbard", "RB", "CAR", "401873167", 17.5],
+          ["4259545", "D'Andre Swift", "RB", "CHI", "401873169", 17.6],
+          ["4362628", "Ja'Marr Chase", "WR", "CIN", "401873156", 17.3],
+          ["4426354", "George Pickens", "WR", "DAL", "401873165", 13.7],
+          ["4385690", "Dalton Kincaid", "TE", "BUF", "401873161", 7.4],
+          ["4426385", "Zach Charbonnet", "RB", "SEA", "401873167", 15.3],
+          ["5081397", "Dylan Sampson", "RB", "CLE", "401873162", 9.5]
         ],
         "The Deplorables": [
-          ["3918298", "Josh Allen", "401873161", "2", 23.3],
-          ["4429795", "Jahmyr Gibbs", "401873169", "8", 22.3],
-          ["4882093", "Bhayshul Tuten", "401873160", "30", 11.9],
-          ["4600981", "Pat Bryant", "401873157", "7", 11.1],
-          ["4373678", "Khalil Shakir", "401873161", "2", 11.3],
-          ["4361050", "Isaiah Likely", "401873165", "19", 12.7],
-          ["4426502", "Drake London", "401873164", "1", 12.2],
-          ["3126486", "Deebo Samuel Sr.", "401873170", "25", 11.8]
+          ["3918298", "Josh Allen", "QB", "BUF", "401873161", 23.3],
+          ["4429795", "Jahmyr Gibbs", "RB", "DET", "401873169", 22.3],
+          ["4882093", "Bhayshul Tuten", "RB", "JAX", "401873160", 11.9],
+          ["4600981", "Pat Bryant", "WR", "DEN", "401873157", 11.1],
+          ["4373678", "Khalil Shakir", "WR", "BUF", "401873161", 11.3],
+          ["4361050", "Isaiah Likely", "TE", "NYG", "401873165", 12.7],
+          ["4426502", "Drake London", "WR", "ATL", "401873164", 12.2],
+          ["3126486", "Deebo Samuel Sr.", "WR", "SF", "401873170", 11.8]
         ]
       }
     }
