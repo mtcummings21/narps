@@ -351,7 +351,7 @@ function liveChartsHtml(teams, score, cards, line, windows){
   const zero = { [teams[0]]: 0, [teams[1]]: 0 };
   const steps = [{ score: zero, label: 'Start' }, ...cards.map(c => ({ score: c.score, label: when.format(c.t) + ' ET', t: c.t })), { score, label: 'Now' }]
     .map((p, i) => ({ ...p, w: line[i] }));
-  const W = 440, H = 230, L = 36, R = 8, T = 8, B = 24;
+  const W = 440, H = 230, L = 44, R = 8, T = 8, B = 24;
   const x = i => L + i / (steps.length - 1) * (W - L - R);
   const path = (ys, cls) => `<polyline class="${cls}" points="${ys.map((v, i) => `${x(i).toFixed(1)},${v.toFixed(1)}`).join(' ')}"/>`;
   const dot = (v, cls) => `<circle class="${cls}" cx="${x(steps.length - 1)}" cy="${v.toFixed(1)}" r="4.5"/>`;
