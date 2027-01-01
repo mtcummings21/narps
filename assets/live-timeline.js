@@ -129,7 +129,8 @@ function playWords(st){
   const bits = [];
   const item = (count, y, tds, noun, plural, tdNoun) => {
     if(!count) return;
-    if(count === 1) bits.push(tds ? `${y}-yard ${tdNoun}` : `${y}-yard ${noun}`);
+    if(count === 1 && !y && !tds) bits.push(`${noun} for no gain`);
+    else if(count === 1) bits.push(tds ? `${y}-yard ${tdNoun}` : `${y}-yard ${noun}`);
     else bits.push(`${count} ${plural} for ${yds(y)}` + (tds ? ` and ${many(tds, 'a touchdown', 'touchdowns')}` : ''));
   };
   item(st.completions, st.passingYards, st.passingTouchdowns, 'completion', 'completions', 'touchdown pass');

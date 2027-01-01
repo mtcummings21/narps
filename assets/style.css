@@ -2556,7 +2556,7 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 .lt-score span{ display: block; font-weight: 600; font-size: 0.95rem; color: var(--navy); }
 .lt-score strong{ font: 800 2.3rem/1 var(--display); font-variant-numeric: tabular-nums; }
 .lt-lead{ font-size: 0.88rem; color: var(--text-soft); text-align: center; padding-bottom: 4px; }
-.lt-bar{ display: flex; height: 22px; border-radius: var(--radius-sm); overflow: hidden; font-size: 0.8rem; font-weight: 700; color: #fff; }
+.lt-bar{ display: flex; height: 22px; border-radius: var(--radius-sm); overflow: hidden; font-size: 0.8rem; line-height: 22px; font-weight: 700; color: #fff; }
 .lt-bar i{ font-style: normal; display: flex; align-items: center; padding: 0 8px; box-sizing: border-box; background: #2F6FED; }
 .lt-bar i:last-child{ background: #D62839; flex: 1; justify-content: flex-end; }
 .lt-chart{ display: block; width: 100%; height: 84px; margin-top: 8px; }
@@ -2584,7 +2584,7 @@ tbody tr:hover{ background: rgba(11,36,71,0.06); }
 .lt-swap.lt-L{ background: #2F6FED; } .lt-swap.lt-D{ background: #D62839; }
 @media (max-width: 600px){
   .lt-board{ padding: 10px 12px; }
-  .lt-score{ gap: 8px; } .lt-score strong{ font-size: 1.9rem; } .lt-score span{ font-size: 0.85rem; } .lt-lead{ font-size: 0.78rem; }
+  .lt-score{ gap: 6px; } .lt-score strong{ font-size: 1.9rem; } .lt-score span{ font-size: 0.82rem; white-space: nowrap; } .lt-lead{ font-size: 0.78rem; }
   .lt-chart{ height: 60px; }
   .lt-list::before{ left: 7px; }
   .lt-game{ text-align: left; padding-left: 30px; background: none; }
